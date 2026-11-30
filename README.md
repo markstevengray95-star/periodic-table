@@ -22,6 +22,7 @@ Pull the latest main branch and run **Generate-Lab-Assets.bat**. The script writ
 - Phase 5: seven property views, linked bar/line graphs, group/period/comparison scopes, animated traversal, numerical data and qualitative shell comparisons. Added selected PubChem density (48), melting (46), boiling (47) and numeric atomic weights (84). Conductivity, wider coverage and full browser audit remain pending.
 - Phase 6: ten interactive family galleries, custom comparisons of up to four members, neutral shell schematics, optional side-by-side GLB specimens, property bar charts, links to individual exhibitions and the periodic table, and ten original feedback questions. Family membership and default selections checked against the bundled dataset; browser testing and full walkable family environments remain pending.
 - Phase 7: nine virtual reaction investigations, sixteen selectable scenarios, qualitative animated observations, adjustable playback and progress scrubbing, predictions with feedback, word/symbol equations and symbolic atom bookkeeping. All sixteen scenarios pass atom conservation checks. Separate Blender equipment generator and optional GLB viewer added; desktop export and live browser tests pending. Reaction animations are SVG schematics rather than integrated real-time 3D chemistry simulations.
+- Phase 8: ionic electron-count transfer models (5 compounds), schematic alternating ionic lattices (NaCl/MgO), rotatable covalent molecule models (10), stepwise bonding pairs, shape and angle information, metallic lattice demonstrations (3 metals), electron drift and layer displacement, and feedback questions. All 15 introductory ionic/covalent examples pass charge or electron-count checks. Browser tests, full dot-and-cross diagrams with lone pairs and further giant covalent structures remain pending.
 - Phase 10/11/13/15/17: original partial prototype. Remaining phases pending.
 
 ## Scientific and technical limitations
@@ -30,6 +31,7 @@ Models are educational illustrations, not photographs or exact crystal habit, em
 ## Files
 - index.html: standalone prototype and optional specimen integration entry point.
 - exhibition.js / exhibition.css: interactive museum-style exhibition mode.
+- bonding-data.js / bonding-lab.js / bonding-lab.css: interactive bonding models.
 - reaction-data.js / reaction-lab.js / reaction-lab.css: reaction simulations and feedback.
 - blender_lab.py / Generate-Lab-Assets.bat: separate equipment generator.
 - family-data.js / family-gallery.js / family-gallery.css: family galleries and learning checks.
