@@ -13,10 +13,11 @@ The original table runs by opening index.html directly. The optional GLB viewer 
 
 ## Progress
 - Phase 1: existing standalone prototype with all 118 element tiles, search, filters, perspective controls, comparison and quiz.
-- Phase 2: Blender batch generator for 22 illustrative specimens across 21 elements, including metals, carbon allotropes, crystals, sealed mercury/bromine/chlorine vessels and noble gas discharge illustrations. Five GLB specimens registered from the desktop upload (Al, Au, Fe, Ag, Na); other exports and visual validation pending. The generator now publishes the manifest after each successful GLB export.
+- Phase 2: Blender batch generator for 22 illustrative specimens across 21 elements, including metals, carbon allotropes, crystals, sealed mercury/bromine/chlorine vessels and noble gas discharge illustrations. Nine GLB specimens now listed in the desktop manifest (Al, Au, Fe, Ag, Na, Li, Zn, C, S); other exports and visual validation pending. The generator now publishes the manifest after each successful GLB export.
 - Phase 3: dedicated exhibition layout for every element, eight interactive topic controls, previous/next navigation, and curated context for 23 common elements. Full walkable 3D rooms, prop hotspots, comprehensive element content and visual validation remain outstanding.
 - Phase 4: neutral configuration model for all 118 elements (superheavy predictions flagged), shell totals, noble gas shorthand, Hund-style orbital boxes, rotatable hydrogen-like 1s/2p/3d/4f probability-density samples. Electron edits remain a charge-counting model, not ion configuration predictions. Electron-count and capacity tests passed for 118 elements; independent data and browser audit remain pending. Successive ionisation-energy visualisations, decay animations and Blender orbital meshes remain outstanding.
-- Phase 5/6/10/11/13/15/17: original partial prototype. Remaining phases pending.
+- Phase 5: seven property views, linked bar/line graphs, group/period/comparison scopes, animated traversal, numerical data and qualitative shell comparisons. Added selected PubChem density (48), melting (46), boiling (47) and numeric atomic weights (84). Conductivity, wider coverage and full browser audit remain pending.
+- Phase 6/10/11/13/15/17: original partial prototype. Remaining phases pending.
 
 ## Scientific and technical limitations
 Models are educational illustrations, not photographs or exact crystal habit, emission spectra, or molecular scale. Gas containers are stylised; no unknown synthetic-element specimens are fabricated. Existing dataset is based on RDKit with selected rounded introductory property data; full source/licence audit pending. Current main application uses CSS and canvas; model-viewer adds real WebGL GLB inspection without changing existing functionality. Full React/Three.js migration is still outstanding. Blender has not been executed in the assistant environment; verify assets and browser display on desktop. The script intentionally does not provide real hazardous experiment procedures.
@@ -24,6 +25,7 @@ Models are educational illustrations, not photographs or exact crystal habit, em
 ## Files
 - index.html: standalone prototype and optional specimen integration entry point.
 - exhibition.js / exhibition.css: interactive museum-style exhibition mode.
+- trend-data.js / trend-lab.js / trend-lab.css: trend properties and interactive analysis.
 - atomic-config.js / atomic-advanced.js / atomic-advanced.css: neutral configuration and orbital visualisation tools.
 - blender_assets.py: automated asset generator.
 - specimen-viewer.js: optional GLB integration.
