@@ -11,6 +11,9 @@
 
 The original table runs by opening index.html directly. The optional GLB viewer requires HTTP(S), WebGL and an internet connection for the pinned Google model-viewer module; no account or paid service. If unavailable, the original canvas illustration remains usable. Generated assets are hosted locally with the application. No server-side Blender rendering.
 
+## Windows: generate laboratory equipment
+Pull the latest main branch and run **Generate-Lab-Assets.bat**. The script writes assets/lab/laboratory.blend, laboratory.glb and manifest.js. Preview through Start-Local-Preview.bat, open Reaction laboratory, and expand Inspect 3D laboratory equipment. Review, commit and push the generated files. This separate generator does not overwrite element specimens.
+
 ## Progress
 - Phase 1: existing standalone prototype with all 118 element tiles, search, filters, perspective controls, comparison and quiz.
 - Phase 2: Blender batch generator for 22 illustrative specimens across 21 elements, including metals, carbon allotropes, crystals, sealed mercury/bromine/chlorine vessels and noble gas discharge illustrations. Nine GLB specimens now listed in the desktop manifest (Al, Au, Fe, Ag, Na, Li, Zn, C, S); other exports and visual validation pending. The generator now publishes the manifest after each successful GLB export.
@@ -18,6 +21,7 @@ The original table runs by opening index.html directly. The optional GLB viewer 
 - Phase 4: neutral configuration model for all 118 elements (superheavy predictions flagged), shell totals, noble gas shorthand, Hund-style orbital boxes, rotatable hydrogen-like 1s/2p/3d/4f probability-density samples. Electron edits remain a charge-counting model, not ion configuration predictions. Electron-count and capacity tests passed for 118 elements; independent data and browser audit remain pending. Successive ionisation-energy visualisations, decay animations and Blender orbital meshes remain outstanding.
 - Phase 5: seven property views, linked bar/line graphs, group/period/comparison scopes, animated traversal, numerical data and qualitative shell comparisons. Added selected PubChem density (48), melting (46), boiling (47) and numeric atomic weights (84). Conductivity, wider coverage and full browser audit remain pending.
 - Phase 6: ten interactive family galleries, custom comparisons of up to four members, neutral shell schematics, optional side-by-side GLB specimens, property bar charts, links to individual exhibitions and the periodic table, and ten original feedback questions. Family membership and default selections checked against the bundled dataset; browser testing and full walkable family environments remain pending.
+- Phase 7: nine virtual reaction investigations, sixteen selectable scenarios, qualitative animated observations, adjustable playback and progress scrubbing, predictions with feedback, word/symbol equations and symbolic atom bookkeeping. All sixteen scenarios pass atom conservation checks. Separate Blender equipment generator and optional GLB viewer added; desktop export and live browser tests pending. Reaction animations are SVG schematics rather than integrated real-time 3D chemistry simulations.
 - Phase 10/11/13/15/17: original partial prototype. Remaining phases pending.
 
 ## Scientific and technical limitations
@@ -26,6 +30,8 @@ Models are educational illustrations, not photographs or exact crystal habit, em
 ## Files
 - index.html: standalone prototype and optional specimen integration entry point.
 - exhibition.js / exhibition.css: interactive museum-style exhibition mode.
+- reaction-data.js / reaction-lab.js / reaction-lab.css: reaction simulations and feedback.
+- blender_lab.py / Generate-Lab-Assets.bat: separate equipment generator.
 - family-data.js / family-gallery.js / family-gallery.css: family galleries and learning checks.
 - trend-data.js / trend-lab.js / trend-lab.css: trend properties and interactive analysis.
 - atomic-config.js / atomic-advanced.js / atomic-advanced.css: neutral configuration and orbital visualisation tools.
