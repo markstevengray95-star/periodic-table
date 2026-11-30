@@ -26,7 +26,31 @@ window.ELEMENT_MODELS = {
   "Na": [
     {
       "file": "assets/sodium.glb",
-      "label": "Sodium cut face and dull surface"
+      "label": "Sodium: cut face and dull surface"
+    }
+  ],
+  "Li": [
+    {
+      "file": "assets/lithium.glb",
+      "label": "Lithium metal"
+    }
+  ],
+  "Zn": [
+    {
+      "file": "assets/zinc.glb",
+      "label": "Zinc granules"
+    }
+  ],
+  "C": [
+    {
+      "file": "assets/diamond.glb",
+      "label": "Diamond allotrope"
+    }
+  ],
+  "S": [
+    {
+      "file": "assets/sulfur.glb",
+      "label": "Yellow sulfur crystals"
     }
   ]
 };
