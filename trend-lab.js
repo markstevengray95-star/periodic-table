@@ -23,11 +23,12 @@
  for(let i=0;i<max;i++){const r=19+(i+1)*45/7;markup+='<circle cx="70" cy="70" r="'+r+'" fill="none" stroke="currentColor" opacity=".4"/>';for(let j=0;j<a[i];j++){let t=j/a[i]*Math.PI*2+i*.9;markup+='<circle cx="'+(70+r*Math.cos(t))+'" cy="'+(70+r*Math.sin(t))+'" r="1.8" fill="#70d9d2"/>'}}
  return markup+'<text x="70" y="135" text-anchor="middle" fill="currentColor" font-size="10">'+esc(e.s)+' · '+max+' shells</text></svg>'}
  function render(){
-  const k=$('trend').value;lab.hidden=!k;if(!k){stop();return}
+  const k=$('trend').value;lab.hidden=!k;if(!k){stop();document.querySelectorAll('.trend-cursor').forEach(b=>b.classList.remove('trend-cursor'));return}
   const scope=$('trend-scope').value,newKey=k+':'+scope+':'+(scope==='period'?(period||selected.period):scope==='group'?(group||selected.g):scope==='compare'?comp.join(','):'');
   list=dataScope();if(newKey!==scopeKey){scopeKey=newKey;stop();cursor=null;index=0}
   let focus=list.find(e=>e.z===cursor)||list.find(e=>e.z===selected.z)||list[0];
   if(focus){cursor=focus.z;index=list.indexOf(focus)}
+  document.querySelectorAll('.trend-cursor').forEach(b=>b.classList.remove('trend-cursor'));if(focus)$('e'+focus.z)?.classList.add('trend-cursor');
   const [label,unit]=prop[k];$('trend-title').textContent=label;$('trend-3d').textContent=is3d?'Return to 2D table':'Show 3D columns';
   const valid=list.filter(e=>Number.isFinite(e[k])),hi=Math.max(0,...valid.map(e=>e[k])),top=hi||1;
   const w=740,h=265,left=64,right=20,y0=222,plotW=w-left-right,plotH=182;
