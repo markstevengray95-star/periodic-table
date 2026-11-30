@@ -14,7 +14,7 @@ The original table runs by opening index.html directly. The optional GLB viewer 
 ## Progress
 - Phase 1: existing standalone prototype with all 118 element tiles, search, filters, perspective controls, comparison and quiz.
 - Phase 2: Blender batch generator for 22 illustrative specimens across 21 elements, including metals, carbon allotropes, crystals, sealed mercury/bromine/chlorine vessels and noble gas discharge illustrations. Desktop generation and visual validation pending.
-- Phase 3: not started.
+- Phase 3: dedicated exhibition layout for every element, eight interactive topic controls, previous/next navigation, and curated context for 23 common elements. Full walkable 3D rooms, prop hotspots, comprehensive element content and visual validation remain outstanding.
 - Phase 4: original simplified atom and nucleus model, first 20 neutral shell configurations; A-level orbitals pending.
 - Phase 5/6/10/11/13/15/17: original partial prototype. Remaining phases pending.
 
@@ -23,6 +23,7 @@ Models are educational illustrations, not photographs or exact crystal habit, em
 
 ## Files
 - index.html: standalone prototype and optional specimen integration entry point.
+- exhibition.js / exhibition.css: interactive museum-style exhibition mode.
 - blender_assets.py: automated asset generator.
 - specimen-viewer.js: optional GLB integration.
 - assets/manifest.js: generated model index (initially empty).
