@@ -9,6 +9,20 @@ OUT=ROOT/'assets'
 OUT.mkdir(exist_ok=True)
 random.seed(118)
 manifest={}
+# Preserve any previously registered, existing GLBs if a rerun stops midway.
+manifest_path=OUT/'manifest.js'
+if manifest_path.exists():
+    try:
+        raw=manifest_path.read_text(encoding='utf-8').strip()
+        prior=json.loads(raw.split('=',1)[1].strip().rstrip(';'))
+        manifest={symbol:[item for item in items if (ROOT/item['file']).is_file()] for symbol,items in prior.items()}
+    except (ValueError, KeyError, TypeError, IndexError):
+        manifest={}
+def publish_manifest():
+    tmp=OUT/'manifest.tmp'
+    tmp.write_text('window.ELEMENT_MODELS = '+json.dumps(manifest,indent=2)+';\n',encoding='utf-8')
+    tmp.replace(manifest_path)
+
 def clear():
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.object.delete(use_global=False)
@@ -64,7 +78,13 @@ def export(symbol,key,label):
     glb=OUT/(key+'.glb')
     bpy.ops.wm.save_as_mainfile(filepath=str(blend))
     bpy.ops.export_scene.gltf(filepath=str(glb),export_format='GLB',export_apply=True)
-    manifest.setdefault(symbol,[]).append({'file':'assets/'+glb.name,'label':label})
+    if not glb.is_file() or glb.stat().st_size<20:
+        raise RuntimeError('GLB export missing: '+str(glb))
+    entry={'file':'assets/'+glb.name,'label':label}
+    previous=manifest.setdefault(symbol,[])
+    previous[:]=[item for item in previous if item['file']!=entry['file']]
+    previous.append(entry)
+    publish_manifest()
     print('Generated',glb,flush=True)
 metals=[
 ('Li','lithium','Lithium metal',(.62,.65,.67),.76,.30),
@@ -133,8 +153,5 @@ for sym,key,label,col,kind in [
     if kind=='gas': cylinder('Stylised coloured gas volume',(0,0,.72),.43,1.18,mat('Gas tint illustration',col,0,.2,.9))
     if kind=='glow': cylinder('Excited gas glow illustration',(0,0,.72),.10,1.18,m)
     export(sym,key,label)
-# Publish only completed exports; atomic write prevents partially written manifest.
-tmp=OUT/'manifest.tmp'
-tmp.write_text('window.ELEMENT_MODELS = '+json.dumps(manifest,indent=2)+';\n',encoding='utf-8')
-tmp.replace(OUT/'manifest.js')
+publish_manifest()
 print('Finished: %d element entries, %d models'%(len(manifest),sum(map(len,manifest.values()))),flush=True)
