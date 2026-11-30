@@ -1,0 +1,31 @@
+# ELEMENT — Interactive 3D Chemistry Explorer
+
+## Windows: generate the Blender specimen library
+1. Open this repository in GitHub Desktop, fetch and pull origin.
+2. Repository > Show in Explorer.
+3. Double-click **Generate-Blender-Assets.bat**. It locates Blender or asks for the executable path. Blender 4.2+ recommended.
+4. The script exports editable .blend and browser .glb files into assets/ and writes assets/manifest.js.
+5. Double-click **Start-Local-Preview.bat** (Python 3 required), then open http://localhost:8000. Alternatively deploy this static folder.
+6. Select an element, choose Material sample, then orbit the Blender specimen. Carbon offers diamond and graphite.
+7. In GitHub Desktop review generated files, commit and push origin. Do not commit Blender backup files; .gitignore excludes them.
+
+The original table runs by opening index.html directly. The optional GLB viewer requires HTTP(S), WebGL and an internet connection for the pinned Google model-viewer module; no account or paid service. If unavailable, the original canvas illustration remains usable. Generated assets are hosted locally with the application. No server-side Blender rendering.
+
+## Progress
+- Phase 1: existing standalone prototype with all 118 element tiles, search, filters, perspective controls, comparison and quiz.
+- Phase 2: Blender batch generator for 22 illustrative specimens across 21 elements, including metals, carbon allotropes, crystals, sealed mercury/bromine/chlorine vessels and noble gas discharge illustrations. Desktop generation and visual validation pending.
+- Phase 3: not started.
+- Phase 4: original simplified atom and nucleus model, first 20 neutral shell configurations; A-level orbitals pending.
+- Phase 5/6/10/11/13/15/17: original partial prototype. Remaining phases pending.
+
+## Scientific and technical limitations
+Models are educational illustrations, not photographs or exact crystal habit, emission spectra, or molecular scale. Gas containers are stylised; no unknown synthetic-element specimens are fabricated. Existing dataset is based on RDKit with selected rounded introductory property data; full source/licence audit pending. Current main application uses CSS and canvas; model-viewer adds real WebGL GLB inspection without changing existing functionality. Full React/Three.js migration is still outstanding. Blender has not been executed in the assistant environment; verify assets and browser display on desktop. The script intentionally does not provide real hazardous experiment procedures.
+
+## Files
+- index.html: standalone prototype and optional specimen integration entry point.
+- blender_assets.py: automated asset generator.
+- specimen-viewer.js: optional GLB integration.
+- assets/manifest.js: generated model index (initially empty).
+- Generate-Blender-Assets.bat: Windows runner.
+- Start-Local-Preview.bat: local static preview.
+
