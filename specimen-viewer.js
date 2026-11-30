@@ -31,12 +31,12 @@
     showCanvas();
     const entries = Array.isArray(models[selected.s]) ? models[selected.s] : [];
     options.hidden = mode !== 'sample';
-    if (mode !== 'sample') { key = ''; return; }
+    if (mode !== 'sample') return;
     choice.hidden = entries.length < 2;
     fallback.hidden = !entries.length;
     if (!entries.length) {
       status.textContent = 'Blender model not generated for this element. Showing the illustrative view.';
-      key = ''; return;
+      return;
     }
     if (element !== selected.s) {
       element = selected.s;
@@ -65,7 +65,7 @@
       v.setAttribute('environment-image','neutral');
       v.setAttribute('camera-orbit','35deg 70deg auto');
       if (spin) v.setAttribute('auto-rotate','');
-      v.style.cssText = 'position:absolute;inset:0;width:100%;height:315px;opacity:0;pointer-events:none;';
+      v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;';
       visual.append(v);
       v.addEventListener('load', () => {
         if (version !== generation) return;
@@ -79,6 +79,8 @@
         showCanvas(); status.textContent = 'Model unavailable. Showing the original illustration.';
       }, {once:true});
       v.src = entry.file;
+      // Keep the illustration available if a viewer never resolves.
+      setTimeout(() => { if (version === generation && viewer === v && !canvas.hidden) { showCanvas(); status.textContent = 'Model loading timed out. Showing the original illustration.'; } }, 20000);
     } catch (error) {
       if (version !== generation) return;
       showCanvas(); status.textContent = '3D viewer could not load. The original illustration remains available.';
