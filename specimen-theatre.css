@@ -1,0 +1,9 @@
+
+.st-theatre{width:min(1100px,96vw);max-width:96vw;max-height:94dvh;background:var(--panel);color:var(--text);border:1px solid var(--edge);border-radius:16px;padding:20px;box-shadow:0 25px 80px #0008;overflow:auto}
+.st-theatre::backdrop{background:#071019d9}
+.st-theatre-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.st-theatre-head h2{margin:0}.st-theatre-head .eyebrow{margin:0 0 5px}
+.st-theatre-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);gap:20px}.st-theatre-visual{min-width:0;background:radial-gradient(ellipse at 50% 38%,#466071,#182837 57%,#0e1822 85%);border-radius:12px;border:1px solid #617789;overflow:hidden}
+#st-theatre-canvas{display:block;width:100%;height:clamp(300px,56vh,570px);touch-action:none;cursor:grab}#st-theatre-caption{color:#d4e1e8;text-align:center;margin:0;padding:12px;font-size:12px}
+.st-theatre-identity{display:flex;align-items:center;gap:15px}.st-theatre-identity span:first-child{font-size:54px;font-weight:700;line-height:1;color:var(--accent)}.st-theatre-identity span:last-child{font-size:24px;color:var(--muted)}
+.st-theatre dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}.st-theatre dt{color:var(--muted)}.st-theatre dd{margin:0;font-weight:600}.st-theatre-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.st-theatre label{display:flex;gap:8px;align-items:center;margin:10px 0}
+@media(max-width:720px){.st-theatre{padding:12px}.st-theatre-grid{grid-template-columns:1fr;gap:12px}#st-theatre-canvas{height:300px}.st-theatre-head h2{font-size:20px}}
