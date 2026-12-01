@@ -1,6 +1,6 @@
 /* Launch information and app-owned storage controls. */
 (()=>{
- const localKeys=['element-theme','element-accessibility-v1','element-learning-v1','element-games-v1','element-museum-visits-v1','element-curriculum'];
+ const localKeys=['element-theme','element-accessibility-v1','element-learning-v1','element-games-v1','element-museum-visits-v1','element-curriculum','element-table-style'];
  const sessionKeys=['element-live-session-v1'];
  const nav=$('nav'),tab=document.createElement('button');tab.dataset.page='help';tab.textContent='Help & privacy';nav.insertBefore(tab,nav.querySelector('[data-page="quiz"]'));
  const root=document.createElement('section');root.id='help';root.className='hidden panel release-help';
