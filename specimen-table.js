@@ -1,11 +1,12 @@
 /* Material gallery table, retaining original selectors, filters and keyboard navigation. */
 (()=>{
  const C=ElementSpecimenCatalogue,M=ElementSpecimenMesh,records=DATA.map(C.record),cache=new Map();
- const model=e=>{if(!cache.has(e.z))cache.set(e.z,M.build(records[e.z-1]));return cache.get(e.z)};
+ const model=e=>{if(!cache.has(e.z)){if(cache.size>=8)cache.delete(cache.keys().next().value);cache.set(e.z,M.build(records[e.z-1]))}return cache.get(e.z)};
  const explore=$('explore'),scene=explore.querySelector('.scene'),stage=explore.querySelector('.stage'),toolbar=explore.querySelector('.toolbar');
  const controls=document.createElement('div');controls.className='specimen-table-tools';
- controls.innerHTML='<div><strong>Periodic table · material gallery</strong><p class="notice">118 interactive specimen models. Fabricated shapes are illustrative; symbolic exhibits do not claim a known bulk appearance.</p></div><div class="specimen-table-actions"><label>Table style <select id="st-style"><option value="specimens">3D specimens</option><option value="classic">Classic family colours</option></select></label><button id="st-inspect">Inspect selected material</button></div>';
+ controls.innerHTML='<div><strong>Periodic table · material gallery</strong><p class="notice">118 interactive specimen models. Fabricated shapes are illustrative; symbolic exhibits do not claim a known bulk appearance.</p></div><div class="specimen-table-actions"><label>Table style <select id="st-style"><option value="specimens">3D specimens</option><option value="classic">Classic family colours</option></select></label><label>Inspect element <select id="st-element" aria-label="Choose material specimen"></select></label><button id="st-inspect">Inspect selected material</button></div>';
  scene.before(controls);
+ const picker=$('st-element');for(const e of DATA)picker.add(new Option(e.z+' · '+e.n,e.z));picker.onchange=()=>{select(DATA[+picker.value-1]);};
  const notice=document.createElement('div');notice.className='specimen-summary';notice.id='st-summary';notice.setAttribute('aria-live','polite');scene.after(notice);
  const art=document.createElement('canvas');art.width=144;art.height=112;const ac=art.getContext('2d');
  for(const e of DATA){const rec=records[e.z-1],tile=$('e'+e.z),img=document.createElement('img');img.className='st-art';img.alt='';img.width=144;img.height=112;img.draggable=false;
@@ -16,17 +17,20 @@
  const exportBtn=document.createElement('button');exportBtn.id='st-export';exportBtn.textContent='Export 3D model (.glb)';
  bar.append(desc,exportBtn);document.querySelector('.visual').after(bar);
  exportBtn.onclick=()=>{const rec=records[selected.z-1],bytes=M.glb(model(selected),rec),url=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'})),a=document.createElement('a');a.href=url;a.download=String(rec.z).padStart(3,'0')+'-'+rec.symbol+'-illustrative.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
- function sync(){const rec=records[selected.z-1];notice.replaceChildren();const title=document.createElement('strong');title.textContent=rec.symbol+' · '+rec.name;const detail=document.createElement('span');detail.textContent=rec.description;notice.append(title,detail);bar.hidden=mode!=='sample';desc.textContent=rec.certainty+' · '+rec.description+'. The exported GLB is the procedural model shown on the table, not the separate curated Blender model.'}
- const oldSample=sample;sample=function(){if(!W||!H)return;M.paint(ctx,model(selected),W,H,az,el,zoom*.93);};
+ function sync(){const rec=records[selected.z-1];picker.value=String(selected.z);notice.replaceChildren();const title=document.createElement('strong');title.textContent=rec.symbol+' · '+rec.name;const detail=document.createElement('span');detail.textContent=rec.description;notice.append(title,detail);bar.hidden=mode!=='sample';desc.textContent=rec.certainty+' · '+rec.description+'. The exported GLB is the procedural model shown on the table, not the separate curated Blender model.'}
+ sample=function(){if(!W||!H)return;M.paint(ctx,model(selected),W,H,az,el,zoom*.93);};
  const oldUpdate=updateAtom;updateAtom=function(){oldUpdate();sync();if(mode==='sample'&&!canvas.hidden)$('visualtag').textContent=records[selected.z-1].certainty+' · 3D illustration';};
+ const oldSelect=select;select=function(e){oldSelect(e);sync()};
  $('st-inspect').onclick=()=>{$('modes').querySelector('[data-mode="sample"]').click();document.querySelector('.workspace').scrollIntoView({block:'start',behavior:'auto'})};
  const style=$('st-style');try{if(localStorage.getItem('element-table-style')==='classic')style.value='classic'}catch{}
- function apply(){explore.classList.toggle('specimen-table',style.value==='specimens');try{localStorage.setItem('element-table-style',style.value)}catch{}}
+ function apply(){explore.classList.toggle('specimen-table',style.value==='specimens');if(style.value==='classic'&&is3d){is3d=false;camera();filter()}try{localStorage.setItem('element-table-style',style.value)}catch{}}
  style.onchange=apply;apply();
  // Keep standard data/trend colours when a property is selected. Preserve user filters.
  const oldFilter=filter;filter=function(){oldFilter();explore.classList.toggle('st-trend',!!$('trend').value)};
+ // Capture the actual selected tile; avoid a pointer target changing as hover raises a tile.
+ for(const e of DATA){const tile=$('e'+e.z);tile.onclick=()=>select(e);}
  // Default to a subtle perspective on desktop, with a flat mobile view for touch scrolling.
- if(style.value==='specimens'&&matchMedia('(min-width: 1000px)').matches){is3d=true;$('tilt').value='12';$('zoom').value='95';camera();filter()}
+ if(style.value==='specimens'&&matchMedia('(min-width: 1000px) and (prefers-reduced-motion: no-preference)').matches){is3d=true;$('tilt').value='12';$('zoom').value='95';camera();filter()}
  // The original viewer still loads curated GLBs for its existing 21 elements.
  // For all other elements the shared procedural mesh is already available in Canvas.
  sync();draw();
