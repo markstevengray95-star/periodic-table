@@ -98,4 +98,13 @@ check('Five virtual investigations, monotonic kinetics, neutralisation and conse
  assert.equal(V.tests.find(t=>t.id==='i').result,'Yellow precipitate');assert.equal(V.electrolytes.find(e=>e.id==='aqueous').anode,'Oxygen');
  for(const r of Object.values(scope.ElementCurriculum.rows).flat().filter(r=>r.investigation))assert.ok(V.models.some(m=>m.id===r.investigation));
 });
+check('118 complete specimen geometries and valid binary glTF exports',()=>{
+ scope.TextEncoder=TextEncoder;
+ for(const p of ['specimen-catalogue.js','specimen-mesh.js'])vm.runInContext(read(p),scope,{filename:p});
+ const C=scope.ElementSpecimenCatalogue,M=scope.ElementSpecimenMesh,records=data.map(C.record);assert.equal(records.length,118);assert.equal(new Set(records.map(r=>r.symbol)).size,118);
+ assert.equal(records.find(r=>r.symbol==='Au').colour,'#d7ae43');assert.equal(records.find(r=>r.symbol==='Cu').kind,'coil');assert.equal(records.find(r=>r.symbol==='S').kind,'crystal');assert.equal(records.find(r=>r.symbol==='Hg').kind,'liquid');assert.equal(records.find(r=>r.symbol==='Og').kind,'symbolic');assert.ok(records.filter(r=>r.z>=104).every(r=>r.kind==='symbolic'));
+ let total=0;for(const r of records){const faces=M.build(r);assert.ok(faces.length>30&&faces.length<4000);assert.ok(faces.every(f=>f.p.length>=3&&f.p.every(p=>p.length===3&&p.every(Number.isFinite))&&f.c.every(c=>c>=0&&c<=1)&&f.alpha>0&&f.alpha<=1));
+ const b=Buffer.from(M.glb(faces,r));total+=b.length;assert.equal(b.toString('ascii',0,4),'glTF');assert.equal(b.readUInt32LE(4),2);assert.equal(b.readUInt32LE(8),b.length);const n=b.readUInt32LE(12);assert.equal(b.readUInt32LE(16),0x4e4f534a);const j=JSON.parse(b.toString('utf8',20,20+n));assert.equal(j.extras.atomicNumber,r.z);assert.equal(j.extras.symbol,r.symbol);assert.equal(j.asset.version,'2.0');assert.equal(b.readUInt32LE(20+n),j.buffers[0].byteLength);assert.equal(b.readUInt32LE(24+n),0x004e4942);assert.ok(j.meshes[0].primitives.length>0);for(const p of j.meshes[0].primitives){const pos=j.accessors[p.attributes.POSITION],normal=j.accessors[p.attributes.NORMAL];assert.equal(pos.count,normal.count);assert.ok(pos.count%3===0&&pos.min.every(Number.isFinite)&&pos.max.every(Number.isFinite));}assert.ok(j.bufferViews.every(v=>v.byteOffset+v.byteLength<=j.buffers[0].byteLength));}
+ assert.ok(total<30*1024*1024);console.log('Complete specimen library: '+records.length+' meshes, '+(total/1048576).toFixed(2)+' MiB');
+});
 console.log(tests.length+' regression groups passed. Browser and full scientific review are separate requirements.');
