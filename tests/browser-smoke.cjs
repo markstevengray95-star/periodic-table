@@ -25,6 +25,7 @@ const assert=require('node:assert/strict');
  await page.locator('#reset').click();
  await open('explore','museum');
  assert.equal(await page.locator('#mw-directory button[data-station]').count(),12);
+ assert.ok(await page.locator('#mw-stage').isVisible(),'WebGL museum must render in SwiftShader: '+await page.locator('#mw-status').innerText());
  if(await page.locator('#mw-stage').isVisible()){
   const before=await page.locator('.mw-dot').evaluate(e=>e.style.top);
   await page.locator('#mw-controls [data-move="forward"]').click();
