@@ -11,6 +11,7 @@ parser.add_argument("--output",default="assets/studio")
 parser.add_argument("--only",nargs="*",type=int)
 parser.add_argument("--resolution",type=int,default=320)
 parser.add_argument("--samples",type=int,default=24)
+parser.add_argument("--no-denoise",action="store_true",help="For Blender builds without OpenImageDenoiser")
 args=parser.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [])
 source,out=pathlib.Path(args.input).resolve(),pathlib.Path(args.output).resolve()
 out.mkdir(parents=True,exist_ok=True)
@@ -32,7 +33,7 @@ def render(entry):
     scene.render.threads_mode="FIXED"
     scene.render.threads=2
     scene.cycles.samples=max(8,min(128,args.samples))
-    scene.cycles.use_denoising=True
+    scene.cycles.use_denoising=not args.no_denoise
     scene.cycles.max_bounces=6
     scene.cycles.transparent_max_bounces=12
     scene.render.resolution_x=scene.render.resolution_y=max(144,min(1024,args.resolution))
@@ -83,12 +84,20 @@ def render(entry):
     file=out/name
     temp=out/(name+".tmp.png")
     scene.render.filepath=str(temp)
-    bpy.ops.render.render(write_still=True)
+    try:
+        bpy.ops.render.render(write_still=True)
+    except RuntimeError as error:
+        if "Build without OpenImageDenoiser" not in str(error) or not scene.cycles.use_denoising:
+            raise
+        print("Denoiser unavailable; retrying with additional samples",flush=True)
+        scene.cycles.use_denoising=False
+        scene.cycles.samples=max(48,scene.cycles.samples)
+        bpy.ops.render.render(write_still=True)
     assert temp.stat().st_size>1000
     temp.replace(file)
     print("STUDIO_RENDER_OK",entry["z"],name,file.stat().st_size,flush=True)
     return {"z":entry["z"],"symbol":entry["symbol"],"file":name,"bytes":file.stat().st_size}
 results=[render(e) for e in chosen]
-manifest={"renderer":"Blender Cycles","version":bpy.app.version_string,"resolution":args.resolution,"complete":len(results)==118,"images":results}
+manifest={"renderer":"Blender Cycles","version":bpy.app.version_string,"resolution":args.resolution,"complete":len(results)==118,"requested_samples":args.samples,"denoising_requested":not args.no_denoise,"images":results}
 (out/"manifest.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")
 print("STUDIO_RENDER_COMPLETE",len(results),flush=True)
