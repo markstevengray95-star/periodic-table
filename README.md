@@ -31,6 +31,7 @@ Pull main, run **Generate-Crystal-Assets.bat**, then commit and push the generat
 - Phase 11: expanded shared comparison workspace, six presets, ten numerical properties, neutral shell and relative-radius diagrams, optional Blender specimens, bar/scatter charts, sorting, data coverage and min/max/range analysis, dynamic interpretation questions, CSV export and print layout. Browser, print and export verification remain pending.
 - Phase 12: interactive chronological timeline with 15 milestones, 40 curated discovery/isolation/naming entries displayed on a modern periodic table, source links to RSC and IUPAC, triads and octaves examples, atomic-number ordering explanation, Mendeleev prediction comparison and six reasoning questions. Dates are selected milestones, not an exhaustive discovery chronology; original historical table reproductions and browser testing remain pending.
 - Phase 13: structured learning centre with 122 original/generated questions (98 GCSE, 24 A-level), six task types and six topics, adaptive topic weighting, typed answers, interactive shell construction, orbital filling, equation balancing, session feedback and browser-local progress. All generated IDs and accepted answers validated; full curriculum coverage, browser tests and cross-device progress sync remain pending.
+- Phase 14: four educational games (element detective, periodic-table hunt, optional timed chemistry sprint, five-module research station mission), 145 unique generated questions, streak/time scoring, feedback and model links, six achievements and browser-local best scores. Question references, answer options and scoring checked; browser playthrough, shared multiplayer and cross-device records remain pending.
 - Phase 15/17: original partial prototype. Remaining phases pending.
 
 ## Scientific and technical limitations
@@ -39,6 +40,7 @@ Models are educational illustrations, not photographs or exact crystal habit, em
 ## Files
 - index.html: standalone prototype and optional specimen integration entry point.
 - exhibition.js / exhibition.css: interactive museum-style exhibition mode.
+- games-data.js / games-centre.js / games-centre.css: educational games and local achievements.
 - learning-data.js / learning-centre.js / learning-centre.css: question bank, adaptive learning and local progress.
 - history-data.js / history-gallery.js / history-gallery.css: historical milestones and inquiry.
 - advanced-comparison.js / advanced-comparison.css: visual comparison workspace.
