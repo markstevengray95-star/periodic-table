@@ -1,0 +1,1 @@
+window.ELEMENT_CRYSTAL_MODELS = {};
