@@ -66,7 +66,7 @@
  };
  const noBulk=new Set(['Tc','Pm','Po','At','Fr','Ra','Ac','Pa','Np','Pu','Am','Cm','Bk','Cf','Es','Fm','Md','No','Lr','Rf','Db','Sg','Bh','Hs','Mt','Ds','Rg','Cn','Nh','Fl','Mc','Lv','Ts','Og']);
  function record(e){
- if(noBulk.has(e.s))return {z:e.z,symbol:e.s,name:e.n,kind:'symbolic',colour:'#9aafc2',certainty:'Symbolic model',description:'Symbolic atomic exhibit. No bulk specimen appearance is claimed; this element is radioactive and/or exceptionally difficult to observe as a macroscopic sample.'};
+ if(noBulk.has(e.s))return {z:e.z,symbol:e.s,name:e.n,kind:'symbolic',mass:e.iso,colour:'#9aafc2',certainty:'Symbolic model',description:'Symbolic reference-isotope nucleus, not to scale. No bulk specimen appearance is claimed for this radioactive element.'};
  const v=special[e.s]||['rock',e.f==='Lanthanide'?'#a9b3bd':'#9da9b4','Representative silvery-grey metallic specimen; fabricated shape'];
  return {z:e.z,symbol:e.s,name:e.n,kind:v[0],colour:v[1],certainty:v[0]==='gas'?'Gas illustration':'Representative material',description:v[2]};
  }
