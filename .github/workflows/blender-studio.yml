@@ -6,6 +6,13 @@ on:
       - 'specimen-mesh.js'
       - 'specimen-catalogue.js'
       - '.github/workflows/blender-studio.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'blender_specimen_studio.py'
+      - 'specimen-mesh.js'
+      - 'specimen-catalogue.js'
+      - '.github/workflows/blender-studio.yml'
   workflow_dispatch:
     inputs:
       full_library:
@@ -17,7 +24,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,16 +39,16 @@ jobs:
           blender -b --python-exit-code 1 --python-expr "import numpy; print('BLENDER_NUMPY_OK', numpy.__version__)"
       - name: Render specimen studio
         env:
-          FULL_LIBRARY: ${{ inputs.full_library }}
+          FULL_LIBRARY: ${{ github.event_name == 'push' || inputs.full_library == true }}
         run: |
           if [ "$FULL_LIBRARY" = "true" ]; then
-            blender -b -t 2 --python-exit-code 1 --python blender_specimen_studio.py -- --resolution 320 --samples 24
+            blender -b -t 2 --python-exit-code 1 --python blender_specimen_studio.py -- --resolution 320 --samples 48 --no-denoise
           else
-            blender -b -t 2 --python-exit-code 1 --python blender_specimen_studio.py -- --only 6 16 29 60 79 80 --resolution 256 --samples 16
+            blender -b -t 2 --python-exit-code 1 --python blender_specimen_studio.py -- --only 6 16 29 60 79 80 --resolution 256 --samples 48 --no-denoise
           fi
       - name: Validate rendered files
         env:
-          FULL_LIBRARY: ${{ inputs.full_library }}
+          FULL_LIBRARY: ${{ github.event_name == 'push' || inputs.full_library == true }}
         run: python3 scripts/check-studio-renders.py assets/studio
       - uses: actions/upload-artifact@v4
         with:
