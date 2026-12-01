@@ -4,7 +4,7 @@
  {id:'explore',title:'Explore',sub:'Elements, families and history',pages:['explore','museum','families','history','applications','objects']},
  {id:'lab',title:'Investigate',sub:'Reactions, bonding and structures',pages:['reactions','bonding','crystals','compare']},
  {id:'learn',title:'Learn',sub:'Practice and chemistry games',pages:['learning','games','curriculum','quiz']},
- {id:'teach',title:'Teach',sub:'Lessons and classroom resources',pages:['classroom','live']}
+ {id:'teach',title:'Teach',sub:'Lessons and classroom resources',pages:['classroom','live','help']}
  ];
  const all=[...nav.querySelectorAll('button[data-page]')],known=new Set(all.map(b=>b.dataset.page));
  const navGroup=document.createElement('div');navGroup.className='element-navigation';

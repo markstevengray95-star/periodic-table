@@ -9,7 +9,7 @@
  function remember(){try{if(session)sessionStorage.setItem(key,JSON.stringify(session));else sessionStorage.removeItem(key)}catch{}}
  function status(s){$('live-status').textContent=s}
  function stop(){if(poll!==null)clearTimeout(poll);poll=null}
- function schedule(){stop();if(active&&session)poll=setTimeout(()=>request('state'),4000)}
+ function schedule(){stop();if(active&&session&&!document.hidden)poll=setTimeout(()=>request('state'),4000)}
  function showEntry(){state=null;$('live-entry').hidden=false;$('live-room').hidden=true}
  function render(){
  if(!state){showEntry();return}

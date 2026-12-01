@@ -25,7 +25,7 @@ function questions(level){const q=bank.filter(x=>level==='Mixed'||x[0]===level).
 function roomCode(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from({length:8},()=>chars[randomInt(chars.length)]).join('')}
 function config(env){return typeof env.ELEMENT_DB_URL==='string'&&/^https:\/\/[a-z0-9]+\.supabase\.co\/?$/.test(env.ELEMENT_DB_URL)&&typeof env.ELEMENT_DB_SERVER_KEY==='string'&&env.ELEMENT_DB_SERVER_KEY.length>=20&&typeof env.ELEMENT_TEACHER_KEY==='string'&&env.ELEMENT_TEACHER_KEY.length>=16}
 async function handle(body,env=process.env,request=fetch){
- if(!config(env))return {status:503,body:{error:'Live rooms are not configured yet.',configured:false}};
+ if(env.ELEMENT_LIVE_ENABLED!=='true'||!config(env))return {status:503,body:{error:'Live rooms are not configured yet.',configured:false}};
  if(!body||typeof body!=='object'||Array.isArray(body)||!actions.has(body.action))return {status:400,body:{error:'Invalid request.'}};
  const a=body.action;let token=body.token,code=typeof body.code==='string'?body.code.toUpperCase():'',p={action:a};
  if(a==='create'){
