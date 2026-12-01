@@ -15,6 +15,7 @@ jobs:
           node-version: '22'
       - run: node tests/audit.cjs
       - run: node tests/live-api.cjs
+      - run: node tests/release-budget.cjs
       - run: python3 -m py_compile blender_refined.py
   browser:
     runs-on: ubuntu-latest
