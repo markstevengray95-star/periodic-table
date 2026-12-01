@@ -61,4 +61,10 @@ check('Eight guided chemistry lessons, 32 practice questions and formula calcula
  assert.equal(C.weighted(35,37,75),35.5);assert.equal(C.weighted(35,37,0),37);assert.equal(C.weighted(35,37,100),35);
  const rows=Object.values(scope.ElementCurriculum.rows).flat();assert.equal(rows.filter(r=>r.lesson).length,19);assert.ok(rows.filter(r=>r.lesson).every(r=>C.lessons.some(l=>l.id===r.lesson)));assert.equal(rows.filter(r=>r.status==='gap').length,15);
 });
+check('Museum geometry normals, material classes and bounded triangle budget',()=>{
+ vm.runInContext(read('museum-geometry.js'),scope,{filename:'museum-geometry.js'});const G=scope.ElementMuseumGeometry.build(scope.ElementMuseum),a=G.vertices;
+ assert.equal(G.stride,10);assert.equal(a.length,G.triangles*30);assert.ok(G.triangles>2000&&G.triangles<35000);
+ const material=new Set();for(let i=0;i<a.length;i+=10){assert.ok(a.subarray(i,i+10).every(Number.isFinite));assert.ok(Math.abs(Math.hypot(a[i+6],a[i+7],a[i+8])-1)<.00001);assert.ok(Math.abs(a[i])<6.2&&a[i+1]>=-.25&&a[i+1]<=4.8&&a[i+2]>=-.2&&a[i+2]<=48.2);material.add(a[i+9]);}
+ assert.equal(material.size,4);console.log('Museum geometry: '+G.triangles+' triangles, '+a.byteLength+' vertex bytes');
+});
 console.log(tests.length+' regression groups passed. Browser and full scientific review are separate requirements.');
