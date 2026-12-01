@@ -73,3 +73,13 @@ Models are educational illustrations, not photographs or exact crystal habit, em
 
 ## Phase 20 — AQA curriculum guide
 The independent curriculum browser maps 37 Combined Science (8464), 40 separate Chemistry (8462) and 19 selected A-level (7405) sections/topics. It shows available resources, partial support and explicit gaps, and links to the official AQA specifications and existing activities. Mapping entries vary in breadth; counts are not a measure of syllabus completion. GCSE tier selection stores a preference only: full Foundation/Higher separation remains pending. A-level mapping is limited to atomic structure, bonding, amount of substance and inorganic topics; it is not a whole-course map. Required practical work is not replaced by simulations.
+
+## Phase 21 — refined Blender specimen library
+The separate `blender_refined.py` generator targets the same 22 specimens as the original, using higher-detail geometry, UV roughness textures on selected opaque materials, faceted cut diamond geometry, irregular graphite flakes, vessel detail and a Blender-only Cycles camera/three-softbox studio. Exported GLBs use portable PBR materials and do not include the Blender camera or lights. Samples remain illustrative rather than calibrated physical replicas.
+
+1. Pull the latest main branch in GitHub Desktop.
+2. Run `Generate-Refined-Assets.bat` from the repository root (Blender 4.2+).
+3. Confirm completion reports 21 elements and 22 models; inspect several refined .blend files and the web preview. The generator writes to `assets/refined/` without changing the original library. Temporary export files are ignored; valid GLBs are registered incrementally.
+4. Commit the new `assets/refined/` models and manifest using the summary `Generate refined Blender specimen library`, then push. Both versions are selectable in the specimen viewer; refined versions are preferred where registered.
+
+The optional registry starts empty and the website keeps using the original assets until refined exports are uploaded. CI checks Python syntax, registry merging and headers of any committed refined GLBs. Blender execution, visual quality, browser PBR rendering and measured asset sizes still require verification. No claim of photorealism or complete physical accuracy is made.
