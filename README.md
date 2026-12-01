@@ -14,6 +14,9 @@ The original table runs by opening index.html directly. The optional GLB viewer 
 ## Windows: generate laboratory equipment
 Pull the latest main branch and run **Generate-Lab-Assets.bat**. The script writes assets/lab/laboratory.blend, laboratory.glb and manifest.js. Preview through Start-Local-Preview.bat, open Reaction laboratory, and expand Inspect 3D laboratory equipment. Review, commit and push the generated files. This separate generator does not overwrite element specimens.
 
+## Windows: generate crystal models
+Pull main, run **Generate-Crystal-Assets.bat**, then commit and push the generated assets/crystals/ files. The crystal explorer works without these optional GLBs. Open Crystal structures and expand Inspect Blender-rendered model after export.
+
 ## Progress
 - Phase 1: existing standalone prototype with all 118 element tiles, search, filters, perspective controls, comparison and quiz.
 - Phase 2: Blender batch generator for 22 illustrative specimens across 21 elements, including metals, carbon allotropes, crystals, sealed mercury/bromine/chlorine vessels and noble gas discharge illustrations. Nine GLB specimens now listed in the desktop manifest (Al, Au, Fe, Ag, Na, Li, Zn, C, S); other exports and visual validation pending. The generator now publishes the manifest after each successful GLB export.
@@ -23,6 +26,7 @@ Pull the latest main branch and run **Generate-Lab-Assets.bat**. The script writ
 - Phase 6: ten interactive family galleries, custom comparisons of up to four members, neutral shell schematics, optional side-by-side GLB specimens, property bar charts, links to individual exhibitions and the periodic table, and ten original feedback questions. Family membership and default selections checked against the bundled dataset; browser testing and full walkable family environments remain pending.
 - Phase 7: nine virtual reaction investigations, sixteen selectable scenarios, qualitative animated observations, adjustable playback and progress scrubbing, predictions with feedback, word/symbol equations and symbolic atom bookkeeping. All sixteen scenarios pass atom conservation checks. Separate Blender equipment generator and optional GLB viewer added; desktop export and live browser tests pending. Reaction animations are SVG schematics rather than integrated real-time 3D chemistry simulations.
 - Phase 8: ionic electron-count transfer models (5 compounds), schematic alternating ionic lattices (NaCl/MgO), rotatable covalent molecule models (10), stepwise bonding pairs, shape and angle information, metallic lattice demonstrations (3 metals), electron drift and layer displacement, and feedback questions. All 15 introductory ionic/covalent examples pass charge or electron-count checks. Browser tests, full dot-and-cross diagrams with lone pairs and further giant covalent structures remain pending.
+- Phase 9: eight rotatable crystal fragments, three sizes, ball-and-stick and space-filling views, complete interior coordination highlighting, cubic unit cell outlines, keyboard rotation, property comparisons and feedback questions. Medium-fragment nearest-neighbour counts validated for all eight structures. Silica is an idealised tetrahedral connectivity network, not an experimentally accurate quartz crystal. Optional Blender exports use the same geometry; desktop generation and live browser testing remain pending.
 - Phase 10/11/13/15/17: original partial prototype. Remaining phases pending.
 
 ## Scientific and technical limitations
@@ -31,6 +35,8 @@ Models are educational illustrations, not photographs or exact crystal habit, em
 ## Files
 - index.html: standalone prototype and optional specimen integration entry point.
 - exhibition.js / exhibition.css: interactive museum-style exhibition mode.
+- crystal-data.js / crystal-lab.js / crystal-lab.css: crystal explorer.
+- crystal-geometry.json / blender_crystals.py / Generate-Crystal-Assets.bat: shared geometry and optional Blender export.
 - bonding-data.js / bonding-lab.js / bonding-lab.css: interactive bonding models.
 - reaction-data.js / reaction-lab.js / reaction-lab.css: reaction simulations and feedback.
 - blender_lab.py / Generate-Lab-Assets.bat: separate equipment generator.
