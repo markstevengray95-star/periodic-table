@@ -33,6 +33,7 @@ Pull main, run **Generate-Crystal-Assets.bat**, then commit and push the generat
 - Phase 13: structured learning centre with 122 original/generated questions (98 GCSE, 24 A-level), six task types and six topics, adaptive topic weighting, typed answers, interactive shell construction, orbital filling, equation balancing, session feedback and browser-local progress. All generated IDs and accepted answers validated; full curriculum coverage, browser tests and cross-device progress sync remain pending.
 - Phase 14: four educational games (element detective, periodic-table hunt, optional timed chemistry sprint, five-module research station mission), 145 unique generated questions, streak/time scoring, feedback and model links, six achievements and browser-local best scores. Question references, answer options and scoring checked; browser playthrough, shared multiplayer and cross-device records remain pending.
 - Phase 15: teacher workspace with six GCSE/A-level lesson pathways and 30 steps, model answer reveals, demonstration shortcuts with return-to-lesson navigation, smartboard text scaling, fullscreen, adjustable timer, teacher-led quiz presentation, and separate printable question/answer sheets and lesson plans. Lesson timings and destination references checked; live browser and printer output tests, multi-device classroom participation and full specification mapping remain pending.
+- Phase 16: museum-inspired dark/light visual system, four grouped navigation areas, responsive page layout, improved periodic table and stage presentation, persistent theme, specimen background/exposure controls, and a fix for the silicon material tuple that stopped the Blender specimen generator partway through. Remaining specimens require a desktop rerun. Full photorealistic walkable rooms and real-device visual testing remain pending.
 - Phase 17: original partial prototype. Remaining phases pending.
 
 ## Scientific and technical limitations
@@ -41,6 +42,7 @@ Models are educational illustrations, not photographs or exact crystal habit, em
 ## Files
 - index.html: standalone prototype and optional specimen integration entry point.
 - exhibition.js / exhibition.css: interactive museum-style exhibition mode.
+- museum-theme.css / museum-navigation.js: grouped navigation, visual system and studio lighting.
 - classroom-data.js / classroom-tools.js / classroom-tools.css: lesson pathways and classroom resources.
 - games-data.js / games-centre.js / games-centre.css: educational games and local achievements.
 - learning-data.js / learning-centre.js / learning-centre.css: question bank, adaptive learning and local progress.
