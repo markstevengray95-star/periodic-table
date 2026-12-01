@@ -3,3 +3,7 @@ __pycache__/
 *.blend2
 assets/manifest.tmp
 .DS_Store
+
+assets/refined/manifest.tmp
+assets/refined/*.tmp.glb
+assets/refined/*.tmp.blend
