@@ -25,11 +25,24 @@ const assert=require('node:assert/strict');
  await page.locator('#reset').click();
  await open('explore','museum');
  assert.equal(await page.locator('#mw-directory button[data-station]').count(),12);
+ assert.ok(await page.locator('#mw-stage').isVisible(),'WebGL museum must render in SwiftShader: '+await page.locator('#mw-status').innerText());
  if(await page.locator('#mw-stage').isVisible()){
   const before=await page.locator('.mw-dot').evaluate(e=>e.style.top);
   await page.locator('#mw-controls [data-move="forward"]').click();
   assert.notEqual(await page.locator('.mw-dot').evaluate(e=>e.style.top),before);
+  assert.ok(Number(await page.locator('#mw-canvas').getAttribute('data-triangles'))>2000);
+  await page.locator('#mw-halls [data-hall="2"]').click();
+  assert.match(await page.locator('#mw-hall').innerText(),/Materials/);
+  assert.equal(await page.locator('#mw-halls [data-hall="2"]').getAttribute('aria-pressed'),'true');
+  const soft=await page.locator('#mw-canvas').screenshot();
+  await page.locator('#mw-light').selectOption('1.35');
+  const bright=await page.locator('#mw-canvas').screenshot();
+  assert.ok(!soft.equals(bright),'Lighting must change the rendered scene');
+  await page.locator('#mw-quality').selectOption('1');
+  await page.locator('#mw-show-labels').uncheck();assert.equal(await page.locator('.mw-marker:visible').count(),0);
+  await page.locator('#mw-show-labels').check();
   await page.locator('#mw-mode').click();
+  console.log('PASS upgraded museum geometry, hall shortcuts, lighting and graphics controls');
   console.log('PASS WebGL museum initialisation and movement');
  }else{console.log('Museum WebGL unavailable on CI runner; verifying guided mode');}
  assert.ok(await page.locator('#mw-guide').isVisible());
