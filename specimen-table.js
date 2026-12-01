@@ -15,7 +15,7 @@
  const desc=document.createElement('p');desc.className='notice';desc.id='st-description';
  const exportBtn=document.createElement('button');exportBtn.id='st-export';exportBtn.textContent='Export 3D model (.glb)';
  bar.append(desc,exportBtn);document.querySelector('.visual').after(bar);
- exportBtn.onclick=()=>{const rec=records[selected.z-1],bytes=M.glb(model(selected)),url=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'})),a=document.createElement('a');a.href=url;a.download=String(rec.z).padStart(3,'0')+'-'+rec.symbol+'-illustrative.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+ exportBtn.onclick=()=>{const rec=records[selected.z-1],bytes=M.glb(model(selected),rec),url=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'})),a=document.createElement('a');a.href=url;a.download=String(rec.z).padStart(3,'0')+'-'+rec.symbol+'-illustrative.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
  function sync(){const rec=records[selected.z-1];notice.replaceChildren();const title=document.createElement('strong');title.textContent=rec.symbol+' · '+rec.name;const detail=document.createElement('span');detail.textContent=rec.description;notice.append(title,detail);bar.hidden=mode!=='sample';desc.textContent=rec.certainty+' · '+rec.description+'. The exported GLB is the procedural model shown on the table, not the separate curated Blender model.'}
  const oldSample=sample;sample=function(){if(!W||!H)return;M.paint(ctx,model(selected),W,H,az,el,zoom*.93);};
  const oldUpdate=updateAtom;updateAtom=function(){oldUpdate();sync();if(mode==='sample'&&!canvas.hidden)$('visualtag').textContent=records[selected.z-1].certainty+' · 3D illustration';};
