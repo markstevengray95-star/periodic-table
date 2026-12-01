@@ -36,10 +36,10 @@
  box(x,.055,z,2.12,.11,1.86,palette.trim);box(x,.49,z,1.93,.78,1.65,palette.wood,1);
  box(x,.76,z,1.98,.055,1.69,c,3);box(x,.92,z,2.12,.14,1.90,palette.stone,1);
  box(x-side*1.0,.49,z,.055,.43,1.32,palette.trim);
- box(side*5.49,1.98,z,.17,1.56,2.62,palette.trim);
- box(side*5.37,1.98,z,.05,1.36,2.42,shade(c,.31));
- box(side*5.32,2.62,z,.04,.075,2.30,c,3);
- for(let j=0;j<4;j++)box(side*5.32,2.27-j*.16,z,.045,.025,1.55-j*.18,shade(palette.white,.62));
+ box(side*5.49,1.98,Math.min(z,46.65),.17,1.56,2.62,palette.trim);
+ box(side*5.37,1.98,Math.min(z,46.65),.05,1.36,2.42,shade(c,.31));
+ box(side*5.32,2.62,Math.min(z,46.65),.04,.075,2.30,c,3);
+ for(let j=0;j<4;j++)box(side*5.32,2.27-j*.16,Math.min(z,46.65),.045,.025,1.55-j*.18,shade(palette.white,.62));
  // Open metal display frames, no simulated physical glass or refraction.
  if(['crystal','metal','vessel'].includes(s.shape)){
  for(const dx of [-.94,.94])for(const dz of [-.81,.81])box(x+dx,1.59,z+dz,.038,1.22,.038,palette.brass,2);
