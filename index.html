@@ -21,6 +21,8 @@ function add(z){if(comp.includes(z))return 'Already selected.';if(comp.length>=4
 let correct=0,total=0,answered=false,target;function quiz(){target=DATA[Math.floor(Math.random()*36)];let options=new Set([target.z]);while(options.size<4)options.add(1+Math.floor(Math.random()*36));let arr=[...options].sort(()=>Math.random()-.5);answered=false;$('question').textContent=`Which element has atomic number ${target.z} and belongs to the ${target.f.toLowerCase()} family?`;$('answers').replaceChildren(...arr.map(z=>{let b=document.createElement('button');b.textContent=DATA[z-1].n;b.onclick=()=>{if(answered)return;answered=true;total++;if(z===target.z)correct++;$('feedback').className=z===target.z?'good':'bad';$('feedback').textContent=`${z===target.z?'Correct.':'Not quite.'} ${target.n} (${target.s}) has ${target.z} protons.`;$('score').textContent=`Score: ${correct} / ${total}`;for(let b of $('answers').children)b.disabled=true};return b}));$('feedback').textContent='';$('score').textContent=`Score: ${correct} / ${total}`}$('next').onclick=quiz;select(selected);camera();renderCompare();quiz();resize();
 </script>
 <script src="assets/manifest.js"></script>
+<script src="assets/refined/manifest.js"></script>
+<script src="refined-models.js"></script>
 <script src="specimen-viewer.js"></script>
 <script src="exhibition.js"></script>
 <script src="atomic-config.js"></script>
