@@ -22,4 +22,18 @@ check('History timeline chronology and application references',()=>{const h=scop
 check('All referenced JavaScript and CSS files exist; scripts parse',()=>{for(const [,p] of html.matchAll(/<script src="([^"]+)"/g))new vm.Script(read(p),{filename:p});for(const [,p] of html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g))assert.ok(read(p).length>0);new vm.Script(html.match(/<script>([\s\S]*?)<\/script>/)[1])});
 check('22 specimen and eight crystal GLB manifest paths have valid headers',()=>{const files=[...Object.values(scope.ELEMENT_MODELS).flat().map(x=>x.file),...Object.values(scope.ELEMENT_CRYSTAL_MODELS)];assert.equal(files.length,30);for(const p of files){const b=fs.readFileSync(path.join(__dirname,'..',p));assert.equal(b.subarray(0,4).toString(),'glTF',p);assert.equal(b.readUInt32LE(4),2,p);assert.equal(b.readUInt32LE(8),b.length,p)}});
 check('AQA curriculum map has unique sections and valid destinations',()=>{vm.runInContext(read('curriculum-data.js'),scope,{filename:'curriculum-data.js'});const D=scope.ElementCurriculum,valid=new Set(['explore','compare','families','reactions','bonding','crystals','applications','history','learning']);for(const [id,rows] of Object.entries(D.rows)){assert.equal(rows.length,{combined:37,chemistry:40,alevel:19}[id]);assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);assert.equal(new Set(rows.map(r=>r.section)).size,rows.length);for(const r of rows){assert.ok(r.section.startsWith(id==='combined'?'5.':id==='chemistry'?'4.':'3.'));assert.ok(['covered','partial','gap'].includes(r.status));assert.ok(r.status==='gap'?!r.page:valid.has(r.page));assert.ok(r.note.length>10);}}});
+check('Refined model registry preserves originals and validates optional upgrades',()=>{
+ const ctx={ELEMENT_MODELS:scope.ELEMENT_MODELS};ctx.window=ctx;vm.createContext(ctx);
+ vm.runInContext(read('assets/refined/manifest.js'),ctx);
+ vm.runInContext(read('refined-models.js'),ctx);
+ const originals=Object.values(scope.ELEMENT_MODELS).flat();const refined=Object.entries(ctx.ELEMENT_REFINED_MODELS||{});
+ const merged=Object.values(ctx.ELEMENT_MODELS).flat();
+ assert.equal(originals.length,22);assert.ok(originals.every(o=>merged.some(m=>m.file===o.file)));
+ let count=0;for(const [symbol,items] of refined){assert.ok(Array.isArray(items));for(const item of items){count++;assert.equal(item.quality,'refined');assert.ok(/^assets\/refined\/[a-z0-9_-]+\.glb$/i.test(item.file));assert.ok(scope.ELEMENT_MODELS[symbol]?.some(o=>o.file.replace('assets/','assets/refined/')===item.file));const b=fs.readFileSync(path.join(__dirname,'..',item.file));assert.equal(b.subarray(0,4).toString(),'glTF');assert.equal(b.readUInt32LE(4),2);assert.equal(b.readUInt32LE(8),b.length);assert.ok(merged.some(m=>m.file===item.file));}}
+ assert.equal(merged.length,originals.length+count);
+ const original={C:[{file:'assets/diamond.glb',label:'Diamond'}]};
+ const upgrade={C:[{file:'assets/refined/diamond.glb',label:'Refined',quality:'refined'},{file:'assets/refined/unknown.glb',label:'Unknown',quality:'refined'}]};
+ const example=ctx.ElementSpecimenRegistry.merge(original,upgrade);
+ assert.equal(example.C.length,2);assert.equal(example.C[0].file,'assets/refined/diamond.glb');assert.equal(example.C[1].file,'assets/diamond.glb');
+});
 console.log(tests.length+' regression groups passed. Browser and full scientific review are separate requirements.');
