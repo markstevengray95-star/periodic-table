@@ -41,7 +41,7 @@ def mat(name,color,metal=0,rough=.35,trans=0,emission=0):
         if k in b.inputs: b.inputs[k].default_value=v
     # UV-mapped roughness texture, packed into .blend and compatible with glTF PBR.
     # Only use it on opaque metallic and graphite surfaces.
-    if trans==0 and (metal>=.7 or name=='Graphite'):
+    if trans==0 and (metal>=.7 or name=='Graphite') and name!='Copper':
         size=128
         image=bpy.data.images.new(name+' roughness',width=size,height=size,alpha=False)
         image.colorspace_settings.name='Non-Color'
@@ -52,6 +52,7 @@ def mat(name,color,metal=0,rough=.35,trans=0,emission=0):
                 v=max(.06,min(.94,rough+.075*math.sin(y*.8+math.sin(x*.08))+.035*rng.uniform(-1,1)))
                 pixels.extend((v,v,v,1))
         image.pixels.foreach_set(pixels)
+        image.update()
         image.pack()
         tex=m.node_tree.nodes.new('ShaderNodeTexImage');tex.image=image
         m.node_tree.links.new(tex.outputs['Color'],b.inputs['Roughness'])
@@ -105,6 +106,10 @@ def flake(loc,r,m):
     v=[(x,y,z) for z in (-.025,.025) for x,y in outline]
     f=[tuple(reversed(range(n))),tuple(range(n,2*n))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)]
     mesh=bpy.data.meshes.new('Graphite flake mesh');mesh.from_pydata(v,[],f);mesh.update()
+    uv=mesh.uv_layers.new(name='UVMap')
+    for loop in mesh.loops:
+        x,y,z=mesh.vertices[loop.vertex_index].co
+        uv.data[loop.index].uv=(.5+x/(2.5*r),.5+y/(2.5*r))
     o=bpy.data.objects.new('Graphite flake',mesh);bpy.context.collection.objects.link(o);o.location=loc
     o.rotation_euler.z=random.uniform(-.20,.20)
     return finish(o,'Graphite flake',m)
@@ -199,7 +204,7 @@ for sym,key,label,col,metal,rough,trans,count in [
         a=i*2.4; rr=.16+.52*(i%5)/4
         loc=(rr*math.cos(a),rr*math.sin(a),.28)
         r=random.uniform(.23,.39)
-        if key=='diamond': diamond(loc,r,m)
+        if key=='diamond': diamond((loc[0],loc[1],.035+.80*r),r,m)
         else: crystal(label,loc,r,m,1.0 if key=='sulfur' else 1.35)
     export(sym,key,label)
 clear(); stand(); m=mat('Graphite',(.055,.065,.075),.25,.47)
