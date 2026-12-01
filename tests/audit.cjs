@@ -45,4 +45,11 @@ check('Four museum halls, twelve stations and collision-safe navigation',()=>{
  let c=M.initial();for(let i=0;i<200;i++)c=M.move(c,.4,0);assert.ok(c.z>46&&c.z<=M.bounds.far);
  c=M.visit('carbon');for(let i=0;i<40;i++)c=M.move(c,.1,0);assert.ok(M.canMove(c.x,c.z));assert.ok(c.x>-2.46);
 });
+check('Four engineering assemblies, 28 material components and valid cutaway states',()=>{
+ vm.runInContext(read('object-data.js'),scope,{filename:'object-data.js'});const O=scope.ElementObjects;
+ assert.equal(O.objects.length,4);assert.equal(O.objects.reduce((n,o)=>n+o.parts.length,0),28);
+ for(const o of O.objects){assert.equal(new Set(o.parts.map(p=>p.id)).size,o.parts.length);assert.ok(o.correct>=0&&o.correct<o.choices.length);
+ for(const p of o.parts){assert.ok(data.some(e=>e.s===p.symbol));assert.ok(p.size.every(v=>v>0));assert.ok(p.position.concat(p.explode,p.color).every(Number.isFinite));assert.deepEqual(Array.from(O.center(p,0)),Array.from(p.position));assert.ok(O.center(p,1).every((v,i)=>v===p.position[i]+p.explode[i]));assert.equal(O.visible(o,'isolated',p.id)[0].id,p.id);}
+ assert.ok(O.visible(o,'cutaway').every(p=>!p.cover));assert.ok(O.visible(o,'cutaway').length<o.parts.length);assert.equal(O.visible(o,'exploded').length,o.parts.length);}
+});
 console.log(tests.length+' regression groups passed. Browser and full scientific review are separate requirements.');
