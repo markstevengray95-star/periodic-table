@@ -115,4 +115,10 @@ check('Embedded brushed metal textures, UV coordinates and translucent ampoules'
  for(const p of j.meshes[0].primitives.filter(p=>j.materials[p.material].pbrMetallicRoughness.baseColorTexture)){const uv=j.accessors[p.attributes.TEXCOORD_0];assert.equal(uv.type,'VEC2');assert.equal(uv.count,j.accessors[p.attributes.POSITION].count);}
  for(const z of [2,9,17,35,80]){const rec=C.record(data[z-1]),faces=M.build(rec);assert.ok(faces.filter(f=>f.alpha<.1).length>100);const bytes=Buffer.from(M.glb(faces,rec)),len=bytes.readUInt32LE(12),g=JSON.parse(bytes.toString('utf8',20,20+len));assert.ok(g.materials.some(m=>m.alphaMode==='BLEND'));}
 });
+check('Curated transition and lanthanide specimen variety',()=>{
+ const M=scope.ElementSpecimenMesh,C=scope.ElementSpecimenCatalogue,records=data.map(C.record);
+ const named=['Sc','V','Y','Zr','Nb','Ru','Rh','Pd','Re','Ir','La','Ce','Pr','Nd','Sm','Eu','Gd','Tb','Dy','Ho','Er','Tm','Yb','Lu'];
+ const selected=records.filter(r=>named.includes(r.symbol));assert.equal(selected.length,24);assert.ok(new Set(selected.map(r=>r.kind)).size>=6);for(const r of selected){assert.match(r.description,/fabricated exhibit shape/);assert.ok(M.build(r).length>100)}
+ assert.equal(records.find(r=>r.symbol==='Pm').kind,'symbolic');
+});
 console.log(tests.length+' regression groups passed. Browser and full scientific review are separate requirements.');
