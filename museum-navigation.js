@@ -3,7 +3,7 @@
  const nav=$('nav'),main=document.querySelector('main'),groups=[
  {id:'explore',title:'Explore',sub:'Elements, families and history',pages:['explore','families','history','applications']},
  {id:'lab',title:'Investigate',sub:'Reactions, bonding and structures',pages:['reactions','bonding','crystals','compare']},
- {id:'learn',title:'Learn',sub:'Practice and chemistry games',pages:['learning','games','quiz']},
+ {id:'learn',title:'Learn',sub:'Practice and chemistry games',pages:['learning','games','curriculum','quiz']},
  {id:'teach',title:'Teach',sub:'Lessons and classroom resources',pages:['classroom']}
  ];
  const all=[...nav.querySelectorAll('button[data-page]')],known=new Set(all.map(b=>b.dataset.page));
