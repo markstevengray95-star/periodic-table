@@ -39,6 +39,7 @@ def render(entry):
     scene.render.resolution_percentage=100
     scene.render.image_settings.file_format="PNG"
     scene.render.image_settings.color_mode="RGBA"
+    scene.render.image_settings.color_depth="8"
     scene.render.film_transparent=True
     scene.world=bpy.data.worlds.new("Neutral studio")
     scene.world.use_nodes=True
@@ -66,7 +67,7 @@ def render(entry):
     camera.location=target+Vector((3.5,-5.4,3.0))*extent/2
     camera.rotation_euler=(target-camera.location).to_track_quat("-Z","Y").to_euler()
     cam.type="ORTHO"
-    cam.ortho_scale=extent*1.35
+    cam.ortho_scale=extent*1.60
     scene.camera=camera
     scale=extent/2
     for name,offset,energy,size,colour in [
