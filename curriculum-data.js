@@ -303,7 +303,8 @@ window.ElementCurriculum = {
         "status": "partial",
         "page": "reactions",
         "topic": "Reactions",
-        "note": "Selected metal, acid and displacement reactions; electrolysis and many other areas missing."
+        "note": "Selected metal, acid and displacement reactions plus conceptual electrolysis and strong acid–base neutralisation models. Extraction, salt preparation and wider electrolysis examples remain incomplete.",
+        "investigation": "electrolysis"
       },
       {
         "id": "energy",
@@ -318,10 +319,11 @@ window.ElementCurriculum = {
         "id": "rates",
         "section": "5.6",
         "title": "Rates and equilibrium",
-        "status": "gap",
-        "page": null,
+        "status": "partial",
+        "page": "investigations",
         "topic": null,
-        "note": "No validated rate or equilibrium investigation."
+        "note": "Synthetic reaction-rate curves with controlled factors, and an idealised dynamic-equilibrium model. Other required rate calculations and equilibrium applications remain to be developed.",
+        "investigation": "rates"
       },
       {
         "id": "organic",
@@ -672,7 +674,8 @@ window.ElementCurriculum = {
         "status": "partial",
         "page": "reactions",
         "topic": "Reactions",
-        "note": "Selected metal, acid and displacement reactions; electrolysis and many other areas missing."
+        "note": "Selected metal, acid and displacement reactions plus conceptual electrolysis and strong acid–base neutralisation models. Extraction, salt preparation and wider electrolysis examples remain incomplete.",
+        "investigation": "electrolysis"
       },
       {
         "id": "energy",
@@ -687,10 +690,11 @@ window.ElementCurriculum = {
         "id": "rates",
         "section": "4.6",
         "title": "Rates and equilibrium",
-        "status": "gap",
-        "page": null,
+        "status": "partial",
+        "page": "investigations",
         "topic": null,
-        "note": "No validated rate or equilibrium investigation."
+        "note": "Synthetic reaction-rate curves with controlled factors, and an idealised dynamic-equilibrium model. Other required rate calculations and equilibrium applications remain to be developed.",
+        "investigation": "rates"
       },
       {
         "id": "organic",
@@ -705,10 +709,11 @@ window.ElementCurriculum = {
         "id": "analysis",
         "section": "4.8",
         "title": "Chemical analysis",
-        "status": "gap",
-        "page": null,
+        "status": "partial",
+        "page": "investigations",
         "topic": null,
-        "note": "No dedicated analysis and identification module."
+        "note": "Virtual halide and sulfate precipitation tests with expected observations and ionic equations. Other chemical analysis topics and tests remain incomplete.",
+        "investigation": "ions"
       },
       {
         "id": "atmosphere",
@@ -859,7 +864,8 @@ window.ElementCurriculum = {
         "status": "partial",
         "page": "families",
         "topic": null,
-        "note": "Family trends; hydroxide and sulfate solubilities and tests missing."
+        "note": "Family trends and a sulfate identification model; Group 2 hydroxide and sulfate solubility trends still require further development.",
+        "investigation": "ions"
       },
       {
         "id": "halogens",
@@ -868,7 +874,8 @@ window.ElementCurriculum = {
         "status": "partial",
         "page": "reactions",
         "topic": "Reactions",
-        "note": "Displacement only; reducing power, acid reactions and halide tests missing."
+        "note": "Halogen displacement and silver-halide identification; reducing power and further halide reactions remain incomplete.",
+        "investigation": "ions"
       },
       {
         "id": "chlorine",
