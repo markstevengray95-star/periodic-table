@@ -32,19 +32,21 @@ window.ElementCurriculum = {
         "id": "mixtures",
         "section": "5.1.1.2",
         "title": "Separating mixtures",
-        "status": "gap",
-        "page": null,
+        "status": "covered",
+        "page": "topics",
         "topic": null,
-        "note": "No dedicated separation techniques activity."
+        "note": "Guided lesson covers filtration, crystallisation, simple/fractional distillation and chromatography; includes practice.",
+        "lesson": "mixtures"
       },
       {
         "id": "atomic-history",
         "section": "5.1.1.3",
         "title": "Changing models of the atom",
-        "status": "partial",
+        "status": "covered",
         "page": "explore",
         "topic": null,
-        "note": "Nuclear and shell models are shown; experimental evidence and early atomic models need a dedicated sequence."
+        "note": "Guided model sequence and alpha-scattering evidence, with practice.",
+        "lesson": "atomic-history"
       },
       {
         "id": "charge",
@@ -68,10 +70,11 @@ window.ElementCurriculum = {
         "id": "mass",
         "section": "5.1.1.6",
         "title": "Isotopic abundance and average atomic mass",
-        "status": "gap",
-        "page": null,
+        "status": "covered",
+        "page": "topics",
         "topic": null,
-        "note": "Atomic weights are listed but weighted-mean calculations are not taught interactively."
+        "note": "Weighted mean explanation, worked example and adjustable two-isotope calculator.",
+        "lesson": "mass"
       },
       {
         "id": "shells",
@@ -152,7 +155,8 @@ window.ElementCurriculum = {
         "status": "partial",
         "page": "bonding",
         "topic": "Bonding & materials",
-        "note": "Simple examples; wider charge and dot-and-cross tasks needed."
+        "note": "Interactive charge-balance and formula builder, including common compound ions; electron transfer remains in the bonding lab.",
+        "lesson": "ionic"
       },
       {
         "id": "ionic-lattice",
@@ -221,10 +225,11 @@ window.ElementCurriculum = {
         "id": "polymers",
         "section": "5.2.2.5",
         "title": "Polymer structures",
-        "status": "gap",
-        "page": null,
+        "status": "covered",
+        "page": "topics",
         "topic": null,
-        "note": "No polymer chain explorer."
+        "note": "Polymer chain diagram, bonding explanation and practice; no organic synthesis module.",
+        "lesson": "materials"
       },
       {
         "id": "giant",
@@ -242,7 +247,8 @@ window.ElementCurriculum = {
         "status": "partial",
         "page": "bonding",
         "topic": "Bonding & materials",
-        "note": "Metal layers shown; alloy distortion comparison is missing."
+        "note": "Illustrative alloy layers and explanation of hindered slip; properties of specific alloys need expansion.",
+        "lesson": "materials"
       },
       {
         "id": "conductors",
@@ -278,7 +284,8 @@ window.ElementCurriculum = {
         "status": "partial",
         "page": "crystals",
         "topic": "Bonding & materials",
-        "note": "Graphene available; fullerene and nanotube models missing."
+        "note": "Graphene, fullerene and nanotube explanations; 3D graphene in crystal lab, fullerene geometry not yet added.",
+        "lesson": "materials"
       },
       {
         "id": "quantitative",
@@ -367,19 +374,21 @@ window.ElementCurriculum = {
         "id": "mixtures",
         "section": "4.1.1.2",
         "title": "Separating mixtures",
-        "status": "gap",
-        "page": null,
+        "status": "covered",
+        "page": "topics",
         "topic": null,
-        "note": "No dedicated separation techniques activity."
+        "note": "Guided lesson covers filtration, crystallisation, simple/fractional distillation and chromatography; includes practice.",
+        "lesson": "mixtures"
       },
       {
         "id": "atomic-history",
         "section": "4.1.1.3",
         "title": "Changing models of the atom",
-        "status": "partial",
+        "status": "covered",
         "page": "explore",
         "topic": null,
-        "note": "Nuclear and shell models are shown; experimental evidence and early atomic models need a dedicated sequence."
+        "note": "Guided model sequence and alpha-scattering evidence, with practice.",
+        "lesson": "atomic-history"
       },
       {
         "id": "charge",
@@ -403,10 +412,11 @@ window.ElementCurriculum = {
         "id": "mass",
         "section": "4.1.1.6",
         "title": "Isotopic abundance and average atomic mass",
-        "status": "gap",
-        "page": null,
+        "status": "covered",
+        "page": "topics",
         "topic": null,
-        "note": "Atomic weights are listed but weighted-mean calculations are not taught interactively."
+        "note": "Weighted mean explanation, worked example and adjustable two-isotope calculator.",
+        "lesson": "mass"
       },
       {
         "id": "shells",
@@ -487,7 +497,8 @@ window.ElementCurriculum = {
         "status": "partial",
         "page": "bonding",
         "topic": "Bonding & materials",
-        "note": "Simple examples; wider charge and dot-and-cross tasks needed."
+        "note": "Interactive charge-balance and formula builder, including common compound ions; electron transfer remains in the bonding lab.",
+        "lesson": "ionic"
       },
       {
         "id": "ionic-lattice",
@@ -556,10 +567,11 @@ window.ElementCurriculum = {
         "id": "polymers",
         "section": "4.2.2.5",
         "title": "Polymer structures",
-        "status": "gap",
-        "page": null,
+        "status": "covered",
+        "page": "topics",
         "topic": null,
-        "note": "No polymer chain explorer."
+        "note": "Polymer chain diagram, bonding explanation and practice; no organic synthesis module.",
+        "lesson": "materials"
       },
       {
         "id": "giant",
@@ -577,7 +589,8 @@ window.ElementCurriculum = {
         "status": "partial",
         "page": "bonding",
         "topic": "Bonding & materials",
-        "note": "Metal layers shown; alloy distortion comparison is missing."
+        "note": "Illustrative alloy layers and explanation of hindered slip; properties of specific alloys need expansion.",
+        "lesson": "materials"
       },
       {
         "id": "conductors",
@@ -613,7 +626,8 @@ window.ElementCurriculum = {
         "status": "partial",
         "page": "crystals",
         "topic": "Bonding & materials",
-        "note": "Graphene available; fullerene and nanotube models missing."
+        "note": "Graphene, fullerene and nanotube explanations; 3D graphene in crystal lab, fullerene geometry not yet added.",
+        "lesson": "materials"
       },
       {
         "id": "transition-compare",
@@ -759,7 +773,8 @@ window.ElementCurriculum = {
         "status": "partial",
         "page": "bonding",
         "topic": "Bonding & materials",
-        "note": "Simple ions and lattice models; compound ions and systematic formula practice missing."
+        "note": "Guided compound-ion formula example and practice; separate GCSE charge-balance builder available.",
+        "lesson": "dative"
       },
       {
         "id": "dative",
@@ -768,7 +783,8 @@ window.ElementCurriculum = {
         "status": "partial",
         "page": "bonding",
         "topic": "Bonding & materials",
-        "note": "Common covalent molecules available; coordinate bonding missing."
+        "note": "Coordinate bond formation, ammonium example and practice; wider covalent representations remain incomplete.",
+        "lesson": "dative"
       },
       {
         "id": "ametal",
@@ -795,25 +811,28 @@ window.ElementCurriculum = {
         "status": "partial",
         "page": "bonding",
         "topic": "Bonding & materials",
-        "note": "Common shapes up to four regions; five- and six-region structures and ions missing."
+        "note": "Five- and six-region VSEPR examples and diagrams complement existing models; wider ions and lone-pair geometries remain incomplete.",
+        "lesson": "shapes"
       },
       {
         "id": "polarity",
         "section": "3.1.3.6",
         "title": "Polarity and molecular dipoles",
-        "status": "partial",
+        "status": "covered",
         "page": "compare",
         "topic": null,
-        "note": "Electronegativity comparison available; vector dipole models missing."
+        "note": "Bond dipoles, cancellation and molecular polarity explained using CO2 and water.",
+        "lesson": "imf"
       },
       {
         "id": "imf",
         "section": "3.1.3.7",
         "title": "Intermolecular attractions",
-        "status": "gap",
-        "page": null,
+        "status": "covered",
+        "page": "topics",
         "topic": null,
-        "note": "No hydrogen-bonding and dispersion-force explorer."
+        "note": "Dispersion, permanent dipole interactions, hydrogen bonding and ice structure explained with practice.",
+        "lesson": "imf"
       },
       {
         "id": "periodic",
