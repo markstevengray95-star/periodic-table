@@ -14,6 +14,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/audit.cjs
+      - run: node tests/live-api.cjs
       - run: python3 -m py_compile blender_refined.py
   browser:
     runs-on: ubuntu-latest
@@ -28,3 +29,28 @@ jobs:
           python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/element-http.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
           node tests/browser-smoke.cjs
+  live-database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: test-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: test-password
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create role service_role bypassrls;'
+          psql -v ON_ERROR_STOP=1 -f database/element-live.sql
+          psql -v ON_ERROR_STOP=1 -f tests/live-db.sql
