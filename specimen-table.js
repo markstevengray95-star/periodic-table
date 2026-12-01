@@ -4,7 +4,7 @@
  const model=e=>{if(!cache.has(e.z)){if(cache.size>=8)cache.delete(cache.keys().next().value);cache.set(e.z,M.build(records[e.z-1]))}return cache.get(e.z)};
  const explore=$('explore'),scene=explore.querySelector('.scene'),stage=explore.querySelector('.stage'),toolbar=explore.querySelector('.toolbar');
  const controls=document.createElement('div');controls.className='specimen-table-tools';
- controls.innerHTML='<div><strong>Periodic table · material gallery</strong><p class="notice">118 interactive specimen models. Fabricated shapes are illustrative; symbolic exhibits do not claim a known bulk appearance.</p></div><div class="specimen-table-actions"><label>Table style <select id="st-style"><option value="specimens">3D specimens</option><option value="classic">Classic family colours</option></select></label><label>Inspect element <select id="st-element" aria-label="Choose material specimen"></select></label><button id="st-inspect">Inspect selected material</button><button id="st-presentation" aria-pressed="false">Fullscreen table</button><label>Display <select id="st-density"><option value="gallery">Gallery</option><option value="compact">Compact</option></select></label></div>';
+ controls.innerHTML='<div><strong>Periodic table · material gallery</strong><p class="notice">118 interactive specimen models. Fabricated shapes are illustrative; symbolic exhibits do not claim a known bulk appearance.</p></div><div class="specimen-table-actions"><label>Table style <select id="st-style"><option value="specimens">3D specimens</option><option value="classic">Classic family colours</option></select></label><label>Inspect element <select id="st-element" aria-label="Choose material specimen"></select></label><button id="st-inspect">Inspect selected material</button><button id="st-presentation" aria-pressed="false">Fullscreen table</button><span id="st-render-status" class="notice" role="status">Local 3D previews</span><label>Display <select id="st-density"><option value="gallery">Gallery</option><option value="compact">Compact</option></select></label></div>';
  scene.before(controls);
  const picker=$('st-element');for(const e of DATA)picker.add(new Option(e.z+' · '+e.n,e.z));picker.onchange=()=>{select(DATA[+picker.value-1]);};
  const notice=document.createElement('div');notice.className='specimen-summary';notice.id='st-summary';notice.setAttribute('aria-live','polite');scene.after(notice);
@@ -12,6 +12,21 @@
  for(const e of DATA){const rec=records[e.z-1],tile=$('e'+e.z),img=document.createElement('img');img.className='st-art';img.alt='';img.width=144;img.height=112;img.draggable=false;
  if(ac){ac.clearRect(0,0,144,112);M.paint(ac,model(e),144,112,.62,.32,.96);img.src=art.toDataURL('image/png')}
  tile.insertBefore(img,tile.querySelector('.name'));tile.dataset.specimen=rec.kind;tile.dataset.certainty=rec.certainty;tile.setAttribute('aria-label',e.n+', atomic number '+e.z+', '+rec.certainty.toLowerCase());cache.delete(e.z);}
+ // Optional Blender image pack. Each verified file replaces only its own preview;
+ // failure, a partial pack or offline use leaves the local geometry intact.
+ async function studioPreviews(){if(location.protocol==='file:')return;try{
+ const response=await fetch('assets/studio/manifest.json');if(!response.ok)return;
+ const m=await response.json();if(m.renderer!=='Blender Cycles'||!Array.isArray(m.images))return;
+ let loaded=0;const seen=new Set();
+ for(const item of m.images){if(!Number.isInteger(item.z)||item.z<1||item.z>118||seen.has(item.z))continue;
+ const rec=records[item.z-1],name=String(rec.z).padStart(3,'0')+'-'+rec.symbol+'.png';
+ if(item.symbol!==rec.symbol||item.file!==name)continue;seen.add(item.z);
+ const target=$('e'+rec.z).querySelector('.st-art'),image=new Image();
+ image.onload=()=>{if(!image.naturalWidth)return;target.src=image.src;target.dataset.render='blender';loaded++;$('st-render-status').textContent=loaded+' Blender-rendered previews · '+(118-loaded)+' local previews'};
+ image.src='assets/studio/'+name;
+ }
+ }catch(e){/* optional asset library */}}
+ studioPreviews();
  const bar=document.createElement('div');bar.className='st-model-tools controls';bar.id='st-model-tools';bar.hidden=true;
  const desc=document.createElement('p');desc.className='notice';desc.id='st-description';
  const exportBtn=document.createElement('button');exportBtn.id='st-export';exportBtn.textContent='Export 3D model (.glb)';
