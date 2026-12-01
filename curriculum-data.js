@@ -752,10 +752,10 @@ window.ElementCurriculum = {
         "id": "config",
         "section": "3.1.1.3",
         "title": "Electronic configurations and ionisation energies",
-        "status": "partial",
-        "page": "learning",
+        "status": "covered",
+        "page": "advancedatoms",
         "topic": "Electron arrangements",
-        "note": "Neutral configurations and selected first-ionisation trends; ionic configurations and successive ionisation energies missing."
+        "note": "Selected ionic configurations, s/p/d angular orbital plots, Period 3 and Group 2 early successive ionisation energies, and practice. Neutral configurations remain in the element explorer. Data do not cover every successive step."
       },
       {
         "id": "amount",
