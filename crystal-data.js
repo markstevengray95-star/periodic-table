@@ -9,7 +9,7 @@ function build(id,n=2){
  }else if(d.network){const basis=records[0].basis;for(let x=0;x<=n;x++)for(let y=0;y<=n;y++)for(let z=0;z<=n;z++)for(const [,a,b,c] of basis){const p=[x+a,y+b,z+c];if(p.every(v=>v<=n+1e-7))add('Si',...p)}const original=atoms.length;for(let i=0;i<original;i++)for(let j=i+1;j<original;j++){const a=atoms[i].p,b=atoms[j].p;if(Math.abs(Math.hypot(...a.map((v,k)=>v-b[k]))-Math.sqrt(3)/4)<1e-5){const o=add('O',...a.map((v,k)=>(v+b[k])/2));edges.push([i,o],[o,j])}}
  }else{for(let x=0;x<=n;x++)for(let y=0;y<=n;y++)for(let z=0;z<=n;z++)for(const [s,a,b,c] of d.basis){const p=[x+a,y+b,z+c];if(p.every(v=>v<=n+1e-7))add(s,...p)}}
  if(!d.network){const cutoff=d.layer?1.001:d.cutoff;for(let i=0;i<atoms.length;i++)for(let j=i+1;j<atoms.length;j++){const a=atoms[i],b=atoms[j];if(d.layer&&a.layer!==b.layer)continue;if(d.bond==='ionic'&&a.s===b.s)continue;const dist=Math.hypot(...a.p.map((v,k)=>v-b.p[k]));if(dist>1e-6&&dist<=cutoff)edges.push([i,j])}}
- const degrees=atoms.map(()=>0);for(const [i,j] of edges){degrees[i]++;degrees[j]++}let center=atoms.map((a,i)=>({i,d:Math.hypot(...a.p.map((v,k)=>v-(Math.min(...atoms.map(x=>x.p[k]))+Math.max(...atoms.map(x=>x.p[k])))/2))})).filter(x=>degrees[x.i]===d.coord&&(!d.network||atoms[x.i].s==='Si')).sort((a,b)=>a.d-b.d)[0]?.i??0;
+ const degrees=atoms.map(()=>0);for(const [i,j] of edges){degrees[i]++;degrees[j]++}const mid=[0,1,2].map(k=>{const v=atoms.map(x=>x.p[k]);return (Math.min(...v)+Math.max(...v))/2});let center=atoms.map((a,i)=>({i,d:Math.hypot(...a.p.map((v,k)=>v-mid[k]))})).filter(x=>!d.network||atoms[x.i].s==='Si').sort((a,b)=>degrees[b.i]-degrees[a.i]||a.d-b.d)[0]?.i??0;
  return {atoms,edges,center,cell:d.layer?null:n,coord:degrees[center]};
 }
 root.CrystalData={records,colours,build};
