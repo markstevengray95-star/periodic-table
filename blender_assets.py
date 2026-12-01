@@ -110,7 +110,7 @@ for sym,key,label,col,metal,rough in metals:
 for sym,key,label,col,metal,rough,trans,count in [
 ('C','diamond','Diamond allotrope',(.82,.95,1),0,.10,.88,3),
 ('S','sulfur','Yellow sulfur crystals',(.95,.70,.025),0,.31,0,8),
-('Si','silicon','Crystalline silicon',(.20,.26,.33),.72,.27,6),
+('Si','silicon','Crystalline silicon',(.20,.26,.33),.72,.27,0,6),
 ('I','iodine','Dark iodine crystals',(.10,.065,.14),.43,.23,0,8)]:
     clear(); stand(); m=mat(label,col,metal,rough,trans)
     for i in range(count):
