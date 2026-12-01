@@ -2,7 +2,7 @@
 (function(root){
  const atoms={H:{v:1,c:'#dce8f0'},C:{v:4,c:'#475a69'},N:{v:5,c:'#5f8fe2'},O:{v:6,c:'#dd6a70'},F:{v:7,c:'#92ca75'},Cl:{v:7,c:'#8dbc59'},Na:{v:1,c:'#b09bd9'},Mg:{v:2,c:'#b6c6d2'},Ca:{v:2,c:'#b1bcca'},Al:{v:3,c:'#b1bcca'},Cu:{v:1,c:'#cb8a58'}};
  const molecules=[
- {name:'Hydrogen',formula:'H₂',a:[['H',-0.62,0,0],['H',0.62,0,0]],b:[[0,1,1]],shape:'Linear',angle:'180° (diatomic axis only)',note:'Each hydrogen shares one electron to achieve a filled first shell.'},
+ {name:'Hydrogen',formula:'H₂',a:[['H',-0.62,0,0],['H',0.62,0,0]],b:[[0,1,1]],shape:'Linear',angle:'Not applicable to two atoms',note:'Each hydrogen shares one electron to achieve a filled first shell.'},
  {name:'Chlorine',formula:'Cl₂',a:[['Cl',-.72,0,0],['Cl',.72,0,0]],b:[[0,1,1]],shape:'Linear',angle:'Not applicable to two atoms',note:'Each chlorine contributes one electron to a shared pair and has three lone pairs.'},
  {name:'Oxygen',formula:'O₂',a:[['O',-.63,0,0],['O',.63,0,0]],b:[[0,1,2]],shape:'Linear',angle:'Not applicable to two atoms',note:'Two shared pairs form a double bond in the introductory Lewis model.'},
  {name:'Nitrogen',formula:'N₂',a:[['N',-.58,0,0],['N',.58,0,0]],b:[[0,1,3]],shape:'Linear',angle:'Not applicable to two atoms',note:'Three shared pairs form a triple bond.'},
