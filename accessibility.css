@@ -1,0 +1,16 @@
+
+/* Phase 17: accessible focus, reduced motion, explicit viewport controls. */
+.element-skip{position:absolute;left:12px;top:8px;z-index:1000;transform:translateY(-180%);padding:12px 16px;border-radius:8px;background:var(--panel);border:2px solid var(--accent);color:var(--text);text-decoration:none}.element-skip:focus{transform:none}
+.element-access-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 12px}.element-access-controls label{display:flex;align-items:center;gap:6px;font-size:12px}.element-access-controls button{min-width:40px;min-height:40px}
+.element-access-controls .element-access-note{font-size:11px;color:var(--muted)}
+body.element-large-text{font-size:17px}body.element-large-text .notice,body.element-large-text .element-page-marker,body.element-large-text .eyebrow{font-size:14px}
+body.element-large-text #nav button{font-size:15px}body.element-large-text .element-group-nav button strong{font-size:16px}
+body.element-large-text .element-group-nav button small{font-size:13px}
+body.element-reduced-motion *,body.element-reduced-motion *::before,body.element-reduced-motion *::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+body.element-flat-tiles .tile:hover,body.element-flat-tiles .tile:focus-visible{transform:translateZ(var(--height,0px));}
+.tile:focus-visible{outline:3px solid #fff;outline-offset:2px}.tile.dim:focus-visible{opacity:1}
+#nav button:focus-visible,.element-group-nav button:focus-visible{outline-offset:2px}
+#canvas:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+.element-a11y-status{font-size:12px;color:var(--muted);margin:5px 0}
+@media(max-width:600px){.element-access-controls button{min-width:44px;min-height:44px}.element-access-controls label{flex-wrap:wrap}.element-group-nav button{min-height:58px}.toolbar select{max-width:100%}.toolbar input{width:100%;flex-basis:100%}}
+@media print{.element-skip,.element-access-controls,.element-a11y-status{display:none!important}}
