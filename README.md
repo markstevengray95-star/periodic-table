@@ -28,7 +28,8 @@ Pull main, run **Generate-Crystal-Assets.bat**, then commit and push the generat
 - Phase 8: ionic electron-count transfer models (5 compounds), schematic alternating ionic lattices (NaCl/MgO), rotatable covalent molecule models (10), stepwise bonding pairs, shape and angle information, metallic lattice demonstrations (3 metals), electron drift and layer displacement, and feedback questions. All 15 introductory ionic/covalent examples pass charge or electron-count checks. Browser tests, full dot-and-cross diagrams with lone pairs and further giant covalent structures remain pending.
 - Phase 9: eight rotatable crystal fragments, three sizes, ball-and-stick and space-filling views, complete interior coordination highlighting, cubic unit cell outlines, keyboard rotation, property comparisons and feedback questions. Medium-fragment nearest-neighbour counts validated for all eight structures. Silica is an idealised tetrahedral connectivity network, not an experimentally accurate quartz crystal. Optional Blender exports use the same geometry; all eight crystal models are now listed in the uploaded manifest. Live browser testing remains pending.
 - Phase 10: six original interactive schematic object cutaways, 36 clickable material hotspots, searchable application index, six feedback questions, exploration progress, and links to individual element exhibitions. Element references and hotspot data validated. Fully rotatable object cutaways and live browser tests remain pending.
-- Phase 11/13/15/17: original partial prototype. Remaining phases pending.
+- Phase 11: expanded shared comparison workspace, six presets, ten numerical properties, neutral shell and relative-radius diagrams, optional Blender specimens, bar/scatter charts, sorting, data coverage and min/max/range analysis, dynamic interpretation questions, CSV export and print layout. Browser, print and export verification remain pending.
+- Phase 13/15/17: original partial prototype. Remaining phases pending.
 
 ## Scientific and technical limitations
 Models are educational illustrations, not photographs or exact crystal habit, emission spectra, or molecular scale. Gas containers are stylised; no unknown synthetic-element specimens are fabricated. Existing dataset is based on RDKit with selected rounded introductory property data; full source/licence audit pending. Current main application uses CSS and canvas; model-viewer adds real WebGL GLB inspection without changing existing functionality. Full React/Three.js migration is still outstanding. Blender has not been executed in the assistant environment; verify assets and browser display on desktop. The script intentionally does not provide real hazardous experiment procedures.
@@ -36,6 +37,7 @@ Models are educational illustrations, not photographs or exact crystal habit, em
 ## Files
 - index.html: standalone prototype and optional specimen integration entry point.
 - exhibition.js / exhibition.css: interactive museum-style exhibition mode.
+- advanced-comparison.js / advanced-comparison.css: visual comparison workspace.
 - applications-data.js / applications-gallery.js / applications-gallery.css: real-world material gallery.
 - crystal-data.js / crystal-lab.js / crystal-lab.css: crystal explorer.
 - crystal-geometry.json / blender_crystals.py / Generate-Crystal-Assets.bat: shared geometry and optional Blender export.
