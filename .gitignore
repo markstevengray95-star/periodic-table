@@ -7,3 +7,5 @@ assets/manifest.tmp
 assets/refined/manifest.tmp
 assets/refined/*.tmp.glb
 assets/refined/*.tmp.blend
+
+/generated-specimens/
