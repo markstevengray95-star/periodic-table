@@ -23,7 +23,7 @@ const assert=require('node:assert/strict');
  await page.locator('#st-density').selectOption('compact');assert.ok(await page.locator('#explore').evaluate(e=>e.classList.contains('st-compact')));
  await page.locator('#st-presentation').click();assert.equal(await page.locator('#st-presentation').getAttribute('aria-pressed'),'true');assert.ok(await page.locator('#explore .workspace').isHidden());assert.ok(await page.locator('#search').isVisible());
  await page.locator('#st-element').selectOption('79');assert.match(await page.locator('#st-summary').innerText(),/Gold/);
- await page.locator('#st-inspect').click();assert.equal(await page.locator('#st-presentation').getAttribute('aria-pressed'),'false');assert.ok(await page.locator('#explore .workspace').isVisible());assert.match(await page.locator('#atomtitle').innerText(),/Gold/);
+ await page.locator('#st-inspect').click();await page.waitForFunction(()=>document.querySelector('#st-presentation').getAttribute('aria-pressed')==='false'&&!document.fullscreenElement);assert.ok(await page.locator('#explore .workspace').isVisible());assert.match(await page.locator('#atomtitle').innerText(),/Gold/);
  await page.locator('#st-density').selectOption('gallery');
  console.log('PASS fullscreen table, compact layout and specimen inspection return');
  await page.locator('#e118').click();assert.match(await page.locator('#atomtitle').innerText(),/Oganesson/);assert.equal(await page.locator('#st-element').inputValue(),'118');await page.locator('#st-inspect').click();
