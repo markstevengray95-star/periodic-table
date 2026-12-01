@@ -70,3 +70,6 @@ Models are educational illustrations, not photographs or exact crystal habit, em
 - Generate-Blender-Assets.bat: Windows runner.
 - Start-Local-Preview.bat: local static preview.
 
+
+## Phase 20 — AQA curriculum guide
+The independent curriculum browser maps 37 Combined Science (8464), 40 separate Chemistry (8462) and 19 selected A-level (7405) sections/topics. It shows available resources, partial support and explicit gaps, and links to the official AQA specifications and existing activities. Mapping entries vary in breadth; counts are not a measure of syllabus completion. GCSE tier selection stores a preference only: full Foundation/Higher separation remains pending. A-level mapping is limited to atomic structure, bonding, amount of substance and inorganic topics; it is not a whole-course map. Required practical work is not replaced by simulations.
