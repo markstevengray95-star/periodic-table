@@ -36,4 +36,13 @@ check('Refined model registry preserves originals and validates optional upgrade
  const example=ctx.ElementSpecimenRegistry.merge(original,upgrade);
  assert.equal(example.C.length,2);assert.equal(example.C[0].file,'assets/refined/diamond.glb');assert.equal(example.C[1].file,'assets/diamond.glb');
 });
+check('Four museum halls, twelve stations and collision-safe navigation',()=>{
+ vm.runInContext(read('museum-map.js'),scope,{filename:'museum-map.js'});const M=scope.ElementMuseum;
+ assert.equal(M.zones.length,4);assert.equal(M.stations.length,12);assert.equal(new Set(M.stations.map(s=>s.id)).size,12);
+ const valid=new Set(['explore','compare','families','reactions','bonding','crystals','applications','history','learning']);
+ for(const s of M.stations){assert.ok(valid.has(s.page));assert.ok(s.z===null||data[s.z-1]?.z===s.z);const c=M.visit(s.id);assert.equal(M.zoneAt(c),s.zone);assert.equal(M.nearest(c).id,s.id);assert.ok(M.canMove(c.x,c.z));assert.ok(!M.canMove(s.x,s.depth));}
+ assert.ok(!M.canMove(5,12));assert.ok(M.canMove(0,12));
+ let c=M.initial();for(let i=0;i<200;i++)c=M.move(c,.4,0);assert.ok(c.z>46&&c.z<=M.bounds.far);
+ c=M.visit('carbon');for(let i=0;i<40;i++)c=M.move(c,.1,0);assert.ok(M.canMove(c.x,c.z));assert.ok(c.x>-2.46);
+});
 console.log(tests.length+' regression groups passed. Browser and full scientific review are separate requirements.');

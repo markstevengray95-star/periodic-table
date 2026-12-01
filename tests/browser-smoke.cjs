@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 (async()=>{
- const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+ const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  try{
  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -22,6 +22,23 @@ const assert=require('node:assert/strict');
  async function open(group,id){const g=page.locator('[data-group="'+group+'"]');if(await g.getAttribute('aria-pressed')!=='true')await g.click();await page.locator('#nav [data-page="'+id+'"]').click();await page.locator('#'+id).waitFor({state:'visible'});assert.equal(await page.locator('main > section:not(.hidden)').count(),1,'one visible page: '+id);console.log('PASS navigation '+id)}
  await page.locator('#trend').selectOption('radius');await page.locator('#trend-plot svg').waitFor({state:'visible'});
  await page.locator('#reset').click();
+ await open('explore','museum');
+ assert.equal(await page.locator('#mw-directory button[data-station]').count(),12);
+ if(await page.locator('#mw-stage').isVisible()){
+  const before=await page.locator('.mw-dot').evaluate(e=>e.style.top);
+  await page.locator('#mw-controls [data-move="forward"]').click();
+  assert.notEqual(await page.locator('.mw-dot').evaluate(e=>e.style.top),before);
+  await page.locator('#mw-mode').click();
+  console.log('PASS WebGL museum initialisation and movement');
+ }else{console.log('Museum WebGL unavailable on CI runner; verifying guided mode');}
+ assert.ok(await page.locator('#mw-guide').isVisible());
+ await page.locator('[data-station="carbon"]').click();assert.match(await page.locator('#mw-detail-title').innerText(),/Carbon/);
+ assert.match(await page.locator('#mw-progress').innerText(),/1 of 12/);
+ await page.locator('#mw-open').click();assert.match(await page.locator('#atomtitle').innerText(),/Carbon/);
+ await open('explore','museum');assert.match(await page.locator('#mw-detail-title').innerText(),/Carbon/);
+ await page.locator('[data-station="reaction"]').click();await page.locator('#mw-open').click();assert.ok(await page.locator('#reactions').isVisible());
+ await open('explore','museum');assert.match(await page.locator('#mw-progress').innerText(),/2 of 12/);
+ console.log('PASS museum guided view, visit tracking, specimen and reaction links');
  await open('explore','families');await open('explore','history');await open('explore','applications');
  await open('lab','reactions');await open('lab','bonding');
  await open('lab','crystals');await page.locator('#crystal-kind').selectOption('graphite');await page.locator('#crystal-neighbours').click();assert.match(await page.locator('#crystal-overlay').innerText(),/3 nearest neighbours/);
