@@ -5,13 +5,14 @@ const assert=require('node:assert/strict');
  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  try{
  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const errors=[],initialModels=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/\.glb(?:\?|$)/.test(r.url()))initialModels.push(r.url())});
  // Core interaction checks must not depend on the availability of an external CDN.
  await page.route('https://cdn.jsdelivr.net/**',route=>route.abort());
  page.setDefaultTimeout(12000);
  await page.goto('http://127.0.0.1:8000/',{waitUntil:'domcontentloaded'});
  await page.locator('#element-page-marker').waitFor({state:'visible'});
  assert.equal(await page.locator('#table .tile').count(),118);
+ assert.equal(initialModels.length,0,'Initial load must not download specimen GLBs');
  await page.locator('#e11').click();assert.match(await page.locator('#atomtitle').innerText(),/Sodium/);
  await page.locator('#minus').click();assert.match(await page.locator('#atominfo').innerText(),/charge \+1/);
  await page.locator('#neutral').click();
@@ -77,7 +78,11 @@ const assert=require('node:assert/strict');
  assert.ok(await page.locator('#live-entry').isVisible());assert.ok(await page.locator('#live-room').isHidden());
  await page.unroute('**/api/element-live');
  console.log('PASS live classroom unavailable-service fallback');
- await page.setViewportSize({width:390,height:844});await open('explore','explore');assert.equal(await page.locator('#table .tile').count(),118);
+ await open('teach','help');assert.match(await page.locator('#help').innerText(),/Privacy and local storage/);
+ await page.setViewportSize({width:390,height:844});
+ assert.ok(await page.locator('#help-clear').isVisible());assert.ok(await page.locator('#help').evaluate(e=>e.scrollWidth<=e.clientWidth+4));
+ console.log('PASS privacy guide and mobile help layout');
+await open('explore','explore');assert.equal(await page.locator('#table .tile').count(),118);
  await page.locator('#e1').focus();await page.keyboard.press('ArrowRight');assert.equal(await page.locator(':focus').getAttribute('id'),'e2');
  assert.deepEqual(errors,[],'uncaught browser errors');console.log('Desktop navigation, basic interactions and mobile table smoke checks passed.');
  }finally{await browser.close()}
