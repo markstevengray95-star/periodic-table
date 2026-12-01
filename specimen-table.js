@@ -4,7 +4,7 @@
  const model=e=>{if(!cache.has(e.z)){if(cache.size>=8)cache.delete(cache.keys().next().value);cache.set(e.z,M.build(records[e.z-1]))}return cache.get(e.z)};
  const explore=$('explore'),scene=explore.querySelector('.scene'),stage=explore.querySelector('.stage'),toolbar=explore.querySelector('.toolbar');
  const controls=document.createElement('div');controls.className='specimen-table-tools';
- controls.innerHTML='<div><strong>Periodic table · material gallery</strong><p class="notice">118 interactive specimen models. Fabricated shapes are illustrative; symbolic exhibits do not claim a known bulk appearance.</p></div><div class="specimen-table-actions"><label>Table style <select id="st-style"><option value="specimens">3D specimens</option><option value="classic">Classic family colours</option></select></label><label>Inspect element <select id="st-element" aria-label="Choose material specimen"></select></label><button id="st-inspect">Inspect selected material</button></div>';
+ controls.innerHTML='<div><strong>Periodic table · material gallery</strong><p class="notice">118 interactive specimen models. Fabricated shapes are illustrative; symbolic exhibits do not claim a known bulk appearance.</p></div><div class="specimen-table-actions"><label>Table style <select id="st-style"><option value="specimens">3D specimens</option><option value="classic">Classic family colours</option></select></label><label>Inspect element <select id="st-element" aria-label="Choose material specimen"></select></label><button id="st-inspect">Inspect selected material</button><button id="st-presentation" aria-pressed="false">Fullscreen table</button><label>Display <select id="st-density"><option value="gallery">Gallery</option><option value="compact">Compact</option></select></label></div>';
  scene.before(controls);
  const picker=$('st-element');for(const e of DATA)picker.add(new Option(e.z+' · '+e.n,e.z));picker.onchange=()=>{select(DATA[+picker.value-1]);};
  const notice=document.createElement('div');notice.className='specimen-summary';notice.id='st-summary';notice.setAttribute('aria-live','polite');scene.after(notice);
@@ -21,7 +21,15 @@
  sample=function(){if(!W||!H)return;M.paint(ctx,model(selected),W,H,az,el,zoom*.93);};
  const oldUpdate=updateAtom;updateAtom=function(){oldUpdate();sync();if(mode==='sample'&&!canvas.hidden)$('visualtag').textContent=records[selected.z-1].certainty+' · 3D illustration';};
  const oldSelect=select;select=function(e){oldSelect(e);sync()};
- $('st-inspect').onclick=()=>{$('modes').querySelector('[data-mode="sample"]').click();document.querySelector('.workspace').scrollIntoView({block:'start',behavior:'auto'})};
+ $('st-inspect').onclick=async()=>{if(explore.classList.contains('st-presentation'))await closePresentation();$('modes').querySelector('[data-mode="sample"]').click();document.querySelector('.workspace').scrollIntoView({block:'start',behavior:'auto'})};
+ const present=$('st-presentation'),density=$('st-density');let fallbackPresentation=false;
+ function updatePresentation(on){explore.classList.toggle('st-presentation',on);present.textContent=on?'Exit fullscreen table':'Fullscreen table';present.setAttribute('aria-pressed',String(on));if(on){explore.scrollTop=0;scene.scrollTop=0}else{resize();present.focus({preventScroll:true})}}
+ async function closePresentation(){if(document.fullscreenElement===explore){try{await document.exitFullscreen()}catch{}}fallbackPresentation=false;updatePresentation(false)}
+ present.onclick=async()=>{if(explore.classList.contains('st-presentation'))return closePresentation();updatePresentation(true);try{if(!explore.requestFullscreen)throw Error();await explore.requestFullscreen()}catch{fallbackPresentation=true}};
+ document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement===explore){fallbackPresentation=false;updatePresentation(true)}else if(explore.classList.contains('st-presentation')&&!fallbackPresentation)updatePresentation(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fallbackPresentation)closePresentation()});
+ density.onchange=()=>{explore.classList.toggle('st-compact',density.value==='compact')};
+ const beforePage=page;page=function(p){if(p!=='explore'&&explore.classList.contains('st-presentation'))closePresentation();beforePage(p)};
  const style=$('st-style');try{if(localStorage.getItem('element-table-style')==='classic')style.value='classic'}catch{}
  function apply(){explore.classList.toggle('specimen-table',style.value==='specimens');if(style.value==='classic'&&is3d){is3d=false;camera();filter()}try{localStorage.setItem('element-table-style',style.value)}catch{}}
  style.onchange=apply;apply();
