@@ -36,7 +36,7 @@
     choice.hidden = entries.length < 2;
     fallback.hidden = !entries.length;
     if (!entries.length) {
-      status.textContent = 'Blender model not generated for this element. Showing the illustrative view.';
+      status.textContent = 'Interactive 3D specimen illustration available. Drag to rotate or export its GLB. Curated Blender specimen not available for this element.';
       return;
     }
     if (element !== selected.s) {
