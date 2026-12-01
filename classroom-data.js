@@ -234,7 +234,7 @@ window.ElementClassroom = [
       [
         "Independent practice · 15 min",
         "Write full ground-state electron configurations of oxygen, sodium, iron and copper.",
-        "O 1s² 2s² 2p⁴; Na [Ne] 3s¹; Fe [Ar] 3d⁶ 4s²; Cu [Ar] 3d¹⁰ 4s¹ (expand noble-gas cores for full configurations).",
+        "O: 1s² 2s² 2p⁴; Na: 1s² 2s² 2p⁶ 3s¹; Fe: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ 4s²; Cu: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s¹.",
         [
           "learning"
         ]
