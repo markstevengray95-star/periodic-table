@@ -14,8 +14,9 @@
   status.setAttribute('aria-live', 'polite');
   options.append(choice, fallback, status);
   visual.after(options);
-  let viewer, generation = 0, key = '', element = '', useFallback = false, modulePromise;
+  let viewer, generation = 0, key = '', element = '', useFallback = false, modulePromise, timeout;
   const showCanvas = () => {
+    clearTimeout(timeout); timeout = null;
     canvas.hidden = false;
     if (viewer) { viewer.remove(); viewer = null; }
     visual.querySelector('.hint').hidden = false;
@@ -51,6 +52,7 @@
     }
     const entry = entries[Number(choice.value) || 0];
     status.textContent = 'Loading Blender specimen…';
+    timeout = setTimeout(() => { if (version === generation) { generation++; showCanvas(); status.textContent = 'Model loading timed out. Showing the original illustration.'; } }, 20000);
     try {
       await library();
       if (version !== generation) return;
@@ -64,11 +66,12 @@
       v.setAttribute('exposure','1');
       v.setAttribute('environment-image','neutral');
       v.setAttribute('camera-orbit','35deg 70deg auto');
-      if (spin) v.setAttribute('auto-rotate','');
+      if (spin && !document.hidden && !document.body.classList.contains('element-reduced-motion')) v.setAttribute('auto-rotate','');
       v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;';
       visual.append(v);
       v.addEventListener('load', () => {
         if (version !== generation) return;
+        clearTimeout(timeout); timeout = null;
         v.style.opacity = '1'; v.style.pointerEvents = 'auto';
         canvas.hidden = true; visual.querySelector('.hint').hidden = true;
         $('visualtag').textContent = 'Blender specimen · illustrative, not a photograph';
@@ -79,8 +82,7 @@
         showCanvas(); status.textContent = 'Model unavailable. Showing the original illustration.';
       }, {once:true});
       v.src = entry.file;
-      // Keep the illustration available if a viewer never resolves.
-      setTimeout(() => { if (version === generation && viewer === v && !canvas.hidden) { showCanvas(); status.textContent = 'Model loading timed out. Showing the original illustration.'; } }, 20000);
+
     } catch (error) {
       if (version !== generation) return;
       showCanvas(); status.textContent = '3D viewer could not load. The original illustration remains available.';
@@ -99,5 +101,11 @@
   $('resetatom').addEventListener('click', () => {
     if (viewer) { viewer.cameraOrbit = '35deg 70deg auto'; viewer.fieldOfView = 'auto'; viewer.cameraTarget = 'auto auto auto'; viewer.jumpCameraToGoal(); }
   });
+  const oldPage=page;
+  page=function(p){
+    if(p!=='explore'){generation++;showCanvas();key='';}
+    oldPage(p);
+    if(p==='explore')sync();
+  };
   sync();
 })();
