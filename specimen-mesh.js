@@ -29,6 +29,10 @@
  const stand=[.15,.21,.26],rim=[.44,.50,.55];
  cylinder(0,-.83,0,.96,.14,stand,.3,20);cylinder(0,-.735,0,.91,.05,rim,.6,20);
  switch(r.kind){
+ case'pellets':for(let j=0;j<7;j++){const a=j*2.39996,rad=.18+random()*.04,x=.52*Math.cos(a),z=.52*Math.sin(a);sphere(x,-.70+rad,z,rad,base,.82,[1,.78,1],6,10)}sphere(0,-.47,0,.24,base,.85,[1,.8,1],8,12);break;
+ case'shards':for(let j=0;j<5;j++){const a=j*2.39996;prism(.43*Math.cos(a),-.52,.43*Math.sin(a),.23+random()*.08,.28+random()*.36,base,.78,3+j%3,a)}break;
+ case'rod':for(let j=0;j<3;j++){const a=.15+j*.27;beam([-.65,-.50,-.45+a],[.65,-.50+a*.30,.20+a*.22],.12,base,.93,16)}break;
+ case'foil':for(let j=0;j<3;j++){const p=Array.from({length:19},(_,i)=>[-.76+i*.085,-.64+j*.13+.12*Math.sin(i*.42+j),-.37+j*.28]);for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i];face([[a[0],a[1],a[2]-.15],[b[0],b[1],b[2]-.15],[b[0],b[1]+.018,b[2]+.15],[a[0],a[1]+.018,a[2]+.15]],base,.94,.24)}}break;
  case'bar':ingot(-.14,-.40,0,1.26,.50,.84);ingot(.19,-.065,.05,.94,.18,.61);break;
  case'cut':ingot(-.17,-.41,0,.96,.56,.81);rock(.41,-.43,.14,.40,.8,base,.72,6);break;
  case'ribbon':for(let j=0;j<3;j++){const pts=Array.from({length:15},(_,i)=>[-.69+i*.10,-.51+j*.10+.13*Math.sin(i*.45+j),-.26+j*.25]);for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];face([[a[0],a[1],a[2]-.09],[b[0],b[1],b[2]-.09],[b[0],b[1],b[2]+.09],[a[0],a[1],a[2]+.09]],base,.9,.27)}}break;
