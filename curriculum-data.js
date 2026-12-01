@@ -743,10 +743,10 @@ window.ElementCurriculum = {
         "id": "tof",
         "section": "3.1.1.2",
         "title": "Isotopes and time-of-flight mass spectrometry",
-        "status": "partial",
-        "page": "explore",
+        "status": "covered",
+        "page": "massspec",
         "topic": null,
-        "note": "Isotopes available; TOF instrument, spectra and abundance calculations missing."
+        "note": "Interactive five-stage TOF instrument, adjustable elemental spectra, abundance and flight-time calculations; atomic particle counts are available in the element explorer."
       },
       {
         "id": "config",
