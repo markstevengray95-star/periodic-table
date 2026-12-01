@@ -1,0 +1,53 @@
+/* Extended actual rendering/print checks, using a pinned local copy of the viewer. */
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const fs=require('node:fs');
+(async()=>{
+ const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ try{
+ const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(19000);
+ const viewer=path.join(__dirname,'..','node_modules','@google','model-viewer','dist','model-viewer.min.js');
+ assert.ok(fs.existsSync(viewer),'Pinned viewer package missing');
+ await page.route('https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js',r=>r.fulfill({path:viewer,contentType:'text/javascript',headers:{'Access-Control-Allow-Origin':'*'}}));
+ await page.goto('http://127.0.0.1:8000/',{waitUntil:'domcontentloaded'});
+ await page.locator('#e79').click();await page.locator('#modes [data-mode="sample"]').click();
+ await page.waitForFunction(()=>{const v=document.querySelector('.visual model-viewer');return v?.loaded&&document.querySelector('#canvas').hidden&&v.src.includes('/refined/gold.glb')});
+ assert.equal(await page.locator('.visual model-viewer').getAttribute('auto-rotate'),null);
+ const select=page.getByRole('combobox',{name:'Select specimen'});
+ await select.selectOption('1');
+ await page.waitForFunction(()=>{const v=document.querySelector('.visual model-viewer');return v?.loaded&&document.querySelector('#canvas').hidden&&v.src.endsWith('/assets/gold.glb')});
+ console.log('PASS actual model-viewer WebGL load: refined and original gold');
+ await page.route('**/assets/refined/diamond.glb',r=>r.abort());
+ await page.locator('#e6').click();await page.locator('#modes [data-mode="sample"]').click();
+ await page.waitForFunction(()=>!document.querySelector('.visual model-viewer')&&!document.querySelector('#canvas').hidden);
+ console.log('PASS unavailable refined GLB retains canvas fallback');
+ await page.locator('[data-group="teach"]').click();await page.locator('#classroom').waitFor({state:'visible'});
+ await page.evaluate(()=>window.print=()=>{});
+ await page.locator('#class-count').selectOption('5');await page.locator('#class-generate').click();
+ await page.locator('#class-print-questions').click();
+ await page.emulateMedia({media:'print'});
+ assert.equal(await page.locator('.class-print-area .class-sheet-item').count(),5);
+ assert.match(await page.locator('.class-print-area h1').innerText(),/Student worksheet/);
+ assert.equal(await page.locator('main').isVisible(),false);
+ const worksheet=await page.pdf({format:'A4',preferCSSPageSize:true});
+ assert.equal(worksheet.subarray(0,4).toString(),'%PDF');assert.ok(worksheet.length>1000);
+ await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));await page.emulateMedia({media:'screen'});
+ await page.locator('#class-print-answers').click();await page.emulateMedia({media:'print'});
+ assert.equal(await page.locator('.class-print-area .class-sheet-item').count(),5);
+ assert.match(await page.locator('.class-print-area h1').innerText(),/Teacher answer sheet/);
+ const answer=await page.pdf({format:'A4',preferCSSPageSize:true});assert.ok(answer.length>1000);
+ await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));await page.emulateMedia({media:'screen'});
+ console.log('PASS worksheet and matching answer sheet PDF rendering');
+ await page.locator('#nav [data-page="help"]').click();
+ await page.evaluate(()=>{localStorage.setItem('element-museum-visits-v1','["carbon"]');localStorage.setItem('unrelated-app-test','keep');sessionStorage.setItem('element-live-session-v1','test')});
+ page.once('dialog',d=>d.accept());
+ await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),page.locator('#help-clear').click()]);
+ assert.equal(await page.evaluate(()=>localStorage.getItem('unrelated-app-test')),'keep');
+ assert.notEqual(await page.evaluate(()=>localStorage.getItem('element-museum-visits-v1')),'["carbon"]');
+ assert.equal(await page.evaluate(()=>sessionStorage.getItem('element-live-session-v1')),null);
+ console.log('PASS scoped local progress and room-session reset');
+ assert.deepEqual(errors,[],'uncaught browser exceptions');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
