@@ -10,7 +10,7 @@
  const art=document.createElement('canvas');art.width=144;art.height=112;const ac=art.getContext('2d');
  for(const e of DATA){const rec=records[e.z-1],tile=$('e'+e.z),img=document.createElement('img');img.className='st-art';img.alt='';img.width=144;img.height=112;img.draggable=false;
  if(ac){ac.clearRect(0,0,144,112);M.paint(ac,model(e),144,112,.62,.32,.96);img.src=art.toDataURL('image/png')}
- tile.insertBefore(img,tile.querySelector('.name'));tile.dataset.specimen=rec.kind;tile.dataset.certainty=rec.certainty;tile.setAttribute('aria-label',e.n+', atomic number '+e.z+', '+rec.certainty.toLowerCase());}
+ tile.insertBefore(img,tile.querySelector('.name'));tile.dataset.specimen=rec.kind;tile.dataset.certainty=rec.certainty;tile.setAttribute('aria-label',e.n+', atomic number '+e.z+', '+rec.certainty.toLowerCase());cache.delete(e.z);}
  const bar=document.createElement('div');bar.className='st-model-tools controls';bar.id='st-model-tools';bar.hidden=true;
  const desc=document.createElement('p');desc.className='notice';desc.id='st-description';
  const exportBtn=document.createElement('button');exportBtn.id='st-export';exportBtn.textContent='Export 3D model (.glb)';
