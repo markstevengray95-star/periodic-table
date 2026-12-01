@@ -17,6 +17,12 @@ jobs:
       - run: node tests/live-api.cjs
       - run: node tests/release-budget.cjs
       - run: python3 -m py_compile blender_refined.py
+      - run: node scripts/export-specimens.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ELEMENT-118-specimen-models
+          path: generated-specimens/
+          retention-days: 30
   browser:
     runs-on: ubuntu-latest
     steps:
