@@ -33,10 +33,14 @@
  // Colourless gases deliberately contain no visible coloured particles.
  break}
  case'symbolic':{
- // Symbolic nucleus plus three orbit rings. Neither dimensions nor paths are physical.
- const c=[.52,.67,.78];sphere(0,-.02,0,.23,[.78,.36,.30],.1);sphere(.17,.04,.07,.18,[.53,.65,.75],.1);
- for(let k=0;k<3;k++){const pt=t=>[.70*Math.cos(t),-.02+.63*Math.sin(t)*Math.cos(k*2.094),.63*Math.sin(t)*Math.sin(k*2.094)];for(let i=0;i<32;i++)beam(pt(i*Math.PI/16),pt((i+1)*Math.PI/16),.012,c,.3,4)}
- sphere(.70,-.02,0,.065,[.92,.70,.30],.15);break}
+ // Reference-isotope nucleus: one octahedral marker per proton or neutron.
+ // The packing is purely symbolic, not a nuclear structure or electron orbit model.
+ const count=r.mass||r.z,rad=.085;for(let i=0;i<count;i++){
+ const angle=i*2.39996323,yy=1-2*(i+.5)/count,rr=.64*Math.cbrt((i+.5)/count),xz=Math.sqrt(1-yy*yy);
+ const x=rr*xz*Math.cos(angle),y=-.01+rr*yy,z=rr*xz*Math.sin(angle),c=i<r.z?[.78,.36,.30]:[.53,.65,.75];
+ const v=[[x,y+rad,z],[x+rad,y,z],[x,y,z+rad],[x-rad,y,z],[x,y,z-rad],[x,y-rad,z]];
+ for(const f of [[0,1,2],[0,2,3],[0,3,4],[0,4,1],[5,2,1],[5,3,2],[5,4,3],[5,1,4]])face(f.map(j=>v[j]),c,.1,.55)
+ }break}
  default:for(let i=0;i<4;i++){let a=i*2.4;rock(.40*Math.cos(a),-.44,.40*Math.sin(a),.31+random()*.12,.75+random()*.75,base,.7,6+i%3)}rock(0,-.32,0,.43,.9+random()*.7,base,.73,7);
  }
  return faces;
