@@ -30,7 +30,8 @@ Pull main, run **Generate-Crystal-Assets.bat**, then commit and push the generat
 - Phase 10: six original interactive schematic object cutaways, 36 clickable material hotspots, searchable application index, six feedback questions, exploration progress, and links to individual element exhibitions. Element references and hotspot data validated. Fully rotatable object cutaways and live browser tests remain pending.
 - Phase 11: expanded shared comparison workspace, six presets, ten numerical properties, neutral shell and relative-radius diagrams, optional Blender specimens, bar/scatter charts, sorting, data coverage and min/max/range analysis, dynamic interpretation questions, CSV export and print layout. Browser, print and export verification remain pending.
 - Phase 12: interactive chronological timeline with 15 milestones, 40 curated discovery/isolation/naming entries displayed on a modern periodic table, source links to RSC and IUPAC, triads and octaves examples, atomic-number ordering explanation, Mendeleev prediction comparison and six reasoning questions. Dates are selected milestones, not an exhaustive discovery chronology; original historical table reproductions and browser testing remain pending.
-- Phase 13/15/17: original partial prototype. Remaining phases pending.
+- Phase 13: structured learning centre with 122 original/generated questions (98 GCSE, 24 A-level), six task types and six topics, adaptive topic weighting, typed answers, interactive shell construction, orbital filling, equation balancing, session feedback and browser-local progress. All generated IDs and accepted answers validated; full curriculum coverage, browser tests and cross-device progress sync remain pending.
+- Phase 15/17: original partial prototype. Remaining phases pending.
 
 ## Scientific and technical limitations
 Models are educational illustrations, not photographs or exact crystal habit, emission spectra, or molecular scale. Gas containers are stylised; no unknown synthetic-element specimens are fabricated. Existing dataset is based on RDKit with selected rounded introductory property data; full source/licence audit pending. Current main application uses CSS and canvas; model-viewer adds real WebGL GLB inspection without changing existing functionality. Full React/Three.js migration is still outstanding. Blender has not been executed in the assistant environment; verify assets and browser display on desktop. The script intentionally does not provide real hazardous experiment procedures.
@@ -38,6 +39,7 @@ Models are educational illustrations, not photographs or exact crystal habit, em
 ## Files
 - index.html: standalone prototype and optional specimen integration entry point.
 - exhibition.js / exhibition.css: interactive museum-style exhibition mode.
+- learning-data.js / learning-centre.js / learning-centre.css: question bank, adaptive learning and local progress.
 - history-data.js / history-gallery.js / history-gallery.css: historical milestones and inquiry.
 - advanced-comparison.js / advanced-comparison.css: visual comparison workspace.
 - applications-data.js / applications-gallery.js / applications-gallery.css: real-world material gallery.
