@@ -29,6 +29,7 @@ Pull main, run **Generate-Crystal-Assets.bat**, then commit and push the generat
 - Phase 9: eight rotatable crystal fragments, three sizes, ball-and-stick and space-filling views, complete interior coordination highlighting, cubic unit cell outlines, keyboard rotation, property comparisons and feedback questions. Medium-fragment nearest-neighbour counts validated for all eight structures. Silica is an idealised tetrahedral connectivity network, not an experimentally accurate quartz crystal. Optional Blender exports use the same geometry; all eight crystal models are now listed in the uploaded manifest. Live browser testing remains pending.
 - Phase 10: six original interactive schematic object cutaways, 36 clickable material hotspots, searchable application index, six feedback questions, exploration progress, and links to individual element exhibitions. Element references and hotspot data validated. Fully rotatable object cutaways and live browser tests remain pending.
 - Phase 11: expanded shared comparison workspace, six presets, ten numerical properties, neutral shell and relative-radius diagrams, optional Blender specimens, bar/scatter charts, sorting, data coverage and min/max/range analysis, dynamic interpretation questions, CSV export and print layout. Browser, print and export verification remain pending.
+- Phase 12: interactive chronological timeline with 15 milestones, 40 curated discovery/isolation/naming entries displayed on a modern periodic table, source links to RSC and IUPAC, triads and octaves examples, atomic-number ordering explanation, Mendeleev prediction comparison and six reasoning questions. Dates are selected milestones, not an exhaustive discovery chronology; original historical table reproductions and browser testing remain pending.
 - Phase 13/15/17: original partial prototype. Remaining phases pending.
 
 ## Scientific and technical limitations
@@ -37,6 +38,7 @@ Models are educational illustrations, not photographs or exact crystal habit, em
 ## Files
 - index.html: standalone prototype and optional specimen integration entry point.
 - exhibition.js / exhibition.css: interactive museum-style exhibition mode.
+- history-data.js / history-gallery.js / history-gallery.css: historical milestones and inquiry.
 - advanced-comparison.js / advanced-comparison.css: visual comparison workspace.
 - applications-data.js / applications-gallery.js / applications-gallery.css: real-world material gallery.
 - crystal-data.js / crystal-lab.js / crystal-lab.css: crystal explorer.
