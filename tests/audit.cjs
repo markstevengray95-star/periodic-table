@@ -141,7 +141,7 @@ check('Alternate specimen forms preserve default geometry and produce valid GLBs
  const F=scope.ElementSpecimenForms,C=scope.ElementSpecimenCatalogue,M=scope.ElementSpecimenMesh;
  let extra=0;for(const e of data){const forms=F.variants(e);assert.equal(forms[0].id,'default');assert.equal(JSON.stringify(F.build(forms[0])),JSON.stringify(M.build(C.record(e))));assert.equal(new Set(forms.map(r=>r.id)).size,forms.length);
  for(const r of forms.slice(1)){extra++;const faces=F.build(r);assert.ok(faces.length>120&&faces.length<5000,r.id);assert.ok(faces.every(f=>f.p.every(p=>p.every(Number.isFinite))&&f.alpha>0&&f.alpha<=1));const b=Buffer.from(M.glb(faces,r));assert.equal(b.toString('ascii',0,4),'glTF');assert.equal(b.readUInt32LE(8),b.length);const n=b.readUInt32LE(12),j=JSON.parse(b.toString('utf8',20,20+n));assert.equal(j.extras.atomicNumber,e.z);assert.ok(j.meshes[0].primitives.length>0)}
- }assert.equal(extra,15);assert.equal(F.variants(data[5]).length,4);assert.equal(F.variants(data[117]).length,1);
+ }assert.equal(extra,17);assert.equal(F.variants(data[5]).length,4);assert.equal(F.variants(data[117]).length,1);
 });
 check('Unit cell models use conventional corner, centre and diamond interior sites',()=>{
  const F=scope.ElementSpecimenForms,M=scope.ElementSpecimenMesh;
@@ -152,6 +152,16 @@ check('Unit cell models use conventional corner, centre and diamond interior sit
   assert.equal(atomFaces.length,count*96);
   assert.match(r.certainty,/structural diagram/);
   assert.ok(M.glb(faces,r).byteLength>10000);
+ }
+});
+check('Irregular sulfur and silicon clusters are bounded deterministic distinct meshes',()=>{
+ const F=scope.ElementSpecimenForms,C=scope.ElementSpecimenCatalogue,M=scope.ElementSpecimenMesh;
+ for(const [z,id] of [[16,'sulfur-cluster'],[14,'silicon-fragments']]){
+ const r=F.variants(data[z-1]).find(v=>v.id===id);assert.ok(r);
+ const faces=F.build(r);assert.ok(faces.length>200&&faces.length<500);
+ assert.equal(JSON.stringify(faces),JSON.stringify(F.build(r)));assert.notEqual(JSON.stringify(faces),JSON.stringify(M.build(C.record(data[z-1]))));
+ assert.ok(new Set(faces.slice(120).map(f=>f.c.join(','))).size>15);
+ assert.ok(faces.every(f=>f.p.every(p=>p.every(x=>Number.isFinite(x)&&Math.abs(x)<1.3))));
  }
 });
 console.log(tests.length+' regression groups passed. Browser and full scientific review are separate requirements.');

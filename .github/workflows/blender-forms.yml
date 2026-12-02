@@ -1,0 +1,35 @@
+name: Blender alternate specimen forms
+on:
+  pull_request:
+    paths:
+      - 'specimen-forms.js'
+      - 'blender_form_studio.py'
+      - 'scripts/export-specimen-forms.cjs'
+      - 'scripts/check-form-renders.py'
+      - '.github/workflows/blender-forms.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/export-specimen-forms.cjs
+      - name: Install Blender and importer dependency
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender python3-numpy
+          blender -b --python-exit-code 1 --python-expr "import numpy; print('BLENDER_NUMPY_OK', numpy.__version__)"
+      - name: Render seventeen additional physical and structural forms
+        run: blender -b -t 2 --python-exit-code 1 --python blender_form_studio.py -- --resolution 480 --samples 64 --no-denoise
+      - run: python3 scripts/check-form-renders.py assets/form-studio generated-forms/catalogue.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ELEMENT-17-refined-form-renders
+          path: assets/form-studio/
+          retention-days: 30

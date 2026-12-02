@@ -9,6 +9,8 @@ const assert=require('node:assert/strict');
  // Core interaction checks must not depend on the availability of an external CDN.
  await page.route('https://cdn.jsdelivr.net/**',route=>route.abort());
  await page.route('**/assets/studio/manifest.json',route=>route.fulfill({json:{renderer:'Blender Cycles',complete:false,images:[]}}));
+ await page.route('**/assets/form-studio/manifest.json',route=>route.fulfill({json:{renderer:'Blender Cycles',images:[{z:6,symbol:'C',id:'diamond',file:'006-C-diamond.png'}]}}));
+ await page.route('**/assets/form-studio/006-C-diamond.png',route=>route.fulfill({contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aB7sAAAAASUVORK5CYII=','base64')}));
  page.setDefaultTimeout(12000);
  await page.goto('http://127.0.0.1:8000/',{waitUntil:'domcontentloaded'});
  await page.locator('#element-page-marker').waitFor({state:'visible'});
@@ -50,6 +52,8 @@ const assert=require('node:assert/strict');
  assert.equal(await page.locator('#st-theatre-form option').count(),4);const graphite=await page.locator('#st-theatre-canvas').screenshot();
  await page.locator('#st-theatre-form').selectOption({label:'Diamond'});assert.match(await page.locator('#st-theatre-description').innerText(),/four covalent bonds/);assert.ok(!graphite.equals(await page.locator('#st-theatre-canvas').screenshot()));
  const [diamondDownload]=await Promise.all([page.waitForEvent('download'),page.locator('#st-theatre-export').click()]);assert.equal(diamondDownload.suggestedFilename(),'006-C-diamond-illustrative.glb');
+ await page.locator('#st-theatre-render-toggle').click();await page.locator('#st-theatre-render').waitFor({state:'visible'});assert.ok(await page.locator('#st-theatre-canvas').isHidden());
+ await page.locator('#st-theatre-render-toggle').click();assert.ok(await page.locator('#st-theatre-canvas').isVisible());
  await page.locator('#st-theatre-form').selectOption({label:'Graphene'});assert.match(await page.locator('#st-theatre-caption').innerText(),/structural diagram/);
  await page.locator('#st-theatre-close').click();await page.locator('#st-theatre').waitFor({state:'hidden'});
  await page.locator('#st-element').selectOption('8');await page.locator('#st-open-theatre').click();await page.locator('#st-theatre-form').selectOption({label:'Ozone (O₃)'});assert.match(await page.locator('#st-theatre-description').innerText(),/bent molecule/);await page.locator('#st-theatre-close').click();await page.locator('#st-theatre').waitFor({state:'hidden'});console.log('PASS carbon allotropes, alternate GLB export and molecular oxygen forms');
