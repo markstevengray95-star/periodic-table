@@ -142,3 +142,6 @@ After a successful full Blender render from a push to `main`, the `Stage verifie
 
 ### Colour-accurate material export
 The catalogue's appearance colours are sRGB values. Convert them to linear light for glTF `baseColorFactor`, while leaving the local canvas previews in sRGB. This corrects washed-out materials identified by inspecting the six actual Blender pilot images. The next pilot should be visually reviewed before publishing the full render pack.
+
+### Museum case display and material comparison
+Choose Museum display cases in Table style for a glass-cabinet visual theme. All local previews are available immediately; nearby Blender PNGs are loaded using an intersection observer and a four-image queue. Selected elements receive their preview on demand. Load all high-quality previews explicitly preloads the full library for classroom demonstrations. Missing images keep local previews. Compare materials in the specimen tools opens two independently chosen elements under shared camera, lighting and zoom, with swap and reset controls. Shapes and sizes are illustrative, not a quantitative comparison.
