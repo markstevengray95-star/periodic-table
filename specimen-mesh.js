@@ -60,6 +60,8 @@
  }break}
  default:for(let i=0;i<4;i++){let a=i*2.4;rock(.40*Math.cos(a),-.44,.40*Math.sin(a),.31+random()*.12,.75+random()*.75,base,.7,6+i%3)}rock(0,-.32,0,.43,.9+random()*.7,base,.73,7);
  }
+ // The pedestal is the first 120 faces. Do not give elemental non-metals an artificial metal finish.
+ if((!r.id||r.id==='default')&&Number.isFinite(r.metallic))for(const f of faces.slice(120)){f.metal=r.metallic;f.rough=r.roughness}
  return faces;
  }
  const lighting={neutral:{ambient:.32,key:.57,fill:.12,shine:1},soft:{ambient:.48,key:.39,fill:.17,shine:.65},contrast:{ambient:.17,key:.74,fill:.09,shine:1.35}};
