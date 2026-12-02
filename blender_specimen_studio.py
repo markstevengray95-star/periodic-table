@@ -61,7 +61,7 @@ def render(entry):
         if not mat.use_nodes:
             continue
         name=mat.name.split(".")[0]
-        if name not in ("glass","mercury","bromine","oxide-illustration"):
+        if name not in ("glass","mercury","bromine","oxide-illustration") and not name.startswith("rare-metal-"):
             continue
         nodes=mat.node_tree.nodes
         bsdf=next((n for n in nodes if n.type=="BSDF_PRINCIPLED"),None)
@@ -73,7 +73,31 @@ def render(entry):
                 for link in list(socket.links):
                     mat.node_tree.links.remove(link)
                 socket.default_value=value
-        if name=="glass":
+        if name.startswith("rare-metal-"):
+            finish=name.removeprefix("rare-metal-")
+            strength,scale,distance={
+                "fresh-cut":(.14,115,.009),
+                "fractured":(.27,62,.015),
+                "granular":(.21,90,.012),
+                "machined":(.09,155,.006),
+                "rolled":(.08,175,.005)
+            }[finish]
+            tex=nodes.new("ShaderNodeTexNoise")
+            tex.inputs["Scale"].default_value=scale
+            tex.inputs["Detail"].default_value=3
+            coord=nodes.new("ShaderNodeTexCoord")
+            mapping=nodes.new("ShaderNodeMapping")
+            if finish in ("machined","rolled"):
+                mapping.inputs["Scale"].default_value=(.12,2.5,2.5)
+            mat.node_tree.links.new(coord.outputs["Object"],mapping.inputs["Vector"])
+            mat.node_tree.links.new(mapping.outputs["Vector"],tex.inputs["Vector"])
+            bump=nodes.new("ShaderNodeBump")
+            bump.inputs["Strength"].default_value=strength
+            bump.inputs["Distance"].default_value=distance
+            mat.node_tree.links.new(tex.outputs["Fac"],bump.inputs["Height"])
+            mat.node_tree.links.new(bump.outputs["Normal"],bsdf.inputs["Normal"])
+            set_input("Metallic",.95)
+        elif name=="glass":
             set_input("Alpha",1.0)
             set_input("Base Color",(.96,.98,1.0,1.0))
             set_input("Metallic",0.0)

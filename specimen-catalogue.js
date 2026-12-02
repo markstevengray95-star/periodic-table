@@ -115,12 +115,15 @@
  Ts:'Group 17 superheavy element; bulk appearance is unknown.',
  Og:'Group 18 superheavy element; bulk state and appearance are not established. Do not assume it is a gas.'
  };
+ // Surface finish presets describe illustrative fabrication, not measured elemental roughness.
+ const rareFinish={cut:'fresh-cut',shards:'fractured',crystal:'fractured',pellets:'granular',rod:'machined',foil:'rolled',bar:'machined'};
+ const surfaceFor=(e,kind)=>((e.z>=57&&e.z<=71)||(e.z>=89&&e.z<=100))?rareFinish[kind]:undefined;
  const revised=new Set([...radioactiveMetals,...Object.keys(nonmetalFinish),...Object.keys(predicted)]);
  function record(e){
  const source='https://periodic-table.rsc.org/element/'+e.z;
  if(predicted[e.s]){
  const [kind,colour,description,evidenceSource]=predicted[e.s];
- return {z:e.z,symbol:e.s,name:e.n,kind,colour,certainty:'Predicted material',evidence:'predicted',description:description+' Hypothetical enlarged metal proxy, not an observed specimen.',source,evidenceSource,materialRevision:1};
+ return {z:e.z,symbol:e.s,name:e.n,kind,colour,certainty:'Predicted material',evidence:'predicted',description:description+' Hypothetical enlarged metal proxy, not an observed specimen.',source,evidenceSource,materialRevision:3,surfaceFinish:surfaceFor(e,kind)};
  }
  if(noBulk.has(e.s)){
  const category=e.z>=104?'Superheavy element; macroscopic material properties remain uncertain.':e.z>=99?'Rare radioactive actinide; ordinary bulk appearance is not represented.':'Extremely rare radioactive element; bulk appearance is not represented.';
@@ -128,9 +131,9 @@
  }
  const form=forms[e.s],v=special[e.s]||(form?[form[0],form[1],'Representative silvery metallic '+({pellets:'pellets',shards:'fragments',foil:'foil strips',rod:'rods',cut:'cut pieces',crystal:'faceted fragments'}[form[0]])+' · fabricated exhibit shape, not a unique identifying property']:null);
  if(!v)throw Error('Missing explicit specimen material for '+e.s);
- const radioactive=radioactiveMetals.has(e.s),finish=nonmetalFinish[e.s];
+ const radioactive=radioactiveMetals.has(e.s),finish=nonmetalFinish[e.s],surfaceFinish=surfaceFor(e,v[0]);
  const description=v[2]+(radioactive?' · enlarged illustrative material proxy, not an actual specimen or scale model.':e.f==='Lanthanide'?' · pure elemental metal, not a coloured salt or oxide.':'');
- return {z:e.z,symbol:e.s,name:e.n,kind:v[0],colour:v[1],certainty:radioactive?(approximateMetals.has(e.s)?'Approximate radioactive-metal illustration':'Radioactive-metal illustration'):v[0]==='gas'?'Gas illustration':'Representative material',evidence:radioactive?(approximateMetals.has(e.s)?'approximate':'documented'):'representative',description,source,materialRevision:['gas','liquid','hopper'].includes(v[0])?2:revised.has(e.s)?1:0,...(finish?{metallic:finish[0],roughness:finish[1]}:{})};
+ return {z:e.z,symbol:e.s,name:e.n,kind:v[0],colour:v[1],certainty:radioactive?(approximateMetals.has(e.s)?'Approximate radioactive-metal illustration':'Radioactive-metal illustration'):v[0]==='gas'?'Gas illustration':'Representative material',evidence:radioactive?(approximateMetals.has(e.s)?'approximate':'documented'):'representative',description,source,materialRevision:surfaceFinish?3:['gas','liquid','hopper'].includes(v[0])?2:revised.has(e.s)?1:0,...(surfaceFinish?{surfaceFinish}:{}),...(finish?{metallic:finish[0],roughness:finish[1]}:{})};
  }
  root.ElementSpecimenCatalogue={record};
 })(globalThis);
