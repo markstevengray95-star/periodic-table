@@ -148,3 +148,6 @@ Choose Museum display cases in Table style for a glass-cabinet visual theme. All
 
 ### Physical forms and allotropes
 The large specimen studio offers 11 additional selectable models across eight elements: diamond, graphene, white and black phosphorus, dioxygen and ozone molecular diagrams, copper bar, gold nuggets, aluminium foil, iron rods and silver granules. The original 118 default meshes and Blender thumbnails are unchanged. Manufactured shapes are explicitly distinguished from allotropes; molecular models are diagrammatic and are not a visible bulk sample. Alternate forms can be exported as named GLBs. Appearance context: RSC periodic table carbon and phosphorus pages.
+
+### Crystal structure comparisons
+The studio adds four conventional cubic unit cell diagrams for carbon (diamond), silicon, alpha iron (BCC) and copper (FCC). The fractional sites represent conventional unit cells; corner/face sharing is explained, metallic cell edges are not covalent bonds, and diamond bonds beyond the cell boundary are omitted. The comparison studio supports independent physical forms, including two forms of the same element, and preserves form selection when swapping. Six preset pairs support quick classroom comparisons. Default Blender renders and geometry remain unchanged.
