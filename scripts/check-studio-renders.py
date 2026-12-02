@@ -4,10 +4,10 @@ p=pathlib.Path(sys.argv[1])
 m=json.loads((p/"manifest.json").read_text(encoding="utf-8"))
 rows=m["images"]
 assert m["renderer"]=="Blender Cycles"
-assert len(rows)==(118 if os.getenv("FULL_LIBRARY")=="true" else 6)
+assert len(rows)==(118 if os.getenv("FULL_LIBRARY")=="true" else 10)
 assert m["complete"]==(len(rows)==118)
 assert len({r["z"] for r in rows})==len(rows)
-assert {r["z"] for r in rows}==(set(range(1,119)) if m["complete"] else {6,16,29,60,79,80})
+assert {r["z"] for r in rows}==(set(range(1,119)) if m["complete"] else {6,16,29,60,61,79,80,89,95,97})
 for r in rows:
     assert r["file"]==f'{r["z"]:03d}-{r["symbol"]}.png'
     b=(p/r["file"]).read_bytes()
