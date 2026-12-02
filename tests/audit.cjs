@@ -121,4 +121,13 @@ check('Curated transition and lanthanide specimen variety',()=>{
  const selected=records.filter(r=>named.includes(r.symbol));assert.equal(selected.length,24);assert.ok(new Set(selected.map(r=>r.kind)).size>=6);for(const r of selected){assert.match(r.description,/fabricated exhibit shape/);assert.ok(M.build(r).length>100)}
  assert.equal(records.find(r=>r.symbol==='Pm').kind,'symbolic');
 });
+check('Specimen lighting presets and optional Blender image manifest',()=>{
+ const M=scope.ElementSpecimenMesh,C=scope.ElementSpecimenCatalogue,faces=M.build(C.record(data[78]));
+ const neutral=M.project(faces,.62,.32,'neutral'),soft=M.project(faces,.62,.32,'soft'),contrast=M.project(faces,.62,.32,'contrast');
+ assert.equal(neutral.length,soft.length);assert.equal(neutral.length,contrast.length);
+ assert.ok(neutral.some((v,i)=>v.c.join(',')!==soft[i].c.join(',')));
+ assert.ok(neutral.some((v,i)=>v.c.join(',')!==contrast[i].c.join(',')));
+ const manifest=JSON.parse(read('assets/studio/manifest.json'));assert.equal(manifest.renderer,'Blender Cycles');assert.ok(Array.isArray(manifest.images));assert.equal(manifest.complete,manifest.images.length===118);
+ for(const r of manifest.images){assert.equal(r.symbol,data[r.z-1].s);assert.equal(r.file,String(r.z).padStart(3,'0')+'-'+r.symbol+'.png');}
+});
 console.log(tests.length+' regression groups passed. Browser and full scientific review are separate requirements.');
