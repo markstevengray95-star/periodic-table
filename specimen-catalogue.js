@@ -38,7 +38,7 @@
  Ge:['crystal','#78828d','Grey crystalline germanium'],
  As:['layer','#7d8589','Grey arsenic allotrope · illustrative layers'],
  Se:['crystal','#555961','Grey selenium allotrope'],
- Br:['liquid','#8f3820','Red-brown bromine liquid · sealed display'],
+ Br:['liquid','#8f3820','Deep red-brown bromine liquid in a sealed glass illustration'],
  Rb:['cut','#d1d1c7','Soft silvery rubidium · fresh cut'],
  Sr:['rock','#b9b9ab','Silvery strontium metal'],
  Mo:['bar','#8595a1','Grey metallic molybdenum'],
@@ -60,7 +60,7 @@
  Hg:['liquid','#bfcbd2','Silvery liquid mercury · sealed display'],
  Tl:['bar','#a1a8af','Bluish-grey thallium metal'],
  Pb:['cut','#8997a6','Bluish-grey lead metal'],
- Bi:['hopper','#c4b8ae','Bismuth metal · stepped crystal; coloured oxide surface is illustrative'],
+ Bi:['hopper','#c4b8ae','Recessed, stepped bismuth hopper crystal; coloured surface illustrates interference from a thin oxide film, not the intrinsic metal colour'],
  Tc:['pellets','#a8b0b7','Silvery-grey technetium metal; radioactive'],
  Pm:['pellets','#b8bdc4','Radioactive lanthanide metal; approximate silvery metallic appearance, not a documented sample shape'],
  Po:['shards','#a7aeb4','Silvery-grey radioactive polonium; illustrative metallic surface'],
@@ -130,7 +130,7 @@
  if(!v)throw Error('Missing explicit specimen material for '+e.s);
  const radioactive=radioactiveMetals.has(e.s),finish=nonmetalFinish[e.s];
  const description=v[2]+(radioactive?' · enlarged illustrative material proxy, not an actual specimen or scale model.':e.f==='Lanthanide'?' · pure elemental metal, not a coloured salt or oxide.':'');
- return {z:e.z,symbol:e.s,name:e.n,kind:v[0],colour:v[1],certainty:radioactive?(approximateMetals.has(e.s)?'Approximate radioactive-metal illustration':'Radioactive-metal illustration'):v[0]==='gas'?'Gas illustration':'Representative material',evidence:radioactive?(approximateMetals.has(e.s)?'approximate':'documented'):'representative',description,source,materialRevision:revised.has(e.s)?1:0,...(finish?{metallic:finish[0],roughness:finish[1]}:{})};
+ return {z:e.z,symbol:e.s,name:e.n,kind:v[0],colour:v[1],certainty:radioactive?(approximateMetals.has(e.s)?'Approximate radioactive-metal illustration':'Radioactive-metal illustration'):v[0]==='gas'?'Gas illustration':'Representative material',evidence:radioactive?(approximateMetals.has(e.s)?'approximate':'documented'):'representative',description,source,materialRevision:['gas','liquid','hopper'].includes(v[0])?2:revised.has(e.s)?1:0,...(finish?{metallic:finish[0],roughness:finish[1]}:{})};
  }
  root.ElementSpecimenCatalogue={record};
 })(globalThis);
