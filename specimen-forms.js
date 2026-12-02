@@ -4,20 +4,21 @@
  Distinguish allotropes, molecular diagrams and manufactured shapes. */
 (function(root){
  const extras={
- C:[['diamond','Diamond','diamond','#cbdfe8','Allotrope: each carbon forms four covalent bonds in a three-dimensional network. Very hard; pure diamond is an electrical insulator. Cut gem shape is illustrative.'],['graphene','Graphene','graphene','#41474e','Allotrope: one sheet of carbon atoms in a hexagonal network, with three bonds per atom and delocalised electrons. Atom-and-bond diagram, not a bulk specimen.']],
+ C:[['diamond-lattice','Diamond crystal lattice','diamond-lattice','#75818e','Structural diagram: the conventional cubic diamond cell has a face-centred cubic framework and four additional internal atoms. Each atom has four nearest neighbours in the extended lattice. Boundary bonds outside this cell are omitted.'],['diamond','Diamond','diamond','#cbdfe8','Allotrope: each carbon forms four covalent bonds in a three-dimensional network. Very hard; pure diamond is an electrical insulator. Cut gem shape is illustrative.'],['graphene','Graphene','graphene','#41474e','Allotrope: one sheet of carbon atoms in a hexagonal network, with three bonds per atom and delocalised electrons. Atom-and-bond diagram, not a bulk specimen.']],
  P:[['white-phosphorus','White phosphorus (P₄)','tetrahedron','#ede3b8','Allotrope: discrete tetrahedral P₄ molecules. Highly hazardous; molecular diagram only.'],['black-phosphorus','Black phosphorus','layer','#30353b','Allotrope: layered black phosphorus has puckered sheets of covalently bonded atoms. The bulk layers are schematic.']],
- Cu:[['copper-bar','Copper bar','bar','#c57942','Fabricated shape: the same elemental copper as the wire coil, not a different allotrope.']],
+ Cu:[['fcc-lattice','Face-centred cubic lattice','fcc-lattice','#c57942','Structural diagram: copper at ordinary conditions has an FCC lattice. Eight corner sites and six face-centre sites contribute four atoms per conventional cubic unit cell.'],['copper-bar','Copper bar','bar','#c57942','Fabricated shape: the same elemental copper as the wire coil, not a different allotrope.']],
  Au:[['gold-nuggets','Gold nuggets','rock','#d7ae43','Representative irregular gold pieces; the same elemental gold as a fabricated bar.']],
  Al:[['aluminium-foil','Aluminium foil','foil','#bdc7d0','Fabricated shape: thin sheets of elemental aluminium.']],
- Fe:[['iron-rod','Iron rods','rod','#7d8994','Fabricated shape: elemental iron rods, not steel or a new allotrope.']],
+ Fe:[['bcc-lattice','Body-centred cubic lattice','bcc-lattice','#7d8994','Structural diagram: alpha iron at room temperature has a BCC lattice. Eight corner sites and one body-centre site contribute two atoms per cubic unit cell.'],['iron-rod','Iron rods','rod','#7d8994','Fabricated shape: elemental iron rods, not steel or a new allotrope.']],
+ Si:[['diamond-lattice','Silicon crystal lattice','diamond-lattice','#667382','Structural diagram: crystalline silicon has the diamond cubic structure, with four nearest neighbours per atom in the extended covalent network. Boundary bonds outside the cell are omitted.']],
  Ag:[['silver-granules','Silver granules','pellets','#d9e2e5','Fabricated shape: small pieces of elemental silver.']],
  O:[['dioxygen','Dioxygen (O₂)','dioxygen','#dae8ed','Molecular allotrope: two oxygen atoms bonded together. Colourless gas; the model uses artificial atom colours.'],['ozone','Ozone (O₃)','ozone','#7d9bd0','Molecular allotrope: three oxygen atoms in a bent molecule. Pale blue gas at sufficient concentration; toxic. Molecular diagram, not a visible gas sample.']]
  };
  const labels={C:'Graphite',P:'Red phosphorus',O:'Oxygen gas',Cu:'Copper wire',Au:'Gold bars',Al:'Aluminium bars',Fe:'Iron fragments',Ag:'Silver bars'};
- function variants(e){const base=root.ElementSpecimenCatalogue.record(e);return [{...base,id:'default',label:labels[e.s]||'Standard specimen'},...(extras[e.s]||[]).map(([id,label,kind,colour,description])=>({...base,id,label,kind,colour,description,certainty:['graphene','tetrahedron','dioxygen','ozone'].includes(kind)?'Molecular / structural diagram':'Representative material'}))]}
+ function variants(e){const base=root.ElementSpecimenCatalogue.record(e);return [{...base,id:'default',label:labels[e.s]||'Standard specimen'},...(extras[e.s]||[]).map(([id,label,kind,colour,description])=>({...base,id,label,kind,colour,description,certainty:['graphene','tetrahedron','dioxygen','ozone','diamond-lattice','fcc-lattice','bcc-lattice'].includes(kind)?'Molecular / structural diagram':'Representative material'}))]}
  function build(r){
  const M=root.ElementSpecimenMesh;
- if(!['diamond','graphene','tetrahedron','dioxygen','ozone'].includes(r.kind))return M.build(r);
+ if(!['diamond','graphene','tetrahedron','dioxygen','ozone','diamond-lattice','fcc-lattice','bcc-lattice'].includes(r.kind))return M.build(r);
  // Reuse only the pedestal from a standard specimen, not its material.
  const faces=M.build({...r,kind:'rock'}).slice(0,120);
  const add=(p,c,metal=0,rough=.32,alpha=1)=>faces.push({p,c,metal,rough,alpha});
@@ -30,6 +31,17 @@
  const rings=[ring(.38,.36),ring(.10,.68,Math.PI/16),ring(-.01,.70,Math.PI/16),ring(-.62,.025)];
  for(let k=0;k<3;k++)for(let j=0;j<16;j++){const n=(j+1)%16;add([rings[k][j],rings[k+1][j],rings[k+1][n]],rgb,0,.12,.78);add([rings[k][j],rings[k+1][n],rings[k][n]],rgb,0,.18,.78)}
  for(let j=1;j<15;j++)add([rings[0][0],rings[0][j+1],rings[0][j]],rgb,0,.1,.82);
+ }else if(['diamond-lattice','fcc-lattice','bcc-lattice'].includes(r.kind)){
+ // Conventional cubic cell, expressed as fractional coordinates.
+ const corners=[];for(const x of [0,1])for(const y of [0,1])for(const z of [0,1])corners.push([x,y,z]);
+ const centres=[];for(let axis=0;axis<3;axis++)for(const end of [0,1]){const p=[.5,.5,.5];p[axis]=end;centres.push(p)}
+ const interior=[[.25,.25,.25],[.25,.75,.75],[.75,.25,.75],[.75,.75,.25]];
+ const points=r.kind==='bcc-lattice'?[...corners,[.5,.5,.5]]:[...corners,...centres,...(r.kind==='diamond-lattice'?interior:[])];
+ const world=p=>p.map((v,i)=>(v-.5)*1.06+(i===1?-.08:0));
+ // Only the unit-cell boundary is drawn in metallic structures; lines are not covalent bonds.
+ for(let i=0;i<corners.length;i++)for(let j=i+1;j<corners.length;j++)if(corners[i].filter((v,k)=>v!==corners[j][k]).length===1)bond(world(corners[i]),world(corners[j]),.009);
+ if(r.kind==='diamond-lattice')for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++){const d2=points[i].reduce((sum,v,k)=>sum+(v-points[j][k])**2,0);if(Math.abs(d2-3/16)<1e-9)bond(world(points[i]),world(points[j]),.022)}
+ for(const p of points)atom(world(p),r.kind==='diamond-lattice'?.087:.13,rgb);
  }else if(r.kind==='graphene'){
  const points=new Map(),edges=new Set(),side=.23;
  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const cx=1.5*side*i,cz=Math.sqrt(3)*side*(j+i/2);const keys=[];for(let k=0;k<6;k++){const a=k*Math.PI/3,p=[cx+side*Math.cos(a),-.20,cz+side*Math.sin(a)],key=p.map(x=>Math.round(x*10000)).join(',');points.set(key,p);keys.push(key)}for(let k=0;k<6;k++)edges.add([keys[k],keys[(k+1)%6]].sort().join('|'))}
