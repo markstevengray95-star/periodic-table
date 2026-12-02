@@ -8,6 +8,7 @@ const assert=require('node:assert/strict');
  const errors=[],initialModels=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/\.glb(?:\?|$)/.test(r.url()))initialModels.push(r.url())});
  // Core interaction checks must not depend on the availability of an external CDN.
  await page.route('https://cdn.jsdelivr.net/**',route=>route.abort());
+ await page.route('**/assets/studio/manifest.json',route=>route.fulfill({json:{renderer:'Blender Cycles',complete:false,images:[]}}));
  page.setDefaultTimeout(12000);
  await page.goto('http://127.0.0.1:8000/',{waitUntil:'domcontentloaded'});
  await page.locator('#element-page-marker').waitFor({state:'visible'});
@@ -178,6 +179,21 @@ const assert=require('node:assert/strict');
  console.log('PASS privacy guide and mobile help layout');
 await open('explore','explore');assert.equal(await page.locator('#table .tile').count(),118);
  await page.locator('#e1').focus();await page.keyboard.press('ArrowRight');assert.equal(await page.locator(':focus').getAttribute('id'),'e2');
+ // Optional studio assets: exercise valid, missing, duplicate and mismatched entries independently of published files.
+ const png=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=320;c.height=320;const ctx=c.getContext('2d');ctx.fillStyle='#e8ba45';ctx.fillRect(70,70,180,180);return c.toDataURL('image/png').split(',')[1]});
+ await page.unroute('**/assets/studio/manifest.json');
+ await page.route('**/assets/studio/manifest.json',route=>route.fulfill({json:{renderer:'Blender Cycles',complete:false,images:[{z:79,symbol:'Au',file:'079-Au.png'},{z:79,symbol:'Au',file:'079-Au.png'},{z:16,symbol:'S',file:'016-S.png'},{z:29,symbol:'Cu',file:'wrong.png'},{z:119,symbol:'X',file:'119-X.png'}]}}));
+ const requested=[];
+ await page.route('**/assets/studio/*.png',route=>{const name=route.request().url().split('/').pop();requested.push(name);return name==='079-Au.png'?route.fulfill({contentType:'image/png',body:Buffer.from(png,'base64')}):route.fulfill({status:404,body:'not found'})});
+ await page.reload({waitUntil:'domcontentloaded'});
+ await page.waitForFunction(()=>document.querySelector('#e79 .st-art')?.dataset.render==='blender');
+ assert.equal(await page.locator('#e79 .st-art').evaluate(i=>i.naturalWidth),320);
+ assert.match(await page.locator('#st-render-status').innerText(),/1 Blender-rendered previews · 117 local previews/);
+ assert.equal(await page.locator('#e16 .st-art').evaluate(i=>i.naturalWidth),144);
+ assert.equal(await page.locator('#e29 .st-art').evaluate(i=>i.naturalWidth),144);
+ assert.equal(await page.locator('#table .st-art[data-render="blender"]').count(),1);
+ assert.deepEqual(requested.sort(),['016-S.png','079-Au.png']);
+ console.log('PASS optional Blender images replace only valid available previews; invalid and missing files retain local models');
  assert.deepEqual(errors,[],'uncaught browser errors');console.log('Desktop navigation, basic interactions and mobile table smoke checks passed.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
