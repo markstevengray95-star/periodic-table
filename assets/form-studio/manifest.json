@@ -1,6 +1,147 @@
 {
   "renderer": "Blender Cycles",
+  "version": "4.0.2",
   "resolution": 480,
-  "complete": false,
-  "images": []
+  "complete": true,
+  "requested_samples": 64,
+  "denoising_requested": false,
+  "images": [
+    {
+      "z": 6,
+      "symbol": "C",
+      "id": "diamond-lattice",
+      "file": "006-C-diamond-lattice.png",
+      "bytes": 290909,
+      "sha256": "e1455c1ff58d30541bee1c48c46cbaf2c6392ecc27cc4cb035a6c2892257e3b2"
+    },
+    {
+      "z": 6,
+      "symbol": "C",
+      "id": "diamond",
+      "file": "006-C-diamond.png",
+      "bytes": 266439,
+      "sha256": "23a07096c37e0a57b4d0d1cacd8810f6bdb9e37e4dac66bb851928fe84dfd363"
+    },
+    {
+      "z": 6,
+      "symbol": "C",
+      "id": "graphene",
+      "file": "006-C-graphene.png",
+      "bytes": 248104,
+      "sha256": "53d2908583e7858f6ad807cead15e459d5b6314a5b0dd8cd8209213cae8b2188"
+    },
+    {
+      "z": 8,
+      "symbol": "O",
+      "id": "dioxygen",
+      "file": "008-O-dioxygen.png",
+      "bytes": 210569,
+      "sha256": "939292c62c7c2941d99109aa17f67fe5271d375b47bb05dd9324c1b28fc920fe"
+    },
+    {
+      "z": 8,
+      "symbol": "O",
+      "id": "ozone",
+      "file": "008-O-ozone.png",
+      "bytes": 233735,
+      "sha256": "e88fc951678c5d208e6cf73434dc2d78407206e1da1c39f0f776d63ff6d654b9"
+    },
+    {
+      "z": 13,
+      "symbol": "Al",
+      "id": "aluminium-foil",
+      "file": "013-Al-aluminium-foil.png",
+      "bytes": 206315,
+      "sha256": "e583b3e69dc9aecddcd0de5ad05816fc3d6d5495a26f5c66a7ccf155ab9a7dde"
+    },
+    {
+      "z": 14,
+      "symbol": "Si",
+      "id": "silicon-fragments",
+      "file": "014-Si-silicon-fragments.png",
+      "bytes": 225231,
+      "sha256": "39295d1b866545e0d88a714825414f6445f69a2938de456342ca4a6f03005569"
+    },
+    {
+      "z": 14,
+      "symbol": "Si",
+      "id": "diamond-lattice",
+      "file": "014-Si-diamond-lattice.png",
+      "bytes": 292117,
+      "sha256": "4686fa258a3c3ac3e2f35010aac38d3039ea0636eb76e7c3afafe57611e8dd2e"
+    },
+    {
+      "z": 15,
+      "symbol": "P",
+      "id": "white-phosphorus",
+      "file": "015-P-white-phosphorus.png",
+      "bytes": 251701,
+      "sha256": "993d0753a36a3d1f8d7c561ac9213537c24e6133580f17f32d9acce79627db58"
+    },
+    {
+      "z": 15,
+      "symbol": "P",
+      "id": "black-phosphorus",
+      "file": "015-P-black-phosphorus.png",
+      "bytes": 226782,
+      "sha256": "42c4dd017cf1a8326e4c2f35a726fdfa00d4dc59e42d8e180e625b99da2671c3"
+    },
+    {
+      "z": 16,
+      "symbol": "S",
+      "id": "sulfur-cluster",
+      "file": "016-S-sulfur-cluster.png",
+      "bytes": 217527,
+      "sha256": "67373f16baa41be76b94fd76121d50fdace46d786a46a3d2ee856e4c166d69a6"
+    },
+    {
+      "z": 26,
+      "symbol": "Fe",
+      "id": "bcc-lattice",
+      "file": "026-Fe-bcc-lattice.png",
+      "bytes": 287394,
+      "sha256": "5f42df26df2c950a8fd54f8703b4c495db25f0a38dfa755b538e97e2962e1bd1"
+    },
+    {
+      "z": 26,
+      "symbol": "Fe",
+      "id": "iron-rod",
+      "file": "026-Fe-iron-rod.png",
+      "bytes": 204094,
+      "sha256": "7f69a8c2af0ab59a1d619352a5ced097ce0393347bfb419ab799d90573acb9b1"
+    },
+    {
+      "z": 29,
+      "symbol": "Cu",
+      "id": "fcc-lattice",
+      "file": "029-Cu-fcc-lattice.png",
+      "bytes": 309962,
+      "sha256": "7e5324169da8901ac856c3bd07c585adfdb3135e09e8bdba29205a87fb02f03d"
+    },
+    {
+      "z": 29,
+      "symbol": "Cu",
+      "id": "copper-bar",
+      "file": "029-Cu-copper-bar.png",
+      "bytes": 236966,
+      "sha256": "e35471ec2341147f513cdc0f343aacb03fd2afecdf8e237ca66e4bdfa2e27cc7"
+    },
+    {
+      "z": 47,
+      "symbol": "Ag",
+      "id": "silver-granules",
+      "file": "047-Ag-silver-granules.png",
+      "bytes": 206296,
+      "sha256": "8d76d068746c41ea4ef08b25719b01144b99d8d9c67b3efdcae7521283d9cad0"
+    },
+    {
+      "z": 79,
+      "symbol": "Au",
+      "id": "gold-nuggets",
+      "file": "079-Au-gold-nuggets.png",
+      "bytes": 239682,
+      "sha256": "b115947685e8b8b4198f5a70a8693001523544597561481124dd4bae09a91b06"
+    }
+  ],
+  "source_commit": "e28834f4c7f1943a2c047e8dd6fd82a6af35f83f"
 }
