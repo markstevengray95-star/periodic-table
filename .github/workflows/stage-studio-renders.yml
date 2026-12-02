@@ -1,0 +1,54 @@
+name: Stage verified studio image library
+on:
+  workflow_run:
+    workflows: ["Blender specimen studio"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    # Only trusted main-branch renders, never pull-request output.
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Confirm source revision still matches main
+        env:
+          SOURCE: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$SOURCE" HEAD
+          git diff --exit-code "$SOURCE" HEAD -- specimen-mesh.js specimen-catalogue.js blender_specimen_studio.py scripts/export-specimens.cjs index.html
+      - uses: actions/download-artifact@v4
+        with:
+          name: ELEMENT-Blender-studio-renders
+          path: ${{ runner.temp }}/studio-pack
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Validate image pack and stage a review branch
+        env:
+          SOURCE: ${{ github.event.workflow_run.head_sha }}
+          PACK: ${{ runner.temp }}/studio-pack
+        run: |
+          set -euo pipefail
+          python3 scripts/prepare-studio-publication.py "$PACK" "$SOURCE"
+          branch="studio-renders-$(printf '%s' "$SOURCE" | cut -c1-12)"
+          git switch -c "$branch"
+          mkdir -p assets/studio
+          cp "$PACK"/*.png "$PACK"/manifest.json assets/studio/
+          git add -- assets/studio/
+          git diff --cached --quiet && { echo "Already published"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage 118 validated Blender studio previews"
+          git push origin "HEAD:refs/heads/$branch"
+          echo "Review branch: $branch" >> "$GITHUB_STEP_SUMMARY"
