@@ -61,6 +61,18 @@
  Tl:['bar','#a1a8af','Bluish-grey thallium metal'],
  Pb:['cut','#8997a6','Bluish-grey lead metal'],
  Bi:['hopper','#c4b8ae','Bismuth metal · stepped crystal; coloured oxide surface is illustrative'],
+ Tc:['pellets','#a8b0b7','Silvery-grey technetium metal; radioactive'],
+ Pm:['pellets','#b8bdc4','Radioactive lanthanide metal; approximate silvery metallic appearance, not a documented sample shape'],
+ Po:['shards','#a7aeb4','Silvery-grey radioactive polonium; illustrative metallic surface'],
+ Ra:['cut','#c4cbd1','Shiny silver-coloured radium metal; radioactive'],
+ Ac:['cut','#c2cbd2','Silvery-white actinium metal; radioactive'],
+ Pa:['shards','#b8c2c9','Silver-coloured protactinium metal; radioactive'],
+ Np:['shards','#acb5bf','Radioactive neptunium metal; representative silvery-grey finish'],
+ Pu:['shards','#adb6bd','Silvery plutonium metal; radioactive'],
+ Am:['pellets','#c6cdd1','Shiny silvery americium metal; radioactive'],
+ Cm:['shards','#b8c0c8','Silver-coloured curium metal; fresh surface, radioactive'],
+ Bk:['pellets','#bec6cb','Silvery berkelium metal; extremely rare and radioactive'],
+ Cf:['pellets','#b6bfc5','Radioactive californium metal; approximate metallic finish, not a documented sample shape'],
  U:['bar','#92999b','Silvery-grey uranium metal · symbolic museum specimen, radioactive'],
  Th:['bar','#b6babc','Silvery thorium metal · symbolic museum specimen, radioactive']
  };
@@ -73,12 +85,52 @@
  Sm:['pellets','#c0c6c9'],Eu:['cut','#b4bcc1'],Gd:['rod','#b5bec4'],Tb:['shards','#afb7bd'],
  Dy:['foil','#c7cdd1'],Ho:['shards','#b4bdc4'],Er:['pellets','#c0c7cd'],Tm:['rod','#b9c1c8'],Yb:['cut','#c8cdd0'],Lu:['rod','#b9c2cb']
  };
- const noBulk=new Set(['Tc','Pm','Po','At','Fr','Ra','Ac','Pa','Np','Pu','Am','Cm','Bk','Cf','Es','Fm','Md','No','Lr','Rf','Db','Sg','Bh','Hs','Mt','Ds','Rg','Cn','Nh','Fl','Mc','Lv','Ts','Og']);
+ const noBulk=new Set(['At','Fr','Md','No','Lr','Rf','Db','Sg','Bh','Hs','Mt','Ds','Rg','Cn','Nh','Fl','Mc','Lv','Ts','Og']);
+ // Fresh, pure elemental materials: similarity of metallic colours is scientifically appropriate.
+ const radioactiveMetals=new Set(['Tc','Pm','Po','Ra','Ac','Th','Pa','U','Np','Pu','Am','Cm','Bk','Cf']);
+ const approximateMetals=new Set(['Pm','Np','Cf']);
+ const nonmetalFinish={B:[.08,.46],C:[.20,.48],P:[.02,.73],S:[.02,.38],I:[.10,.30],Se:[.18,.39],Si:[.32,.30],Ge:[.32,.30],As:[.38,.38],Te:[.42,.36],Sb:[.48,.34]};
+ const predicted={
+ Es:['pellets','#b8c0c8','Expected silvery-white or grey metal; visible appearance is not established.','https://www.webelements.com/einsteinium/index.html'],
+ Fm:['pellets','#b7bfc7','Expected silvery-grey metal; samples have been too small to establish its appearance.','https://periodic-table.rsc.org/element/100/fermium']
+ };
+ const lowerNotes={
+ Fr:'Extremely short-lived alkali metal; no macroscopic appearance established.',
+ Md:'Late actinide metal; macroscopic appearance has not been established.',
+ No:'Late actinide metal; macroscopic appearance has not been established.',
+ Lr:'Late actinide metal; macroscopic appearance has not been established.',
+ Rf:'Group 4 superheavy element; bulk appearance is unknown.',
+ Db:'Group 5 superheavy element; bulk appearance is unknown.',
+ Sg:'Group 6 superheavy element; bulk appearance is unknown.',
+ Bh:'Group 7 superheavy element; bulk appearance is unknown.',
+ Hs:'Group 8 superheavy element; bulk appearance is unknown.',
+ Mt:'Group 9 superheavy element; bulk appearance is unknown.',
+ Ds:'Group 10 superheavy element; bulk appearance is unknown.',
+ Rg:'Group 11 superheavy element; bulk appearance is unknown, not necessarily gold-coloured.',
+ Cn:'Group 12 superheavy element; chemical measurements do not establish visible bulk appearance.',
+ Nh:'Group 13 superheavy element; bulk appearance is unknown.',
+ Fl:'Group 14 superheavy element; chemical measurements do not establish visible bulk appearance.',
+ Mc:'Group 15 superheavy element; bulk appearance is unknown.',
+ Lv:'Group 16 superheavy element; bulk appearance is unknown.',
+ Ts:'Group 17 superheavy element; bulk appearance is unknown.',
+ Og:'Group 18 superheavy element; bulk state and appearance are not established. Do not assume it is a gas.'
+ };
+ const revised=new Set([...radioactiveMetals,...Object.keys(nonmetalFinish),...Object.keys(predicted)]);
  function record(e){
- if(noBulk.has(e.s))return {z:e.z,symbol:e.s,name:e.n,kind:'symbolic',mass:e.iso,colour:'#9aafc2',certainty:'Symbolic model',description:'Symbolic reference-isotope nucleus, not to scale. No bulk specimen appearance is claimed for this radioactive element.'};
- const form=forms[e.s];
- const v=special[e.s]||(form?[form[0],form[1],'Representative silvery metallic '+({pellets:'pellets',shards:'fragments',foil:'foil strips',rod:'rods',cut:'cut pieces',crystal:'faceted fragments'}[form[0]])+' · fabricated exhibit shape, not a unique identifying property']:null)||['rock',e.f==='Lanthanide'?'#a9b3bd':'#9da9b4','Representative silvery-grey metallic specimen; fabricated shape'];
- return {z:e.z,symbol:e.s,name:e.n,kind:v[0],colour:v[1],certainty:v[0]==='gas'?'Gas illustration':'Representative material',description:v[2]};
+ const source='https://periodic-table.rsc.org/element/'+e.z;
+ if(predicted[e.s]){
+ const [kind,colour,description,evidenceSource]=predicted[e.s];
+ return {z:e.z,symbol:e.s,name:e.n,kind,colour,certainty:'Predicted material',evidence:'predicted',description:description+' Hypothetical enlarged metal proxy, not an observed specimen.',source,evidenceSource,materialRevision:1};
+ }
+ if(noBulk.has(e.s)){
+ const category=e.z>=104?'Superheavy element; macroscopic material properties remain uncertain.':e.z>=99?'Rare radioactive actinide; ordinary bulk appearance is not represented.':'Extremely rare radioactive element; bulk appearance is not represented.';
+ return {z:e.z,symbol:e.s,name:e.n,kind:'symbolic',mass:e.iso,colour:'#9aafc2',certainty:'Symbolic model',description:(lowerNotes[e.s]||category)+' Symbolic reference-isotope nucleus, not to scale.',evidence:'unknown',source,materialRevision:0};
+ }
+ const form=forms[e.s],v=special[e.s]||(form?[form[0],form[1],'Representative silvery metallic '+({pellets:'pellets',shards:'fragments',foil:'foil strips',rod:'rods',cut:'cut pieces',crystal:'faceted fragments'}[form[0]])+' · fabricated exhibit shape, not a unique identifying property']:null);
+ if(!v)throw Error('Missing explicit specimen material for '+e.s);
+ const radioactive=radioactiveMetals.has(e.s),finish=nonmetalFinish[e.s];
+ const description=v[2]+(radioactive?' · enlarged illustrative material proxy, not an actual specimen or scale model.':e.f==='Lanthanide'?' · pure elemental metal, not a coloured salt or oxide.':'');
+ return {z:e.z,symbol:e.s,name:e.n,kind:v[0],colour:v[1],certainty:radioactive?(approximateMetals.has(e.s)?'Approximate radioactive-metal illustration':'Radioactive-metal illustration'):v[0]==='gas'?'Gas illustration':'Representative material',evidence:radioactive?(approximateMetals.has(e.s)?'approximate':'documented'):'representative',description,source,materialRevision:revised.has(e.s)?1:0,...(finish?{metallic:finish[0],roughness:finish[1]}:{})};
  }
  root.ElementSpecimenCatalogue={record};
 })(globalThis);

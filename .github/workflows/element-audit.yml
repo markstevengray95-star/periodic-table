@@ -16,9 +16,15 @@ jobs:
       - run: node tests/audit.cjs
       - run: node tests/live-api.cjs
       - run: node tests/release-budget.cjs
-      - run: python3 -m py_compile blender_refined.py blender_specimen_studio.py scripts/check-studio-renders.py scripts/prepare-studio-publication.py blender_form_studio.py scripts/check-form-renders.py
+      - run: python3 -m py_compile blender_refined.py blender_specimen_studio.py scripts/check-studio-renders.py scripts/prepare-studio-publication.py blender_form_studio.py scripts/check-form-renders.py scripts/build-material-review.py
       - run: node scripts/export-specimens.cjs
       - run: node scripts/export-specimen-forms.cjs
+      - run: python3 scripts/build-material-review.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ELEMENT-material-review
+          path: material-review/
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
           name: ELEMENT-118-specimen-models

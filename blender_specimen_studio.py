@@ -96,7 +96,7 @@ def render(entry):
     assert temp.stat().st_size>1000
     temp.replace(file)
     print("STUDIO_RENDER_OK",entry["z"],name,file.stat().st_size,flush=True)
-    return {"z":entry["z"],"symbol":entry["symbol"],"file":name,"bytes":file.stat().st_size}
+    return {"z":entry["z"],"symbol":entry["symbol"],"file":name,"bytes":file.stat().st_size,"materialRevision":entry.get("materialRevision",0)}
 results=[render(e) for e in chosen]
 manifest={"renderer":"Blender Cycles","version":bpy.app.version_string,"resolution":args.resolution,"complete":len(results)==118,"requested_samples":args.samples,"denoising_requested":not args.no_denoise,"images":results}
 (out/"manifest.json").write_text(json.dumps(manifest,indent=2),encoding="utf-8")

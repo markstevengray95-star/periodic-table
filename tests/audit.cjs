@@ -119,7 +119,7 @@ check('Curated transition and lanthanide specimen variety',()=>{
  const M=scope.ElementSpecimenMesh,C=scope.ElementSpecimenCatalogue,records=data.map(C.record);
  const named=['Sc','V','Y','Zr','Nb','Ru','Rh','Pd','Re','Ir','La','Ce','Pr','Nd','Sm','Eu','Gd','Tb','Dy','Ho','Er','Tm','Yb','Lu'];
  const selected=records.filter(r=>named.includes(r.symbol));assert.equal(selected.length,24);assert.ok(new Set(selected.map(r=>r.kind)).size>=6);for(const r of selected){assert.match(r.description,/fabricated exhibit shape/);assert.ok(M.build(r).length>100)}
- assert.equal(records.find(r=>r.symbol==='Pm').kind,'symbolic');
+ assert.equal(records.find(r=>r.symbol==='Pm').kind,'pellets');
 });
 check('Specimen lighting presets and optional Blender image manifest',()=>{
  const M=scope.ElementSpecimenMesh,C=scope.ElementSpecimenCatalogue,faces=M.build(C.record(data[78]));
@@ -179,5 +179,21 @@ check('Rounded nuggets and bevelled metal rods are closed manifold specimen mesh
   assert.ok([...edges.values()].every(([n,d])=>n===2&&d===0),id+' has no open or incorrectly wound edges');
   assert.ok(faces.every(f=>f.metal>=.95));
  }
+});
+check('All 118 elements have explicit material evidence and scientifically appropriate shaders',()=>{
+ const C=scope.ElementSpecimenCatalogue,M=scope.ElementSpecimenMesh;
+ const records=data.map(C.record);assert.equal(records.length,118);
+ for(const r of records){assert.equal(r.source,'https://periodic-table.rsc.org/element/'+r.z);assert.ok([0,1].includes(r.materialRevision));assert.ok(r.description.trim().length>0);}
+ for(const symbol of ['Tc','Pm','Po','Ra','Ac','Th','Pa','U','Np','Pu','Am','Cm','Bk','Cf']){const r=records.find(r=>r.symbol===symbol);assert.notEqual(r.kind,'symbolic');assert.match(r.certainty,/radioactive-metal illustration/i);assert.match(r.description,/not an actual specimen/);}
+ for(const r of records.filter(r=>Number.isFinite(r.metallic))){assert.ok(M.build(r).slice(120).every(f=>f.metal===r.metallic&&f.rough===r.roughness));}
+ assert.equal(records.filter(r=>r.kind==='symbolic').length,20);
+ for(const r of records.filter(r=>r.z>=104))assert.match(r.description,/unknown|not establish/);
+});
+check('Period 7 and all 15 actinides have explicit evidence categories',()=>{
+ const C=scope.ElementSpecimenCatalogue,M=scope.ElementSpecimenMesh,lower=data.filter(e=>e.z>=87).map(C.record);
+ assert.equal(lower.length,32);assert.equal(data.filter(e=>e.z>=89&&e.z<=103).length,15);
+ for(const r of lower){assert.ok(['documented','approximate','predicted','unknown'].includes(r.evidence));assert.equal(r.evidence==='unknown',r.kind==='symbolic');assert.ok(M.build(r).length>100);}
+ for(const symbol of ['Es','Fm']){const r=lower.find(r=>r.symbol===symbol);assert.equal(r.evidence,'predicted');assert.match(r.description,/not an observed specimen/);assert.match(r.evidenceSource,/^https:\/\//);}
+ for(const symbol of ['Fr','Md','No','Lr',...lower.filter(r=>r.z>=104).map(r=>r.symbol)])assert.equal(lower.find(r=>r.symbol===symbol).evidence,'unknown');
 });
 console.log(tests.length+' regression groups passed. Browser and full scientific review are separate requirements.');

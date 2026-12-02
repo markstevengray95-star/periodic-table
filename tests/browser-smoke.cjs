@@ -199,10 +199,17 @@ const assert=require('node:assert/strict');
  console.log('PASS privacy guide and mobile help layout');
 await open('explore','explore');assert.equal(await page.locator('#table .tile').count(),118);
  await page.locator('#e1').focus();await page.keyboard.press('ArrowRight');assert.equal(await page.locator(':focus').getAttribute('id'),'e2');
+ assert.equal(await page.locator('#table .st-material-tag').count(),32);
+ assert.equal(await page.locator('#e89 .st-material-tag').innerText(),'Metal');
+ assert.equal(await page.locator('#e99 .st-material-tag').innerText(),'Predicted');
+ assert.equal(await page.locator('#e118 .st-material-tag').innerText(),'Unknown');
+ await page.locator('#st-element').selectOption('100');assert.match(await page.locator('#st-summary').innerText(),/Predicted material/);assert.match(await page.locator('#st-summary').innerText(),/not an observed specimen/);
+ await page.locator('#st-element').selectOption('118');assert.match(await page.locator('#st-summary').innerText(),/Do not assume it is a gas/);
+ console.log('PASS period 7 material evidence labels and uncertainty descriptions');
  // Optional studio assets: exercise valid, missing, duplicate and mismatched entries independently of published files.
  const png=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=320;c.height=320;const ctx=c.getContext('2d');ctx.fillStyle='#e8ba45';ctx.fillRect(70,70,180,180);return c.toDataURL('image/png').split(',')[1]});
  await page.unroute('**/assets/studio/manifest.json');
- await page.route('**/assets/studio/manifest.json',route=>route.fulfill({json:{renderer:'Blender Cycles',complete:false,images:[{z:79,symbol:'Au',file:'079-Au.png'},{z:79,symbol:'Au',file:'079-Au.png'},{z:16,symbol:'S',file:'016-S.png'},{z:29,symbol:'Cu',file:'wrong.png'},{z:119,symbol:'X',file:'119-X.png'}]}}));
+ await page.route('**/assets/studio/manifest.json',route=>route.fulfill({json:{renderer:'Blender Cycles',complete:false,images:[{z:79,symbol:'Au',file:'079-Au.png'},{z:79,symbol:'Au',file:'079-Au.png'},{z:16,symbol:'S',file:'016-S.png',materialRevision:1},{z:15,symbol:'P',file:'015-P.png'},{z:29,symbol:'Cu',file:'wrong.png'},{z:119,symbol:'X',file:'119-X.png'}]}}));
  const requested=[];
  await page.route('**/assets/studio/*.png',route=>{const name=route.request().url().split('/').pop();requested.push(name);return name==='079-Au.png'?route.fulfill({contentType:'image/png',body:Buffer.from(png,'base64')}):route.fulfill({status:404,body:'not found'})});
  await page.reload({waitUntil:'domcontentloaded'});
@@ -211,6 +218,7 @@ await open('explore','explore');assert.equal(await page.locator('#table .tile').
  assert.equal(await page.locator('#e79 .st-art').evaluate(i=>i.naturalWidth),320);
  assert.match(await page.locator('#st-render-status').innerText(),/1 Blender-rendered previews · 117 local previews/);
  assert.equal(await page.locator('#e16 .st-art').evaluate(i=>i.naturalWidth),144);
+ assert.equal(await page.locator('#e15 .st-art').getAttribute('data-render'),null);
  assert.equal(await page.locator('#e29 .st-art').evaluate(i=>i.naturalWidth),144);
  assert.equal(await page.locator('#table .st-art[data-render="blender"]').count(),1);
  assert.deepEqual(requested.sort(),['016-S.png','079-Au.png']);
