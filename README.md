@@ -139,3 +139,6 @@ Twenty-four transition and lanthanide metallic entries now use explicitly assign
 
 ### Staging the completed image library
 After a successful full Blender render from a push to `main`, the `Stage verified studio image library` workflow checks that the source revision still matches the current geometry, catalogue and renderer. It downloads the trusted run's image artifact, requires exactly 118 correctly named 320px PNGs and validates transparency, CRCs, file sizes and element identity. It records each image's SHA-256 and source commit. The workflow stages only `assets/studio/` on `studio-renders-<source sha prefix>` for visual review and a normal pull request; it never pushes image assets directly to main. If branch permissions prevent staging, the artifact is still available for manual publication. Partial or outdated render packs are rejected.
+
+### Colour-accurate material export
+The catalogue's appearance colours are sRGB values. Convert them to linear light for glTF `baseColorFactor`, while leaving the local canvas previews in sRGB. This corrects washed-out materials identified by inspecting the six actual Blender pilot images. The next pilot should be visually reviewed before publishing the full render pack.
