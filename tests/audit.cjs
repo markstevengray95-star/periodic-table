@@ -183,7 +183,7 @@ check('Rounded nuggets and bevelled metal rods are closed manifold specimen mesh
 check('All 118 elements have explicit material evidence and scientifically appropriate shaders',()=>{
  const C=scope.ElementSpecimenCatalogue,M=scope.ElementSpecimenMesh;
  const records=data.map(C.record);assert.equal(records.length,118);
- for(const r of records){assert.equal(r.source,'https://periodic-table.rsc.org/element/'+r.z);assert.ok([0,1,2].includes(r.materialRevision));assert.ok(r.description.trim().length>0);}
+ for(const r of records){assert.equal(r.source,'https://periodic-table.rsc.org/element/'+r.z);assert.ok([0,1,2,3].includes(r.materialRevision));assert.ok(r.description.trim().length>0);}
  for(const symbol of ['Tc','Pm','Po','Ra','Ac','Th','Pa','U','Np','Pu','Am','Cm','Bk','Cf']){const r=records.find(r=>r.symbol===symbol);assert.notEqual(r.kind,'symbolic');assert.match(r.certainty,/radioactive-metal illustration/i);assert.match(r.description,/not an actual specimen/);}
  for(const r of records.filter(r=>Number.isFinite(r.metallic))){assert.ok(M.build(r).slice(120).every(f=>f.metal===r.metallic&&f.rough===r.roughness));}
  assert.equal(records.filter(r=>r.kind==='symbolic').length,20);
@@ -207,5 +207,28 @@ check('Sealed optical materials and recessed hopper geometry are closed and corr
  for(const z of [1,2,9,17,35,80]){const glass=mesh(z).filter(f=>f.material==='glass');assert.ok(glass.length>500);closed(glass);assert.ok(glass.every(f=>f.alpha<.1&&f.metal===0));}
  for(const [z,kind] of [[35,'bromine'],[80,'mercury']]){const r=C.record(data[z-1]),faces=mesh(z),liquid=faces.filter(f=>f.material===kind);assert.ok(liquid.length>200);closed(liquid);const b=Buffer.from(M.glb(faces,r)),g=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));assert.ok(g.materials.some(m=>m.name==='glass'&&m.alphaMode==='BLEND'));const mat=g.materials.find(m=>m.name===kind);assert.ok(mat&&!mat.pbrMetallicRoughness.baseColorTexture);assert.equal(mat.pbrMetallicRoughness.metallicFactor,z===80?.98:0);}
  const bi=mesh(83).slice(120);closed(bi);assert.ok(bi.some(f=>f.p.every(p=>Math.abs(p[0])<=.11&&Math.abs(p[2])<=.11&&p[1]<-.4)));assert.ok(bi.some(f=>f.material==='oxide-illustration'));
+});
+check('Rare-earth and actinide finishes preserve neutral elemental colours and bounded materials',()=>{
+ const C=scope.ElementSpecimenCatalogue,M=scope.ElementSpecimenMesh;
+ const records=data.map(C.record).filter(r=>r.surfaceFinish);
+ assert.equal(records.length,27);
+ assert.equal(new Set(records.map(r=>r.surfaceFinish)).size,5);
+ for(const r of records){
+  assert.equal(r.materialRevision,3);assert.notEqual(r.kind,'symbolic');
+  const faces=M.build(r),sample=faces.slice(120);
+  assert.ok(sample.every(f=>f.metal===.95&&f.material==='rare-metal-'+r.surfaceFinish&&f.rough>=.19&&f.rough<=.53));
+  const base=[1,3,5].map(i=>parseInt(r.colour.slice(i,i+2),16)/255);
+  for(const f of sample)assert.ok(f.c.every((v,i)=>Math.abs(v-base[i])<.031));
+  const keys=new Set(sample.map(f=>JSON.stringify([f.c,f.metal,f.rough])));
+  assert.ok(keys.size<=12);
+  assert.equal(JSON.stringify(faces),JSON.stringify(M.build(r)));
+  const b=Buffer.from(M.glb(faces,r)),g=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));assert.ok(g.materials.filter(m=>m.name==='rare-metal-'+r.surfaceFinish).length<=12);
+  if(r.kind==='rod'){
+   const edges=new Map(),key=p=>p.map(x=>Math.round(x*1e7)).join(',');
+   for(const f of sample)for(let j=0;j<f.p.length;j++){const a=key(f.p[j]),b=key(f.p[(j+1)%f.p.length]),k=[a,b].sort().join('|'),v=edges.get(k)||[0,0];v[0]++;v[1]+=a<b?1:-1;edges.set(k,v)}
+   assert.ok([...edges.values()].every(([n,d])=>n===2&&d===0),r.symbol+' closed rods');
+  }
+ }
+ for(const r of data.map(C.record).filter(r=>r.kind==='symbolic'))assert.ok(!r.surfaceFinish);
 });
 console.log(tests.length+' regression groups passed. Browser and full scientific review are separate requirements.');
