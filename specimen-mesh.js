@@ -29,7 +29,7 @@
  for(let k=0;k<profile.length-1;k++)for(let j=0;j<n;j++){
  const a=point(k,j),b=point(k+1,j),c=point(k+1,j+1),d=point(k,j+1);
  const p=profile[k][1]===0?[a,b,c]:profile[k+1][1]===0?[a,b,d]:[a,b,c,d];
- face(reverse?p.reverse():p,glass,0,.08,.10,'glass');
+ face(reverse?p.reverse():p,glass,0,.08,.085,'glass');
  }}
  surface(outer,false);surface(inner,true);
  }
@@ -37,7 +37,7 @@
  // A closed liquid volume with a curved meniscus inside the glass cavity.
  const hg=r.symbol==='Hg',n=40,metal=hg?.98:0,rough=hg?.12:.23;
  const colour=hg?base:[.38,.072,.034];
- const profile=[[-.548,0],[-.548,.30],[-.515,.395],[-.45,.462],[-.24,.462],[-.218,.454],[-.232,.39],[-.244,.26],[-.246,0]];
+ const profile=[[-.548,0],[-.548,.30],[-.515,.395],[-.45,.462],[-.24,.462],[hg?-.235:-.218,.454],[hg?-.214:-.232,.39],[hg?-.201:-.244,.26],[hg?-.198:-.246,0]];
  const pt=(k,j)=>{const [y,rad]=profile[k],a=j*2*Math.PI/n;return [rad*Math.cos(a),y,rad*Math.sin(a)]};
  for(let k=0;k<profile.length-1;k++)for(let j=0;j<n;j++){
  const a=pt(k,j),b=pt(k+1,j),c=pt(k+1,j+1),d=pt(k,j+1);
