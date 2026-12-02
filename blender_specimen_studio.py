@@ -56,6 +56,40 @@ def render(entry):
     bpy.ops.import_scene.gltf(filepath=str(f))
     meshes=[o for o in scene.objects if o.type=="MESH"]
     assert meshes,"No imported mesh: "+str(f)
+    # Named optical surfaces are distinct from the decorative display stand.
+    for mat in bpy.data.materials:
+        if not mat.use_nodes:
+            continue
+        name=mat.name.split(".")[0]
+        if name not in ("glass","mercury","bromine","oxide-illustration"):
+            continue
+        nodes=mat.node_tree.nodes
+        bsdf=next((n for n in nodes if n.type=="BSDF_PRINCIPLED"),None)
+        if bsdf is None:
+            continue
+        def set_input(key,value):
+            socket=bsdf.inputs.get(key)
+            if socket is not None:
+                for link in list(socket.links):
+                    mat.node_tree.links.remove(link)
+                socket.default_value=value
+        if name=="glass":
+            set_input("Alpha",1.0)
+            set_input("Base Color",(.96,.98,1.0,1.0))
+            set_input("Metallic",0.0)
+            set_input("Roughness",.055)
+            set_input("IOR",1.45)
+            set_input("Transmission Weight",1.0)
+        elif name=="mercury":
+            set_input("Metallic",.99)
+            set_input("Roughness",.11)
+        elif name=="bromine":
+            set_input("Metallic",0.0)
+            set_input("Roughness",.19)
+            set_input("IOR",1.5)
+            set_input("Transmission Weight",.16)
+    scene.cycles.max_bounces=12
+    scene.cycles.transmission_bounces=8
     points=[o.matrix_world @ Vector(p) for o in meshes for p in o.bound_box]
     low=Vector([min(p[i] for p in points) for i in range(3)])
     high=Vector([max(p[i] for p in points) for i in range(3)])
