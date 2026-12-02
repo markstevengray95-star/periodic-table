@@ -145,3 +145,6 @@ The catalogue's appearance colours are sRGB values. Convert them to linear light
 
 ### Museum case display and material comparison
 Choose Museum display cases in Table style for a glass-cabinet visual theme. All local previews are available immediately; nearby Blender PNGs are loaded using an intersection observer and a four-image queue. Selected elements receive their preview on demand. Load all high-quality previews explicitly preloads the full library for classroom demonstrations. Missing images keep local previews. Compare materials in the specimen tools opens two independently chosen elements under shared camera, lighting and zoom, with swap and reset controls. Shapes and sizes are illustrative, not a quantitative comparison.
+
+### Physical forms and allotropes
+The large specimen studio offers 11 additional selectable models across eight elements: diamond, graphene, white and black phosphorus, dioxygen and ozone molecular diagrams, copper bar, gold nuggets, aluminium foil, iron rods and silver granules. The original 118 default meshes and Blender thumbnails are unchanged. Manufactured shapes are explicitly distinguished from allotropes; molecular models are diagrammatic and are not a visible bulk sample. Alternate forms can be exported as named GLBs. Appearance context: RSC periodic table carbon and phosphorus pages.
