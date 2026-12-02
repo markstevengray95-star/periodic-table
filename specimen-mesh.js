@@ -55,14 +55,14 @@
  }
  function sphere(x,y,z,r,c=base,m=.3,stretch=[1,1,1],rows=6,cols=12){const p=(i,j)=>{let a=i*Math.PI/rows,b=j*2*Math.PI/cols;return [x+r*Math.sin(a)*Math.cos(b)*stretch[0],y+r*Math.cos(a)*stretch[1],z+r*Math.sin(a)*Math.sin(b)*stretch[2]]};for(let i=0;i<rows;i++)for(let j=0;j<cols;j++)face([p(i,j),p(i,j+1),p(i+1,j+1),p(i+1,j)],c,m,.32)}
  function rock(x,y,z,r,h=1,c=base,m=.6,n=7){const phase=random()*Math.PI,ring=Array.from({length:n},(_,i)=>{let a=i*2*Math.PI/n+phase,k=.76+random()*.35;return [x+r*k*Math.cos(a),y+(random()-.5)*r*.45,z+r*k*Math.sin(a)]});const top=[x+r*(random()-.5)*.4,y+r*h,z+r*(random()-.5)*.4],bottom=[x,y-r*.55,z];for(let i=0;i<n;i++){face([top,ring[i],ring[(i+1)%n]],c,m,.43);face([bottom,ring[(i+1)%n],ring[i]],c,m,.48)}}
- function beam(a,b,r,c=base,m=.7,n=6){const d=b.map((x,i)=>x-a[i]),len=Math.hypot(...d);if(!len)return;const v=d.map(x=>x/len),ref=Math.abs(v[1])>.9?[1,0,0]:[0,1,0],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],u=cross(v,ref),ul=Math.hypot(...u);for(let j=0;j<3;j++)u[j]/=ul;const w=cross(v,u),p=(p,i)=>p.map((x,j)=>x+r*(u[j]*Math.cos(i*2*Math.PI/n)+w[j]*Math.sin(i*2*Math.PI/n)));for(let i=0;i<n;i++)face([p(a,i),p(b,i),p(b,i+1),p(a,i+1)],c,m,.28)}
+ function beam(a,b,r,c=base,m=.7,n=6,cap=false){const d=b.map((x,i)=>x-a[i]),len=Math.hypot(...d);if(!len)return;const v=d.map(x=>x/len),ref=Math.abs(v[1])>.9?[1,0,0]:[0,1,0],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],u=cross(v,ref),ul=Math.hypot(...u);for(let j=0;j<3;j++)u[j]/=ul;const w=cross(v,u),p=(p,i)=>p.map((x,j)=>x+r*(u[j]*Math.cos(i*2*Math.PI/n)+w[j]*Math.sin(i*2*Math.PI/n)));for(let i=0;i<n;i++){face([p(a,i),p(b,i),p(b,i+1),p(a,i+1)],c,m,.28);if(cap){face([a,p(a,i),p(a,i+1)],c,m,.31);face([b,p(b,i+1),p(b,i)],c,m,.31)}}}
  function ring(x,y,z,r,t,c,m=.7,n=24){for(let i=0;i<n;i++){let a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n;beam([x+r*Math.cos(a),y,z+r*Math.sin(a)],[x+r*Math.cos(b),y,z+r*Math.sin(b)],t,c,m,5)}}
  const stand=[.15,.21,.26],rim=[.44,.50,.55];
  cylinder(0,-.83,0,.96,.14,stand,.3,20);cylinder(0,-.735,0,.91,.05,rim,.6,20);
  switch(r.kind){
  case'pellets':for(let j=0;j<7;j++){const a=j*2.39996,rad=.18+random()*.04,x=.52*Math.cos(a),z=.52*Math.sin(a);sphere(x,-.70+rad,z,rad,base,.82,[1,.78,1],6,10)}sphere(0,-.47,0,.24,base,.85,[1,.8,1],8,12);break;
  case'shards':for(let j=0;j<5;j++){const a=j*2.39996;prism(.43*Math.cos(a),-.52,.43*Math.sin(a),.23+random()*.08,.28+random()*.36,base,.78,3+j%3,a)}break;
- case'rod':for(let j=0;j<3;j++){const a=.15+j*.27;beam([-.65,-.50,-.45+a],[.65,-.50+a*.30,.20+a*.22],.12,base,.93,16)}break;
+ case'rod':for(let j=0;j<3;j++){const a=.15+j*.27;beam([-.65,-.50,-.45+a],[.65,-.50+a*.30,.20+a*.22],.12,base,.93,r.surfaceFinish?28:16,!!r.surfaceFinish)}break;
  case'foil':for(let j=0;j<3;j++){const p=Array.from({length:19},(_,i)=>[-.76+i*.085,-.64+j*.13+.12*Math.sin(i*.42+j),-.37+j*.28]);for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i];face([[a[0],a[1],a[2]-.15],[b[0],b[1],b[2]-.15],[b[0],b[1]+.018,b[2]+.15],[a[0],a[1]+.018,a[2]+.15]],base,.94,.24)}}break;
  case'bar':ingot(-.14,-.40,0,1.26,.50,.84);ingot(.19,-.065,.05,.94,.18,.61);break;
  case'cut':ingot(-.17,-.41,0,.96,.56,.81);rock(.41,-.43,.14,.40,.8,base,.72,6);break;
@@ -88,6 +88,17 @@
  for(const f of [[0,1,2],[0,2,3],[0,3,4],[0,4,1],[5,2,1],[5,3,2],[5,4,3],[5,1,4]])face(f.map(j=>v[j]),c,.1,.55)
  }break}
  default:for(let i=0;i<4;i++){let a=i*2.4;rock(.40*Math.cos(a),-.44,.40*Math.sin(a),.31+random()*.12,.75+random()*.75,base,.7,6+i%3)}rock(0,-.32,0,.43,.9+random()*.7,base,.73,7);
+ }
+ // Rare-earth and actinide finishes are visual examples, not measured material constants.
+ // Keep the existing pedestal and nominal colour. Vary only the specimen's roughness and
+ // very small neutral reflectance variation; distinguish finished faces from fracture facets.
+ if((!r.id||r.id==='default')&&r.surfaceFinish){
+ const finish=r.surfaceFinish,settings={'fresh-cut':[.26,.44],'fractured':[.34,.53],'granular':[.30,.43],'machined':[.19,.31],'rolled':[.23,.33]}[finish];
+ if(settings)for(const f of faces.slice(120)){
+ const t=random(),factor=.97+.06*random();
+ f.c=f.c.map(x=>Math.min(1,x*factor));f.metal=.95;f.rough=settings[0]+(settings[1]-settings[0])*t;
+ f.material='rare-metal-'+finish;
+ }
  }
  // The pedestal is the first 120 faces. Do not give elemental non-metals an artificial metal finish.
  if((!r.id||r.id==='default')&&Number.isFinite(r.metallic))for(const f of faces.slice(120)){f.metal=r.metallic;f.rough=r.roughness}
