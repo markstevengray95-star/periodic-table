@@ -26,3 +26,13 @@
 .specimen-table.st-cases.st-trend .tile{background:linear-gradient(145deg,#ffffff20,#0005),var(--col)}
 .specimen-table.st-cases .scene{background:radial-gradient(ellipse at 50% 0%,#7c95a84d,transparent 65%),var(--panel)}
 #st-load-all{font-size:12px}
+
+/* Period 7 uncertainty stays visible independently of the specimen image. */
+.st-material-tag{display:none}
+.specimen-table .tile:has(.st-material-tag){grid-template-rows:25px minmax(32px,1fr) 12px 11px 12px}
+.specimen-table .st-material-tag{display:block;grid-area:5/1/6/3;font-size:9px;line-height:1;color:#d4e4ee;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.specimen-table .tile[data-evidence=unknown] .st-material-tag,.specimen-table .tile[data-evidence=predicted] .st-material-tag,.specimen-table .tile[data-evidence=approximate] .st-material-tag{color:#f1d3a1}
+.specimen-table.st-compact .tile:has(.st-material-tag){grid-template-rows:21px minmax(15px,1fr) 10px 9px 10px}
+.specimen-table.st-compact .st-material-tag{font-size:8px}
+@media(min-width:1200px){#explore.st-presentation.specimen-table.st-compact .tile:has(.st-material-tag){grid-template-rows:18px minmax(12px,1fr) 10px 8px 9px}}
+.specimen-summary .st-evidence{font-size:12px;color:var(--muted)}
