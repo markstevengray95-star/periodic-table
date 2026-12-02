@@ -1,0 +1,91 @@
+name: Publish reviewed alternate-form renders
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'specimen-forms.js'
+      - 'blender_form_studio.py'
+      - 'scripts/export-specimen-forms.cjs'
+      - 'scripts/check-form-renders.py'
+      - '.github/workflows/publish-form-renders.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    # Never render and stage an untrusted pull request with write credentials.
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check renderer is installed in repository
+        id: available
+        run: |
+          if test -f blender_form_studio.py && test -f scripts/export-specimen-forms.cjs; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.available.outputs.ready == 'true'
+        with:
+          node-version: '22'
+      - if: steps.available.outputs.ready == 'true'
+        run: |
+          node scripts/export-specimen-forms.cjs
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender python3-numpy
+          blender -b -t 2 --python-exit-code 1 --python blender_form_studio.py -- --resolution 480 --samples 64 --no-denoise
+          python3 scripts/check-form-renders.py assets/form-studio generated-forms/catalogue.json
+      - uses: actions/upload-artifact@v4
+        if: steps.available.outputs.ready == 'true'
+        with:
+          name: ELEMENT-17-production-form-renders
+          path: assets/form-studio/
+          retention-days: 30
+    outputs:
+      ready: ${{ steps.available.outputs.ready }}
+  stage:
+    needs: render
+    if: needs.render.outputs.ready == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: ELEMENT-17-production-form-renders
+          path: ${{ runner.temp }}/form-renders
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Stage reviewed source and complete image pack
+        env:
+          SOURCE: ${{ github.sha }}
+          PACK: ${{ runner.temp }}/form-renders
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE" =~ ^[a-f0-9]{40}$ ]]
+          git merge-base --is-ancestor "$SOURCE" HEAD
+          git diff --exit-code "$SOURCE" HEAD -- specimen-forms.js specimen-mesh.js specimen-catalogue.js index.html blender_form_studio.py scripts/export-specimen-forms.cjs scripts/check-form-renders.py
+          node scripts/export-specimen-forms.cjs
+          python3 scripts/check-form-renders.py "$PACK" generated-forms/catalogue.json
+          python3 scripts/prepare-form-publication.py "$PACK" "$SOURCE"
+          branch="form-renders-$(printf '%s' "$SOURCE" | cut -c1-12)"
+          git switch -c "$branch"
+          mkdir -p assets/form-studio
+          cp "$PACK"/*.png "$PACK"/manifest.json assets/form-studio/
+          git add -- assets/form-studio/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet && exit 0
+          git commit -m "Stage verified 17 alternate-form Blender renders"
+          git push origin "HEAD:refs/heads/$branch"
+          echo "Review branch: $branch" >> "$GITHUB_STEP_SUMMARY"
