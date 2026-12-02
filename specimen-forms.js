@@ -7,9 +7,9 @@
  C:[['diamond-lattice','Diamond crystal lattice','diamond-lattice','#75818e','Structural diagram: the conventional cubic diamond cell has a face-centred cubic framework and four additional internal atoms. Each atom has four nearest neighbours in the extended lattice. Boundary bonds outside this cell are omitted.'],['diamond','Diamond','diamond','#cbdfe8','Allotrope: each carbon forms four covalent bonds in a three-dimensional network. Very hard; pure diamond is an electrical insulator. Cut gem shape is illustrative.'],['graphene','Graphene','graphene','#41474e','Allotrope: one sheet of carbon atoms in a hexagonal network, with three bonds per atom and delocalised electrons. Atom-and-bond diagram, not a bulk specimen.']],
  P:[['white-phosphorus','White phosphorus (P₄)','tetrahedron','#ede3b8','Allotrope: discrete tetrahedral P₄ molecules. Highly hazardous; molecular diagram only.'],['black-phosphorus','Black phosphorus','layer','#30353b','Allotrope: layered black phosphorus has puckered sheets of covalently bonded atoms. The bulk layers are schematic.']],
  Cu:[['fcc-lattice','Face-centred cubic lattice','fcc-lattice','#c57942','Structural diagram: copper at ordinary conditions has an FCC lattice. Eight corner sites and six face-centre sites contribute four atoms per conventional cubic unit cell.'],['copper-bar','Copper bar','bar','#c57942','Fabricated shape: the same elemental copper as the wire coil, not a different allotrope.']],
- Au:[['gold-nuggets','Gold nuggets','rock','#d7ae43','Representative irregular gold pieces; the same elemental gold as a fabricated bar.']],
+ Au:[['gold-nuggets','Gold nuggets','rounded-nuggets','#d7ae43','Representative irregular gold pieces; the same elemental gold as a fabricated bar.']],
  Al:[['aluminium-foil','Aluminium foil','foil','#bdc7d0','Fabricated shape: thin sheets of elemental aluminium.']],
- Fe:[['bcc-lattice','Body-centred cubic lattice','bcc-lattice','#7d8994','Structural diagram: alpha iron at room temperature has a BCC lattice. Eight corner sites and one body-centre site contribute two atoms per cubic unit cell.'],['iron-rod','Iron rods','rod','#7d8994','Fabricated shape: elemental iron rods, not steel or a new allotrope.']],
+ Fe:[['bcc-lattice','Body-centred cubic lattice','bcc-lattice','#7d8994','Structural diagram: alpha iron at room temperature has a BCC lattice. Eight corner sites and one body-centre site contribute two atoms per cubic unit cell.'],['iron-rod','Iron rods','solid-rods','#7d8994','Fabricated shape: elemental iron rods, not steel or a new allotrope.']],
  S:[['sulfur-cluster','Sulfur crystal cluster','faceted-cluster','#e2c545','Representative yellow sulfur crystal cluster. The varied facets and cluster shapes are illustrative, not a crystallographic reconstruction.']],
  Si:[['silicon-fragments','Fractured silicon','faceted-cluster','#667382','Representative lustrous grey silicon fragments with irregular faceted fracture surfaces; not an exact natural crystal habit.'],['diamond-lattice','Silicon crystal lattice','diamond-lattice','#667382','Structural diagram: crystalline silicon has the diamond cubic structure, with four nearest neighbours per atom in the extended covalent network. Boundary bonds outside the cell are omitted.']],
  Ag:[['silver-granules','Silver granules','pellets','#d9e2e5','Fabricated shape: small pieces of elemental silver.']],
@@ -19,14 +19,35 @@
  function variants(e){const base=root.ElementSpecimenCatalogue.record(e);return [{...base,id:'default',label:labels[e.s]||'Standard specimen'},...(extras[e.s]||[]).map(([id,label,kind,colour,description])=>({...base,id,label,kind,colour,description,certainty:['graphene','tetrahedron','dioxygen','ozone','diamond-lattice','fcc-lattice','bcc-lattice'].includes(kind)?'Molecular / structural diagram':'Representative material'}))]}
  function build(r){
  const M=root.ElementSpecimenMesh;
- if(!['faceted-cluster','diamond','graphene','tetrahedron','dioxygen','ozone','diamond-lattice','fcc-lattice','bcc-lattice'].includes(r.kind))return M.build(r);
+ if(!['rounded-nuggets','solid-rods','faceted-cluster','diamond','graphene','tetrahedron','dioxygen','ozone','diamond-lattice','fcc-lattice','bcc-lattice'].includes(r.kind))return M.build(r);
  // Reuse only the pedestal from a standard specimen, not its material.
  const faces=M.build({...r,kind:'rock'}).slice(0,120);
  const add=(p,c,metal=0,rough=.32,alpha=1)=>faces.push({p,c,metal,rough,alpha});
  const rgb=[1,3,5].map(i=>parseInt(r.colour.slice(i,i+2),16)/255);
  function atom(p,radius,c=rgb){const rows=8,cols=12,pt=(i,j)=>[p[0]+radius*Math.sin(i*Math.PI/rows)*Math.cos(j*2*Math.PI/cols),p[1]+radius*Math.cos(i*Math.PI/rows),p[2]+radius*Math.sin(i*Math.PI/rows)*Math.sin(j*2*Math.PI/cols)];for(let i=0;i<rows;i++)for(let j=0;j<cols;j++)add([pt(i,j),pt(i,j+1),pt(i+1,j+1),pt(i+1,j)],c,0,.3)}
  function bond(a,b,radius=.035){const v=b.map((x,i)=>x-a[i]),l=Math.hypot(...v);if(l<.00001)return;const n=v.map(x=>x/l),ref=Math.abs(n[1])>.9?[1,0,0]:[0,1,0],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],u=cross(n,ref),ul=Math.hypot(...u),w=cross(n,u.map(x=>x/ul)),pt=(p,i)=>p.map((x,j)=>x+radius*(u[j]/ul*Math.cos(i*Math.PI/4)+w[j]*Math.sin(i*Math.PI/4)));for(let i=0;i<8;i++)add([pt(a,i),pt(b,i),pt(b,i+1),pt(a,i+1)],[.66,.71,.76],0,.5)}
- if(r.kind==='faceted-cluster'){
+ if(r.kind==='rounded-nuggets'){
+ // Closed, rounded irregular bodies. Smoothly varying radius and asymmetric lobes.
+ const count=20,levels=10;
+ for(let k=0;k<5;k++){
+ const a=k*2.399963,dist=k===0?0:.49,x=dist*Math.cos(a),z=dist*Math.sin(a),radius=k===0?.33:.22+.025*(k%3),height=radius*.78,y=-.709+height*1.12;
+ const point=(i,j)=>{const t=i*Math.PI/levels,p=j*2*Math.PI/count,st=Math.sin(t),ct=Math.cos(t),d=1+.13*Math.sin(3*p+k*.8)*st+.08*Math.cos(5*p+2*t+k)*st;
+ return [x+radius*d*st*Math.cos(p),y+height*ct*(1+.06*Math.cos(4*p+k)*st),z+radius*.86*d*st*Math.sin(p)]};
+ const rings=Array.from({length:levels-1},(_,i)=>Array.from({length:count},(_,j)=>point(i+1,j)));
+ const top=[x,y+height,z],bottom=[x,y-height,z];
+ for(let j=0;j<count;j++){const q=(j+1)%count;add([top,rings[0][q],rings[0][j]],rgb,.96,.29);for(let i=0;i<rings.length-1;i++){add([rings[i][j],rings[i][q],rings[i+1][q],rings[i+1][j]],rgb,.96,.30+.025*((i+j+k)%3))}add([bottom,rings.at(-1)[j],rings.at(-1)[q]],rgb,.96,.34)}
+ }
+ }else if(r.kind==='solid-rods'){
+ // Closed cylinders with bevelled rims and separately shaded machined end caps.
+ const sides=24;
+ for(let k=0;k<3;k++){
+ const a=[-.68,-.54,-.41+k*.36],b=[.68,-.54+(k===1?.09:0),-.37+k*.36],d=b.map((x,i)=>x-a[i]),length=Math.hypot(...d),n=d.map(x=>x/length);
+ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],u0=cross(n,[0,1,0]),ul=Math.hypot(...u0),u=u0.map(x=>x/ul),v=cross(n,u),radius=.13,bevel=.023;
+ const ring=(offset,rad)=>Array.from({length:sides},(_,j)=>a.map((x,i)=>x+n[i]*offset+rad*(u[i]*Math.cos(j*2*Math.PI/sides)+v[i]*Math.sin(j*2*Math.PI/sides))));
+ const rings=[ring(0,radius-bevel),ring(bevel,radius),ring(length-bevel,radius),ring(length,radius-bevel)];
+ for(let j=0;j<sides;j++){const q=(j+1)%sides;for(let i=0;i<3;i++)add([rings[i][j],rings[i][q],rings[i+1][q],rings[i+1][j]],rgb,.95,i===1?.25:.19);add([a,rings[0][q],rings[0][j]],rgb.map(x=>Math.min(1,x*1.10)),.95,.34);add([b,rings[3][j],rings[3][q]],rgb.map(x=>Math.min(1,x*1.10)),.95,.34)}
+ }
+ }else if(r.kind==='faceted-cluster'){
  // Deterministic irregular clusters with individual asymmetric bevels and facets.
  let seed=r.z*7919+37;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
  const silicon=r.symbol==='Si';
