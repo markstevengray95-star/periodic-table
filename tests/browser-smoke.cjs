@@ -199,6 +199,13 @@ const assert=require('node:assert/strict');
  console.log('PASS privacy guide and mobile help layout');
 await open('explore','explore');assert.equal(await page.locator('#table .tile').count(),118);
  await page.locator('#e1').focus();await page.keyboard.press('ArrowRight');assert.equal(await page.locator(':focus').getAttribute('id'),'e2');
+ assert.equal(await page.locator('#table .st-material-tag').count(),32);
+ assert.equal(await page.locator('#e89 .st-material-tag').innerText(),'Metal');
+ assert.equal(await page.locator('#e99 .st-material-tag').innerText(),'Predicted');
+ assert.equal(await page.locator('#e118 .st-material-tag').innerText(),'Unknown');
+ await page.locator('#st-element').selectOption('100');assert.match(await page.locator('#st-summary').innerText(),/Predicted material/);assert.match(await page.locator('#st-summary').innerText(),/not an observed specimen/);
+ await page.locator('#st-element').selectOption('118');assert.match(await page.locator('#st-summary').innerText(),/Do not assume it is a gas/);
+ console.log('PASS period 7 material evidence labels and uncertainty descriptions');
  // Optional studio assets: exercise valid, missing, duplicate and mismatched entries independently of published files.
  const png=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=320;c.height=320;const ctx=c.getContext('2d');ctx.fillStyle='#e8ba45';ctx.fillRect(70,70,180,180);return c.toDataURL('image/png').split(',')[1]});
  await page.unroute('**/assets/studio/manifest.json');
