@@ -27,7 +27,7 @@
  loadAll.onclick=enqueueAll;
  async function studioPreviews(){if(location.protocol==='file:')return;try{
  const response=await fetch('assets/studio/manifest.json');if(!response.ok)return;const m=await response.json();if(m.renderer!=='Blender Cycles'||!Array.isArray(m.images))return;
- for(const item of m.images){if(!Number.isInteger(item.z)||item.z<1||item.z>118||previewEntries.has(item.z))continue;const rec=records[item.z-1],name=String(rec.z).padStart(3,'0')+'-'+rec.symbol+'.png';if(item.symbol!==rec.symbol||item.file!==name)continue;previewEntries.set(item.z,{file:name})}
+ for(const item of m.images){if(!Number.isInteger(item.z)||item.z<1||item.z>118||previewEntries.has(item.z))continue;const rec=records[item.z-1],name=String(rec.z).padStart(3,'0')+'-'+rec.symbol+'.png';if(item.symbol!==rec.symbol||item.file!==name||(item.materialRevision??0)!==rec.materialRevision)continue;previewEntries.set(item.z,{file:name})}
  if(!previewEntries.size)return;previewStatus();
  if(typeof IntersectionObserver==='function'){observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);enqueue(Number(entry.target.id.slice(1)))}},{root:null,rootMargin:'150px',threshold:0});for(const z of previewEntries.keys())observer.observe($('e'+z))}
  else enqueueAll();
