@@ -208,4 +208,14 @@ check('Sealed optical materials and recessed hopper geometry are closed and corr
  for(const [z,kind] of [[35,'bromine'],[80,'mercury']]){const r=C.record(data[z-1]),faces=mesh(z),liquid=faces.filter(f=>f.material===kind);assert.ok(liquid.length>200);closed(liquid);const b=Buffer.from(M.glb(faces,r)),g=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));assert.ok(g.materials.some(m=>m.name==='glass'&&m.alphaMode==='BLEND'));const mat=g.materials.find(m=>m.name===kind);assert.ok(mat&&!mat.pbrMetallicRoughness.baseColorTexture);assert.equal(mat.pbrMetallicRoughness.metallicFactor,z===80?.98:0);}
  const bi=mesh(83).slice(120);closed(bi);assert.ok(bi.some(f=>f.p.every(p=>Math.abs(p[0])<=.11&&Math.abs(p[2])<=.11&&p[1]<-.4)));assert.ok(bi.some(f=>f.material==='oxide-illustration'));
 });
+check('Temperature phase model classifies supported elements, boundary coexistence and special cases',()=>{
+ const tScope={DATA:JSON.parse(JSON.stringify(data)),prop:{},$(){return {add(){}}},Option:function(){}};vm.createContext(tScope);
+ for(const p of ['trend-data.js','temperature-data.js'])vm.runInContext(read(p),tScope,{filename:p});
+ const D=tScope.ElementTemperature,rows=tScope.DATA.map(D.record),state=(z,t)=>D.state(rows[z-1],t);
+ assert.equal(rows.length,118);assert.equal(rows.filter(r=>r.mode!=='unknown').length,51);
+ for(const [z,t,want] of [[35,293.15,'Liquid'],[80,293.15,'Liquid'],[31,310,'Liquid'],[17,293.15,'Gas'],[26,1800,'Solid'],[2,3,'Liquid'],[33,900,'Gas'],[92,1450,'Liquid'],[118,293.15,'Unknown'],[6,293.15,'Unknown'],[2,4.22,'Liquid + gas'],[33,889,'Solid + gas'],[26,1811,'Solid + liquid'],[26,3134,'Liquid + gas'],[26,0,'Unknown']])assert.equal(state(z,t),want,z+' at '+t);
+ assert.equal(D.kelvin(20,'C'),293.15);assert.ok(Math.abs(D.display(293.15,'C')-20)<1e-8);
+ assert.match(rows[14].note,/white phosphorus/);assert.match(rows[1].note,/higher pressure/);
+ for(const r of rows.filter(r=>r.mode==='normal')){assert.ok(r.melt<r.boil);assert.equal(D.state(r,r.melt),'Solid + liquid');assert.equal(D.state(r,r.boil),'Liquid + gas');assert.equal(D.state(r,r.melt-.01),'Solid');assert.equal(D.state(r,r.boil+.01),'Gas')}
+});
 console.log(tests.length+' regression groups passed. Browser and full scientific review are separate requirements.');
