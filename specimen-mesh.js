@@ -95,7 +95,7 @@
  if((!r.id||r.id==='default')&&r.surfaceFinish){
  const finish=r.surfaceFinish,settings={'fresh-cut':[.26,.44],'fractured':[.34,.53],'granular':[.30,.43],'machined':[.19,.31],'rolled':[.23,.33]}[finish];
  if(settings)for(const f of faces.slice(120)){
- const t=random(),factor=.97+.06*random();
+ const t=Math.floor(random()*4)/3,factor=.97+.03*Math.floor(random()*3);
  f.c=f.c.map(x=>Math.min(1,x*factor));f.metal=.95;f.rough=settings[0]+(settings[1]-settings[0])*t;
  f.material='rare-metal-'+finish;
  }
