@@ -19,7 +19,7 @@
  const M=root.ElementSpecimenMesh;
  if(!['diamond','graphene','tetrahedron','dioxygen','ozone'].includes(r.kind))return M.build(r);
  // Reuse only the pedestal from a standard specimen, not its material.
- const faces=M.build({...r,kind:'rock'}).filter(f=>f.p.every(p=>p[1]<=-.709));
+ const faces=M.build({...r,kind:'rock'}).slice(0,120);
  const add=(p,c,metal=0,rough=.32,alpha=1)=>faces.push({p,c,metal,rough,alpha});
  const rgb=[1,3,5].map(i=>parseInt(r.colour.slice(i,i+2),16)/255);
  function atom(p,radius,c=rgb){const rows=8,cols=12,pt=(i,j)=>[p[0]+radius*Math.sin(i*Math.PI/rows)*Math.cos(j*2*Math.PI/cols),p[1]+radius*Math.cos(i*Math.PI/rows),p[2]+radius*Math.sin(i*Math.PI/rows)*Math.sin(j*2*Math.PI/cols)];for(let i=0;i<rows;i++)for(let j=0;j<cols;j++)add([pt(i,j),pt(i,j+1),pt(i+1,j+1),pt(i+1,j)],c,0,.3)}
