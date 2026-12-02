@@ -164,4 +164,20 @@ check('Irregular sulfur and silicon clusters are bounded deterministic distinct 
  assert.ok(faces.every(f=>f.p.every(p=>p.every(x=>Number.isFinite(x)&&Math.abs(x)<1.3))));
  }
 });
+check('Rounded nuggets and bevelled metal rods are closed manifold specimen meshes',()=>{
+ const F=scope.ElementSpecimenForms;
+ for(const [z,id,count] of [[79,'gold-nuggets',1000],[26,'iron-rod',360]]){
+  const r=F.variants(data[z-1]).find(v=>v.id===id),all=F.build(r),faces=all.slice(120);
+  assert.equal(faces.length,count,id);
+  assert.equal(JSON.stringify(all),JSON.stringify(F.build(r)));
+  const edges=new Map();
+  const key=p=>p.map(x=>Math.round(x*1e8)).join(',');
+  for(const f of faces){
+   assert.ok(f.p.every(p=>p.every(x=>Number.isFinite(x)&&Math.abs(x)<1.3)));
+   for(let j=0;j<f.p.length;j++){const a=key(f.p[j]),b=key(f.p[(j+1)%f.p.length]);assert.notEqual(a,b);const k=[a,b].sort().join('|'),v=edges.get(k)||[0,0];v[0]++;v[1]+=a<b?1:-1;edges.set(k,v)}
+  }
+  assert.ok([...edges.values()].every(([n,d])=>n===2&&d===0),id+' has no open or incorrectly wound edges');
+  assert.ok(faces.every(f=>f.metal>=.95));
+ }
+});
 console.log(tests.length+' regression groups passed. Browser and full scientific review are separate requirements.');
