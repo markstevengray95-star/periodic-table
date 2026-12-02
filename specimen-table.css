@@ -18,3 +18,11 @@
 .specimen-table.st-compact .tile .mass{font-size:7px}
 @media(min-width:1200px){#explore.st-presentation.specimen-table.st-compact .table{grid-template-rows:18px repeat(7,minmax(60px,1fr)) 12px repeat(2,minmax(60px,1fr));gap:3px}#explore.st-presentation.specimen-table.st-compact .tile{min-height:60px;grid-template-rows:18px minmax(20px,1fr) 10px 8px}#explore.st-presentation.specimen-table.st-compact .st-art{max-height:32px}}
 @media(max-width:850px){#explore.st-presentation{padding:6px}.specimen-table-actions{gap:5px}.specimen-table-actions button{min-height:40px}}
+
+/* Glass display-case visual style; original family/trend filtering and hit targets remain intact. */
+.specimen-table.st-cases .tile{background:linear-gradient(145deg,#40556380,#101a24 68%);border-color:#8195a6aa;border-top-color:var(--col);box-shadow:inset 0 0 0 1px #b2cad61f,inset 0 -4px #03090f88,0 5px 0 #0a1119,0 8px 8px #0006}
+.specimen-table.st-cases .tile .st-art{background:linear-gradient(138deg,#dbe9f119 0%,#dbe9f105 24%,#13232c00 25%,#09131c44 90%),radial-gradient(ellipse at 50% 16%,#a1c5d355,transparent 75%);border:1px solid #b2c5d33b;border-radius:3px;box-shadow:inset 0 -2px #d2e1e72c;filter:none;box-sizing:border-box}
+.specimen-table.st-cases .tile.selected{outline-offset:2px;box-shadow:0 5px 0 #0a1119,0 0 12px #a1d9e080}
+.specimen-table.st-cases.st-trend .tile{background:linear-gradient(145deg,#ffffff20,#0005),var(--col)}
+.specimen-table.st-cases .scene{background:radial-gradient(ellipse at 50% 0%,#7c95a84d,transparent 65%),var(--panel)}
+#st-load-all{font-size:12px}
