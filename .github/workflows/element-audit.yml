@@ -39,6 +39,7 @@ jobs:
           node tests/browser-smoke.cjs
           node tests/classroom-release.cjs
           node tests/studio-publication.cjs
+          node tests/form-publication.cjs
   live-database:
     runs-on: ubuntu-latest
     services:
