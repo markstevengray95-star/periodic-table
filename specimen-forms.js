@@ -10,7 +10,8 @@
  Au:[['gold-nuggets','Gold nuggets','rock','#d7ae43','Representative irregular gold pieces; the same elemental gold as a fabricated bar.']],
  Al:[['aluminium-foil','Aluminium foil','foil','#bdc7d0','Fabricated shape: thin sheets of elemental aluminium.']],
  Fe:[['bcc-lattice','Body-centred cubic lattice','bcc-lattice','#7d8994','Structural diagram: alpha iron at room temperature has a BCC lattice. Eight corner sites and one body-centre site contribute two atoms per cubic unit cell.'],['iron-rod','Iron rods','rod','#7d8994','Fabricated shape: elemental iron rods, not steel or a new allotrope.']],
- Si:[['diamond-lattice','Silicon crystal lattice','diamond-lattice','#667382','Structural diagram: crystalline silicon has the diamond cubic structure, with four nearest neighbours per atom in the extended covalent network. Boundary bonds outside the cell are omitted.']],
+ S:[['sulfur-cluster','Sulfur crystal cluster','faceted-cluster','#e2c545','Representative yellow sulfur crystal cluster. The varied facets and cluster shapes are illustrative, not a crystallographic reconstruction.']],
+ Si:[['silicon-fragments','Fractured silicon','faceted-cluster','#667382','Representative lustrous grey silicon fragments with irregular faceted fracture surfaces; not an exact natural crystal habit.'],['diamond-lattice','Silicon crystal lattice','diamond-lattice','#667382','Structural diagram: crystalline silicon has the diamond cubic structure, with four nearest neighbours per atom in the extended covalent network. Boundary bonds outside the cell are omitted.']],
  Ag:[['silver-granules','Silver granules','pellets','#d9e2e5','Fabricated shape: small pieces of elemental silver.']],
  O:[['dioxygen','Dioxygen (O₂)','dioxygen','#dae8ed','Molecular allotrope: two oxygen atoms bonded together. Colourless gas; the model uses artificial atom colours.'],['ozone','Ozone (O₃)','ozone','#7d9bd0','Molecular allotrope: three oxygen atoms in a bent molecule. Pale blue gas at sufficient concentration; toxic. Molecular diagram, not a visible gas sample.']]
  };
@@ -18,14 +19,26 @@
  function variants(e){const base=root.ElementSpecimenCatalogue.record(e);return [{...base,id:'default',label:labels[e.s]||'Standard specimen'},...(extras[e.s]||[]).map(([id,label,kind,colour,description])=>({...base,id,label,kind,colour,description,certainty:['graphene','tetrahedron','dioxygen','ozone','diamond-lattice','fcc-lattice','bcc-lattice'].includes(kind)?'Molecular / structural diagram':'Representative material'}))]}
  function build(r){
  const M=root.ElementSpecimenMesh;
- if(!['diamond','graphene','tetrahedron','dioxygen','ozone','diamond-lattice','fcc-lattice','bcc-lattice'].includes(r.kind))return M.build(r);
+ if(!['faceted-cluster','diamond','graphene','tetrahedron','dioxygen','ozone','diamond-lattice','fcc-lattice','bcc-lattice'].includes(r.kind))return M.build(r);
  // Reuse only the pedestal from a standard specimen, not its material.
  const faces=M.build({...r,kind:'rock'}).slice(0,120);
  const add=(p,c,metal=0,rough=.32,alpha=1)=>faces.push({p,c,metal,rough,alpha});
  const rgb=[1,3,5].map(i=>parseInt(r.colour.slice(i,i+2),16)/255);
  function atom(p,radius,c=rgb){const rows=8,cols=12,pt=(i,j)=>[p[0]+radius*Math.sin(i*Math.PI/rows)*Math.cos(j*2*Math.PI/cols),p[1]+radius*Math.cos(i*Math.PI/rows),p[2]+radius*Math.sin(i*Math.PI/rows)*Math.sin(j*2*Math.PI/cols)];for(let i=0;i<rows;i++)for(let j=0;j<cols;j++)add([pt(i,j),pt(i,j+1),pt(i+1,j+1),pt(i+1,j)],c,0,.3)}
  function bond(a,b,radius=.035){const v=b.map((x,i)=>x-a[i]),l=Math.hypot(...v);if(l<.00001)return;const n=v.map(x=>x/l),ref=Math.abs(n[1])>.9?[1,0,0]:[0,1,0],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],u=cross(n,ref),ul=Math.hypot(...u),w=cross(n,u.map(x=>x/ul)),pt=(p,i)=>p.map((x,j)=>x+radius*(u[j]/ul*Math.cos(i*Math.PI/4)+w[j]*Math.sin(i*Math.PI/4)));for(let i=0;i<8;i++)add([pt(a,i),pt(b,i),pt(b,i+1),pt(a,i+1)],[.66,.71,.76],0,.5)}
- if(r.kind==='diamond'){
+ if(r.kind==='faceted-cluster'){
+ // Deterministic irregular clusters with individual asymmetric bevels and facets.
+ let seed=r.z*7919+37;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const silicon=r.symbol==='Si';
+ for(let k=0;k<8;k++){
+ const a=k*2.399963,dist=k===0?0:.28+random()*.27,x=Math.cos(a)*dist,z=Math.sin(a)*dist,rad=.16+random()*.18,h=.28+random()*.46,n=silicon?5:4,angle=random()*Math.PI;
+ const jitter=Array.from({length:n},()=>.80+random()*.35);
+ const ring=(y,scale,shift)=>Array.from({length:n},(_,j)=>{const t=j*2*Math.PI/n+angle;return [x+Math.cos(t)*rad*scale*jitter[j]+shift,y,z+Math.sin(t)*rad*scale*jitter[j]]});
+ const rings=[ring(-.70,.65,0),ring(-.59,1,0),ring(-.70+h,.78,.04),ring(-.60+h,.28,.08)];
+ for(let j=0;j<n;j++){const q=(j+1)%n;for(let i=0;i<3;i++){const factor=.88+random()*.12,col=rgb.map(v=>v*factor);add([rings[i][j],rings[i+1][j],rings[i+1][q],rings[i][q]],col,silicon?.55:.02,i===1?.28:.20)}}
+ for(let j=1;j<n-1;j++){add([rings[3][0],rings[3][j+1],rings[3][j]],rgb,silicon?.55:.02,.2);add([rings[0][0],rings[0][j],rings[0][j+1]],rgb,silicon?.55:.02,.42)}
+ }
+ }else if(r.kind==='diamond'){
  // 16-sided brilliant-cut-style exhibit: table, crown facets, girdle and pavilion.
  const ring=(y,rad,offset=0)=>Array.from({length:16},(_,i)=>[rad*Math.cos(i*Math.PI/8+offset),y,rad*Math.sin(i*Math.PI/8+offset)]);
  const rings=[ring(.38,.36),ring(.10,.68,Math.PI/16),ring(-.01,.70,Math.PI/16),ring(-.62,.025)];
