@@ -141,6 +141,17 @@ check('Alternate specimen forms preserve default geometry and produce valid GLBs
  const F=scope.ElementSpecimenForms,C=scope.ElementSpecimenCatalogue,M=scope.ElementSpecimenMesh;
  let extra=0;for(const e of data){const forms=F.variants(e);assert.equal(forms[0].id,'default');assert.equal(JSON.stringify(F.build(forms[0])),JSON.stringify(M.build(C.record(e))));assert.equal(new Set(forms.map(r=>r.id)).size,forms.length);
  for(const r of forms.slice(1)){extra++;const faces=F.build(r);assert.ok(faces.length>120&&faces.length<5000,r.id);assert.ok(faces.every(f=>f.p.every(p=>p.every(Number.isFinite))&&f.alpha>0&&f.alpha<=1));const b=Buffer.from(M.glb(faces,r));assert.equal(b.toString('ascii',0,4),'glTF');assert.equal(b.readUInt32LE(8),b.length);const n=b.readUInt32LE(12),j=JSON.parse(b.toString('utf8',20,20+n));assert.equal(j.extras.atomicNumber,e.z);assert.ok(j.meshes[0].primitives.length>0)}
- }assert.equal(extra,11);assert.equal(F.variants(data[5]).length,3);assert.equal(F.variants(data[117]).length,1);
+ }assert.equal(extra,15);assert.equal(F.variants(data[5]).length,4);assert.equal(F.variants(data[117]).length,1);
+});
+check('Unit cell models use conventional corner, centre and diamond interior sites',()=>{
+ const F=scope.ElementSpecimenForms,M=scope.ElementSpecimenMesh;
+ for(const [z,id,count] of [[26,'bcc-lattice',9],[29,'fcc-lattice',14],[6,'diamond-lattice',18],[14,'diamond-lattice',18]]){
+  const r=F.variants(data[z-1]).find(v=>v.id===id);assert.ok(r);const faces=F.build(r);
+  // Every site is represented by the 8x12 sphere mesh. Frame and bond strips are additional faces.
+  const atomFaces=faces.slice(120).filter(f=>f.rough===.3&&f.metal===0);
+  assert.equal(atomFaces.length,count*96);
+  assert.match(r.certainty,/structural diagram/);
+  assert.ok(M.glb(faces,r).byteLength>10000);
+ }
 });
 console.log(tests.length+' regression groups passed. Browser and full scientific review are separate requirements.');
