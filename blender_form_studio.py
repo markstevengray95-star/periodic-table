@@ -88,13 +88,13 @@ def render(entry):
             noise.inputs["Scale"].default_value=82 if entry["kind"]=="faceted-cluster" else 120
             noise.inputs["Detail"].default_value=3
             bump=nodes.new("ShaderNodeBump")
-            bump.inputs["Strength"].default_value=.18 if entry["kind"] in ("rock","faceted-cluster","layer") else .07
+            bump.inputs["Strength"].default_value=.18 if entry["kind"] in ("rock","rounded-nuggets","faceted-cluster","layer") else .07
             bump.inputs["Distance"].default_value=.012
             links.new(noise.outputs["Fac"],bump.inputs["Height"])
             links.new(bump.outputs["Normal"],bsdf.inputs["Normal"])
-            if entry["id"] in ("copper-bar","silver-granules","gold-nuggets"):
+            if entry["id"] in ("copper-bar","silver-granules","gold-nuggets","iron-rod"):
                 set_input("Metallic",.96)
-                set_input("Roughness",.26 if entry["id"]=="gold-nuggets" else .19)
+                set_input("Roughness",.30 if entry["id"]=="gold-nuggets" else (.25 if entry["id"]=="iron-rod" else .19))
     points=[o.matrix_world @ Vector(p) for o in meshes for p in o.bound_box]
     low=Vector([min(p[i] for p in points) for i in range(3)])
     high=Vector([max(p[i] for p in points) for i in range(3)])
