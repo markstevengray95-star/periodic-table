@@ -1,0 +1,44 @@
+/* Additional physical forms; default published specimen geometry is unchanged.
+ RSC appearance context: https://periodic-table.rsc.org/element/6/carbon
+ and https://periodic-table.rsc.org/element/15/phosphorus
+ Distinguish allotropes, molecular diagrams and manufactured shapes. */
+(function(root){
+ const extras={
+ C:[['diamond','Diamond','diamond','#cbdfe8','Allotrope: each carbon forms four covalent bonds in a three-dimensional network. Very hard; pure diamond is an electrical insulator. Cut gem shape is illustrative.'],['graphene','Graphene','graphene','#41474e','Allotrope: one sheet of carbon atoms in a hexagonal network, with three bonds per atom and delocalised electrons. Atom-and-bond diagram, not a bulk specimen.']],
+ P:[['white-phosphorus','White phosphorus (P₄)','tetrahedron','#ede3b8','Allotrope: discrete tetrahedral P₄ molecules. Highly hazardous; molecular diagram only.'],['black-phosphorus','Black phosphorus','layer','#30353b','Allotrope: layered black phosphorus has puckered sheets of covalently bonded atoms. The bulk layers are schematic.']],
+ Cu:[['copper-bar','Copper bar','bar','#c57942','Fabricated shape: the same elemental copper as the wire coil, not a different allotrope.']],
+ Au:[['gold-nuggets','Gold nuggets','rock','#d7ae43','Representative irregular gold pieces; the same elemental gold as a fabricated bar.']],
+ Al:[['aluminium-foil','Aluminium foil','foil','#bdc7d0','Fabricated shape: thin sheets of elemental aluminium.']],
+ Fe:[['iron-rod','Iron rods','rod','#7d8994','Fabricated shape: elemental iron rods, not steel or a new allotrope.']],
+ Ag:[['silver-granules','Silver granules','pellets','#d9e2e5','Fabricated shape: small pieces of elemental silver.']],
+ O:[['dioxygen','Dioxygen (O₂)','dioxygen','#dae8ed','Molecular allotrope: two oxygen atoms bonded together. Colourless gas; the model uses artificial atom colours.'],['ozone','Ozone (O₃)','ozone','#7d9bd0','Molecular allotrope: three oxygen atoms in a bent molecule. Pale blue gas at sufficient concentration; toxic. Molecular diagram, not a visible gas sample.']]
+ };
+ const labels={C:'Graphite',P:'Red phosphorus',O:'Oxygen gas',Cu:'Copper wire',Au:'Gold bars',Al:'Aluminium bars',Fe:'Iron fragments',Ag:'Silver bars'};
+ function variants(e){const base=root.ElementSpecimenCatalogue.record(e);return [{...base,id:'default',label:labels[e.s]||'Standard specimen'},...(extras[e.s]||[]).map(([id,label,kind,colour,description])=>({...base,id,label,kind,colour,description,certainty:['graphene','tetrahedron','dioxygen','ozone'].includes(kind)?'Molecular / structural diagram':'Representative material'}))]}
+ function build(r){
+ const M=root.ElementSpecimenMesh;
+ if(!['diamond','graphene','tetrahedron','dioxygen','ozone'].includes(r.kind))return M.build(r);
+ // Reuse only the pedestal from a standard specimen, not its material.
+ const faces=M.build({...r,kind:'rock'}).filter(f=>f.p.every(p=>p[1]<=-.709));
+ const add=(p,c,metal=0,rough=.32,alpha=1)=>faces.push({p,c,metal,rough,alpha});
+ const rgb=[1,3,5].map(i=>parseInt(r.colour.slice(i,i+2),16)/255);
+ function atom(p,radius,c=rgb){const rows=8,cols=12,pt=(i,j)=>[p[0]+radius*Math.sin(i*Math.PI/rows)*Math.cos(j*2*Math.PI/cols),p[1]+radius*Math.cos(i*Math.PI/rows),p[2]+radius*Math.sin(i*Math.PI/rows)*Math.sin(j*2*Math.PI/cols)];for(let i=0;i<rows;i++)for(let j=0;j<cols;j++)add([pt(i,j),pt(i,j+1),pt(i+1,j+1),pt(i+1,j)],c,0,.3)}
+ function bond(a,b,radius=.035){const v=b.map((x,i)=>x-a[i]),l=Math.hypot(...v);if(l<.00001)return;const n=v.map(x=>x/l),ref=Math.abs(n[1])>.9?[1,0,0]:[0,1,0],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],u=cross(n,ref),ul=Math.hypot(...u),w=cross(n,u.map(x=>x/ul)),pt=(p,i)=>p.map((x,j)=>x+radius*(u[j]/ul*Math.cos(i*Math.PI/4)+w[j]*Math.sin(i*Math.PI/4)));for(let i=0;i<8;i++)add([pt(a,i),pt(b,i),pt(b,i+1),pt(a,i+1)],[.66,.71,.76],0,.5)}
+ if(r.kind==='diamond'){
+ // 16-sided brilliant-cut-style exhibit: table, crown facets, girdle and pavilion.
+ const ring=(y,rad,offset=0)=>Array.from({length:16},(_,i)=>[rad*Math.cos(i*Math.PI/8+offset),y,rad*Math.sin(i*Math.PI/8+offset)]);
+ const rings=[ring(.38,.36),ring(.10,.68,Math.PI/16),ring(-.01,.70,Math.PI/16),ring(-.62,.025)];
+ for(let k=0;k<3;k++)for(let j=0;j<16;j++){const n=(j+1)%16;add([rings[k][j],rings[k+1][j],rings[k+1][n]],rgb,0,.12,.78);add([rings[k][j],rings[k+1][n],rings[k][n]],rgb,0,.18,.78)}
+ for(let j=1;j<15;j++)add([rings[0][0],rings[0][j+1],rings[0][j]],rgb,0,.1,.82);
+ }else if(r.kind==='graphene'){
+ const points=new Map(),edges=new Set(),side=.23;
+ for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const cx=1.5*side*i,cz=Math.sqrt(3)*side*(j+i/2);const keys=[];for(let k=0;k<6;k++){const a=k*Math.PI/3,p=[cx+side*Math.cos(a),-.20,cz+side*Math.sin(a)],key=p.map(x=>Math.round(x*10000)).join(',');points.set(key,p);keys.push(key)}for(let k=0;k<6;k++)edges.add([keys[k],keys[(k+1)%6]].sort().join('|'))}
+ for(const edge of edges){const [a,b]=edge.split('|');bond(points.get(a),points.get(b),.023)}for(const p of points.values())atom(p,.073,[.35,.4,.46]);
+ }else{
+ const p=r.kind==='tetrahedron'?[[.37,.35,.37],[-.37,.35,-.37],[-.37,-.39,.37],[.37,-.39,-.37]]:r.kind==='dioxygen'?[[-.29,-.1,0],[.29,-.1,0]]:[[0,.29,0],[-.48,-.12,0],[.48,-.12,0]];
+ if(r.kind==='tetrahedron'){for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++)bond(p[i],p[j])}else if(r.kind==='dioxygen'){for(const y of [-.045,.045])bond(p[0].map((v,i)=>v+(i===1?y:0)),p[1].map((v,i)=>v+(i===1?y:0)),.025)}else{bond(p[0],p[1]);bond(p[0],p[2])}for(const a of p)atom(a,.19,r.kind==='tetrahedron'?rgb:[.78,.27,.27]);
+ }
+ return faces;
+ }
+ root.ElementSpecimenForms={variants,build};
+})(globalThis);
