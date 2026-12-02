@@ -130,4 +130,10 @@ check('Specimen lighting presets and optional Blender image manifest',()=>{
  const manifest=JSON.parse(read('assets/studio/manifest.json'));assert.equal(manifest.renderer,'Blender Cycles');assert.ok(Array.isArray(manifest.images));assert.equal(manifest.complete,manifest.images.length===118);
  for(const r of manifest.images){assert.equal(r.symbol,data[r.z-1].s);assert.equal(r.file,String(r.z).padStart(3,'0')+'-'+r.symbol+'.png');}
 });
+check('glTF base colour factors use linear colour space',()=>{
+ const M=scope.ElementSpecimenMesh,C=scope.ElementSpecimenCatalogue;
+ for(const z of [6,16,29,79]){const r=C.record(data[z-1]),faces=M.build(r),b=Buffer.from(M.glb(faces,r)),n=b.readUInt32LE(12),j=JSON.parse(b.toString('utf8',20,20+n));const srgb=[1,3,5].map(i=>parseInt(r.colour.slice(i,i+2),16)/255);const linear=srgb.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+ assert.ok(j.materials.some(m=>linear.every((v,i)=>Math.abs(m.pbrMetallicRoughness.baseColorFactor[i]-v)<1e-9)),r.symbol+' colour must be linearised');
+ }
+});
 console.log(tests.length+' regression groups passed. Browser and full scientific review are separate requirements.');
